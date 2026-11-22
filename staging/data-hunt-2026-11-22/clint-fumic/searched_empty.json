@@ -1,0 +1,617 @@
+{
+ "blocked_skipped_by_check_inn": [
+  "adinazolam",
+  "alaproclate",
+  "dixyrazine",
+  "esketamine",
+  "esmethadone",
+  "fluvoxamine",
+  "halazepam",
+  "hydroxyzine",
+  "imipramine",
+  "iproclozide",
+  "iproniazide",
+  "meprobamate",
+  "mesoridazine",
+  "oxazepam",
+  "pipamperone",
+  "potassium",
+  "promazine",
+  "remoxipride",
+  "sertindole",
+  "tiotixene",
+  "zimeldine"
+ ],
+ "sources_searched_empty": [
+  {
+   "source": "Obach 1999 DMD 27:1350 (PMID 10534321)",
+   "result": "inaccessible",
+   "reason": "dmd.aspetjournals.org and sciencedirect HTTP 403 (Cloudflare); Unpaywall is_oa false; not in ChEMBL (document lookup by pubmed_id empty); no values cited from memory"
+  },
+  {
+   "source": "Austin 2002 DMD 30:1497 (PMID 12433825)",
+   "result": "inaccessible",
+   "reason": "same; Unpaywall closed; not in ChEMBL"
+  },
+  {
+   "source": "Hallifax & Houston 2006 DMD (PMID 16552024)",
+   "result": "inaccessible",
+   "reason": "same; also a comment/prediction paper"
+  },
+  {
+   "source": "Riley 2005 / Gertz 2008-2010 / Ito & Houston / Lombardo-Wood sets",
+   "result": "not reached",
+   "reason": "paywalled, no OA route found; Europe PMC fullTextXML returned HTTP 500; NCBI PMC HTML recaptcha. Only NCBI eutils efetch pmc XML worked (OA subset)"
+  },
+  {
+   "source": "Xenobiotica 2022 fu_mic database (DOI 10.1080/00498254.2022.2132426; supplementary tables 1,3,4)",
+   "result": "inaccessible",
+   "reason": "tandfonline HTTP 403"
+  },
+  {
+   "source": "PMID 39724218 Springer main tables for the 46 of 86 drugs not already extracted",
+   "result": "inaccessible/out of scope",
+   "reason": "link.springer.com returns a JS challenge page (3038 B) to curl; per repo docs those 46 are not benchmark drugs. ESM PDF 13318_2024_931_MOESM1_ESM.pdf fetched: contains only Table S-I (MW, logP, Papp, elimination, BDDCS/ECCS), NO CLint or fu_mic values"
+  },
+  {
+   "source": "ChEMBL fu_mic ('Fraction unbound in human liver microsomes' assays)",
+   "result": "empty for scope",
+   "reason": "per-molecule pull for all 113 eligible train drugs returned no unbound-fraction-in-microsomes rows (only covalent-binding rows, which are not fu_mic)"
+  },
+  {
+   "source": "Europe PMC / PMC OA full-text scan (286 candidate articles, queries on fu,mic / fu,inc / nonspecific microsomal binding)",
+   "result": "empty",
+   "reason": "only incidental drug-name mentions (nefazodone, lorazepam, desvenlafaxine in reviews/DDI papers) with no per-drug CLint or fu_mic values; checked PMC6523982 and PMC10813492 text"
+  },
+  {
+   "source": "chrome-devtools-axi real-browser route",
+   "result": "unavailable",
+   "reason": "BRIDGE_NOT_READY twice (chrome-devtools-mcp bridge failed to start)"
+  }
+ ],
+ "units_mismatch_not_recorded": [
+  {
+   "inn": "brexanolone",
+   "reason": "ChEMBL CL 8.333 mL/min/kg (scaled, not uL/min/mg CLint,app; 10 uM)"
+  },
+  {
+   "inn": "zuranolone",
+   "reason": "ChEMBL CL 3.333 / 10.6 mL/min/kg scaled, not CLint,app"
+  },
+  {
+   "inn": "levomilnacipran",
+   "reason": "ChEMBL 'systemic clearance' 5.0 mL/min/kg, not microsomal CLint"
+  },
+  {
+   "inn": "pimavanserin",
+   "reason": "ChEMBL 11.0 mL/min/kg scaled at 100 uM, not CLint,app"
+  }
+ ],
+ "drugs": [
+  {
+   "inn": "acepromazine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "acetophenazine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "agomelatine",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "aripiprazole",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "balipodect",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "bentazepam",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "brexanolone",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "brexpiprazole",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "bromazepam",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "bromperidol",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "bupropion",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "buspirone",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "butriptyline",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "camazepam",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "captodiame",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "cariprazine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "chlorpromazine",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "chlorprothixene",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "citalopram",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "clomipramine",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "clopenthixol",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "clotiapine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "clotiazepam",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "cloxazolam",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "clozapine",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "cyamemazine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "decoglurant",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "desipramine",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "desvenlafaxine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "dibenzepin",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "dimetacrine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "doxepin",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "duloxetine",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "edivoxetine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "emylcamate",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "ethyl",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "loflazepate",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "etifoxine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "etizolam",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "etoperidone",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "fludiazepam",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "flupentixol",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "fluspirilene",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "gepirone",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "haloperidol",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "iclepertin",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "iloperidone",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "oxide",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "iprindole",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "isocarboxazid",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "ketazolam",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "lanicemine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "levomepromazine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "levomilnacipran",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "loxapine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "lumateperone",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "maprotiline",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "mebutamate",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "medazepam",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "medifoxamine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "melitracen",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "melperone",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "mexazolam",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "mianserin",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "minaprine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "mirtazapine",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "molindone",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "nefazodone",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "olanzapine",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "opipramol",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "oxaflozane",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "oxypertine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "paliperidone",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "perphenazine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "pexacerfont",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "phenelzine",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "pimavanserin",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "pivagabine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "pomaglumetad",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "methionil",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "clorazepate",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "prazepam",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "prochlorperazine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "prothipendyl",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "protriptyline",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "quinupramine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "risperidone",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "roluperidone",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "sertraline",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "sonepiprazole",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "sulpiride",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "sultopride",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "thiopropazate",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "thioproperazine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "tianeptine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "tiapride",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "toloxatone",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "trazodone",
+   "status": "already_in_hlm_clint_cns.json",
+   "note": "PMID 39724218 supplies CLint,app and measured fu_mic; no second source sought/found in ChEMBL (ChEMBL has no fu_mic rows for any scoped drug)"
+  },
+  {
+   "inn": "trifluperidol",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "trimipramine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "tryptophan",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "veralipride",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "viloxazine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "zotepine",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  },
+  {
+   "inn": "zuranolone",
+   "status": "searched_empty",
+   "reason": "No human liver microsome CLint or fu_mic row for this drug in ChEMBL_37 (assay_type A, descriptions containing 'microsom', pulled via REST 2026-11-22); no hit in the Europe PMC / PMC (eutils) open-access full-text scan for microsomal-binding/fu,mic papers; the classic compilations that would carry it (Obach 1999 PMID 10534321, Obach 1997, Austin 2002 PMID 12433825, Hallifax-Houston 2006 PMID 16552024, Riley 2005, Xenobiotica 2022 DOI 10.1080/00498254.2022.2132426) are paywalled and the publisher HTML/PDF returned HTTP 403 (Cloudflare), so not checked."
+  }
+ ]
+}

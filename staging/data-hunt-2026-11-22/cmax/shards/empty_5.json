@@ -1,0 +1,177 @@
+[
+ {
+  "inn": "pergolide",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (Permax a26390e8: \"information on oral systemic bioavailability unavailable\"); EPMC hit was equine only"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "phenobarbital",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (fa09b4f2 tablets, Sezaby 8c7d0402)",
+   "EPMC searches returned only veterinary or neonatal trough/range data"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "phentolamine",
+  "searched": [
+   "EPMC abstract search: no human phentolamine Cmax hits; DailyMed label not read for PK"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "pimozide",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (70b079e2: only \"peak serum levels occur 6-8 h\", no value)",
+   "Europe PMC abstract/full-text searches (Cmax in abstract; OA full-text scan) found no usable human point value"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "plerixafor",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (Mozobil 0ed08d2b: only relative peaks, no absolute)",
+   "Europe PMC abstract/full-text searches (Cmax in abstract; OA full-text scan) found no usable human point value"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "procaine",
+  "searched": [
+   "EPMC: only procaine penicillin (animal/benzylpenicillin) hits; DailyMed procaine items are penicillin G procaine or Novocain without PK"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "prochlorperazine",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (3b022837)",
+   "EPMC: only ranges (402-5608 ng/ml paediatric; 95-1100 ng/ml IV phase I), no point value at usual dose"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "propofol",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (76ae0147)",
+   "EPMC: no human propofol Cmax abstract hit"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "protriptyline",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (c6c7c39e)",
+   "EPMC abstract search no hits"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "remimazolam",
+  "searched": [
+   "Byfavo label 4e1838f2 gives only a range across 0.01-0.5 mg/kg (\"189 to 6,960 ng/mL\"), not a point at the usual dose; EPMC hit sheep only"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "safinamide",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (Xadago c4d65f28)",
+   "EPMC abstracts (PMID 37293981, 36057952, 27121562) report AUC/tmax/ratios, not Cmax values; PMC full text not available (HTTP 500/no PMCID)"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "secobarbital",
+  "searched": [
+   "EPMC abstract search, no hits"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "sevoflurane",
+  "searched": [
+   "EPMC search: no human Cmax; inhaled anaesthetic, plasma Cmax not a standard parameter"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "stiripentol",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (Diacomit 58304ba8: \"median Tmax 2 to 3 hours\" only)",
+   "EPMC auto full-text search timed out/no abstract hit"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "sulconazole",
+  "searched": [
+   "EPMC abstract search, no hits"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "suvorexant",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (Belsomra e5b72731)",
+   "EPMC PMID 29705869 abstract has ratios/tmax only; PMC6929321 full text HTTP 500; no OA hits"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "tetracaine",
+  "searched": [
+   "EPMC: only rabbit topical data (PMID 8060403) and lidocaine hits; no human tetracaine Cmax"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "thiopental",
+  "searched": [
+   "EPMC abstract search, no hits"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "thioridazine",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (56b3f4c2: relative 2.4-fold Cmax only)",
+   "EPMC: poisoning case and psychotic-patient studies without usable point values"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "thiothixene",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (81c40311)",
+   "EPMC abstract search no hits"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "tiagabine",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (Gabitril 72b7f357: troughs only 1-234 ng/mL)",
+   "EPMC PMID 9578011 gives only a range across renal groups (52-108 ng/ml); 9109895 dose-normalised paediatric"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "vigabatrin",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (5ed8d293: no numeric Cmax)",
+   "EPMC PMC4243872 is head-injury patients with microdialysis (31.7 umol/l median IQR), not used as atypical population; no healthy/epilepsy Cmax found"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "zolmitriptan",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (Zomig 2438c223)",
+   "EPMC PMC9315618 oral tablet Cmax 21.4 ng/mL is a topical-NLC formulation study whose subject species was not checked; not used"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ }
+]

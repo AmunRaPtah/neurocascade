@@ -1,0 +1,27 @@
+[
+ {
+  "inn": "brexpiprazole",
+  "searched": [
+   "DailyMed Rexulti label (no numeric Cmax in text)",
+   "Europe PMC searches (no usable human Cmax paper retrieved)",
+   "PMC9504618 review (no Cmax)"
+  ],
+  "note": "No sourced human therapeutic Cmax found."
+ },
+ {
+  "inn": "disulfiram",
+  "searched": [
+   "DailyMed disulfiram label (no PK values)",
+   "Europe PMC searches (reviews/preclinical only)"
+  ],
+  "note": "No sourced human therapeutic Cmax found."
+ },
+ {
+  "inn": "genistein",
+  "searched": [
+   "Europe PMC searches (reviews, soy-food papers)",
+   "PMC3796665 (daidzein Cmax only, no clean genistein value)"
+  ],
+  "note": "No sourced therapeutic-dose Cmax found; supplement/food exposure only."
+ }
+]

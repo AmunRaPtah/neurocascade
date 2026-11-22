@@ -1,0 +1,83 @@
+[
+ {
+  "inn": "idalopirdine",
+  "searched": [
+   "Europe PMC: idalopirdine pharmacokinetics; Lu AE58054 Cmax; idalopirdine 60 mg plasma Alzheimer"
+  ],
+  "note": "Only reviews without numeric Cmax; no PK paper found."
+ },
+ {
+  "inn": "intepirdine",
+  "searched": [
+   "Europe PMC: intepirdine pharmacokinetics; SB-742457 plasma"
+  ],
+  "note": "No numeric human Cmax found."
+ },
+ {
+  "inn": "lasmiditan",
+  "searched": [
+   "DailyMed REYVOW aea3358c (grep Cmax/ng/mL)",
+   "Europe PMC lasmiditan PK queries; PMC7384162, PMC8195962 full text HTTP 500; PMC7761673 review has no numeric Cmax"
+  ],
+  "note": "Label gives only relative Cmax changes; no absolute value fetched."
+ },
+ {
+  "inn": "latrepirdine",
+  "searched": [
+   "Europe PMC latrepirdine/dimebon Cmax; PMC8021625 and PMC9992171 full text 500; abstract of 33898159 is a GastroPlus simulation"
+  ],
+  "note": "Only simulated or non-fetchable data; not recorded."
+ },
+ {
+  "inn": "lb-102",
+  "searched": [
+   "Europe PMC LB-102 queries; PMC13103885 full text 500 (efficacy trial)"
+  ],
+  "note": "No fetched PK quote."
+ },
+ {
+  "inn": "levocabastine",
+  "searched": [
+   "DailyMed levocabastine (no results)",
+   "Europe PMC levocabastine Cmax (only 1995 review 8549024, no full text)"
+  ],
+  "note": "Nothing quotable."
+ },
+ {
+  "inn": "litoxetine",
+  "searched": [
+   "Europe PMC litoxetine PK; PMC1364592/PMC1365170 full text 500"
+  ],
+  "note": "Nothing quotable."
+ },
+ {
+  "inn": "lumateperone",
+  "searched": [
+   "DailyMed CAPLYTA db730b06 (grep Cmax/ng/mL)",
+   "reviews PMC11678021, PMC10612995, PMC10741391 full text 500"
+  ],
+  "note": "Label gives no absolute Cmax (only CV 68-97%, ratios)."
+ },
+ {
+  "inn": "lumateperone tosylate",
+  "searched": [
+   "same as lumateperone"
+  ],
+  "note": "Same salt; no absolute Cmax."
+ },
+ {
+  "inn": "methadone",
+  "searched": [
+   "DailyMed methadone 8f4cf84e section 12.3",
+   "Europe PMC methadone steady-state queries"
+  ],
+  "note": "Label gives only range: 'peak concentrations ranged between 124 to 1,255 ng/mL' over 10-225 mg/day; not a point value so not recorded."
+ },
+ {
+  "inn": "mk-0249",
+  "searched": [
+   "Europe PMC MK-0249 PK queries"
+  ],
+  "note": "No PK source found."
+ }
+]

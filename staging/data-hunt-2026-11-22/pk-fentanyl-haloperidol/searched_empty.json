@@ -1,0 +1,113 @@
+[
+ {
+  "gap": 1,
+  "target": "Holley 1983 PMID 6831826 full text",
+  "attempts": [
+   "curl wiley ascpt.onlinelibrary.wiley.com/doi/10.1038/clpt.1983.65 and /doi/pdf/...: HTTP 403 Cloudflare 'Just a moment' (2 URLs)",
+   "FlareSolverr 127.0.0.1:8191, landing page (empty reply after 90 s) and /doi/pdf (error: 'Timeout after 150 seconds' solving challenge)",
+   "real Chrome via chrome-devtools-axi (headless, --no-sandbox wrapper; the default launch failed with BRIDGE_NOT_READY): stuck on Turnstile 'Performing security verification' after 15 s wait; not pursued further (no bypass attempted)",
+   "nature.com/articles/clpt198365(.pdf): 404 (guessed id; CPT is hosted at Wiley)",
+   "Unpaywall: is_oa False, no locations; OpenAlex: closed, no repository copy; EPMC: inEPMC N, no PMCID"
+  ],
+  "result": "empty; DOI corrected: 10.1038/clpt.1983.65 (not 1983.66)"
+ },
+ {
+  "gap": 1,
+  "target": "other human IV compartmental studies",
+  "checked": [
+   {
+    "id": "PMID 1579624 Chang 1992",
+    "why": "three-compartment fit but abstract prints only CL, Vz, t1/2, F; Springer closed"
+   },
+   {
+    "id": "PMID 3108922 Cheng 1987",
+    "why": "non-compartmental (Vdss, blood CL)"
+   },
+   {
+    "id": "PMID 3965439 (1985 J Clin Psychiatry)",
+    "why": "t1/2 and F only"
+   },
+   {
+    "id": "PMID 6533717 (1984 Rev Med Chil)",
+    "why": "nutritional-status IV PK, Spanish, closed; not read"
+   },
+   {
+    "id": "PMID 9656232 (1998, hemodialysis, Japanese)",
+    "why": "closed; not read"
+   },
+   {
+    "id": "PMID 18576902 Miller 2008 intranasal",
+    "why": "IV 2.5 mg in 4 volunteers but NCA only"
+   },
+   {
+    "id": "PMC8950491 Li 2022",
+    "why": "one-compartment (already in repo)"
+   },
+   {
+    "id": "PMC5599451 terminally ill popPK 2017",
+    "why": "read in full: one-compartment, oral/SC only, CL 29.3 L/h, V 1260 L; no IV, no micro-parameters"
+   },
+   {
+    "id": "PMC11843794 Haloperidol PBPK-PD 2025",
+    "why": "read: PK-Sim PBPK, digitised Holley/Chang/Magliozzi IV curves for verification; no compartmental parameter table"
+   },
+   {
+    "id": "PMC9506126 PBPK 2022",
+    "why": "read via NCBI efetch: PK-Sim PBPK, no compartmental micro-parameters"
+   },
+   {
+    "id": "PMC13506964 CPT 2026 LeiCNS-PK3.0",
+    "why": "haloperidol two-compartment popPK fitted by the authors in Monolix to digitised oral/decanoate data (their Table S3, a Wiley supplement, not retrieved); not IV and model-derived"
+   }
+  ],
+  "result": "empty. EPMC fullTextXML endpoint returned HTTP 500 throughout; NCBI efetch db=pmc used instead"
+ },
+ {
+  "gap": 2,
+  "target": "paired plasma + D2 occupancy, single source",
+  "checked": [
+   {
+    "id": "Kapur 1997 PMID 9201802",
+    "why": "already in repo as abstract-level group record; per-patient table is in closed Springer full text (Unpaywall is_oa False)"
+   },
+   {
+    "id": "Kapur 1996 8659621, Kapur 2000 10739409, Nyberg 1995 7840348, Regenthal 1997 9466159, Videbaek 2001 11149673",
+    "why": "already in repo (fixtures present)"
+   },
+   {
+    "id": "Fitzgerald 2000 PMID 10789875",
+    "why": "already held as reported relation; closed"
+   },
+   {
+    "id": "Vallabhajosula 1997 PMID 9025736",
+    "why": "BG/CE ratios, not occupancy vs plasma; no DOI, closed"
+   },
+   {
+    "id": "Schlegel 1996 8740053",
+    "why": "prolactin vs occupancy, no plasma haloperidol"
+   },
+   {
+    "id": "Hirschowitz 1997 9137141, Heinz/Dresel 2002 12107616, Mamo-type 12562577, 15610950, 9952042, 2568094, 22281201, 32726002",
+    "why": "Unpaywall is_oa False for all (DOIs checked); abstracts print no paired plasma values; not opened"
+   },
+   {
+    "id": "Roemer 1996 PMID 8973052 (PMC1188797)",
+    "why": "computational estimate from daily dose, not measured plasma; scanned PDF only"
+   },
+   {
+    "id": "PMC13506964 CPT 2026",
+    "why": "model-derived (digitised, LeiCNS-PK3.0 simulations) from the same ref-11/ref-15 studies; not an independent primary source"
+   },
+   {
+    "id": "PMC11843794 PBPK-PD 2025",
+    "why": "simulated occupancy, not measured"
+   },
+   {
+    "id": "EPMC OA full-text queries (haloperidol AND raclopride/IBZM/FLB AND plasma AND occupancy)",
+    "why": "returned only reviews and non-haloperidol drugs; no new primary haloperidol study"
+   }
+  ],
+  "result": "empty",
+  "not_run": "Aqueduct knowledge-base RAG query started but did not return within 120 s (moved to background, output empty when checked); not used"
+ }
+]

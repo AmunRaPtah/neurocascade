@@ -1,0 +1,2592 @@
+[
+ {
+  "inn": "alizapride",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['ALIZAPRIDE', 'ALIZAPRIDE HYDROCHLORIDE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ALIZAPRIDE HYDROCHLORIDE: DYSTONIA a=9, PRR 61 (per independent verifier; staging originally matched exact ingredient name only and labelled 0)",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT",
+  "verifier_fix": "2026-11-22: 0 -> 1, salt-name ingredient rows were missed"
+ },
+ {
+  "inn": "amiodarone",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['AMIODARONE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "AMIODARONE",
+    "pt": "PARKINSONISM",
+    "a": 16.0,
+    "n_drug": 16461.0,
+    "n_pt": 7640.0,
+    "n_cases": 18045317.0,
+    "prr": 2.299,
+    "ror": 2.3,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "AMIODARONE",
+    "pt": "TREMOR",
+    "a": 269.0,
+    "n_drug": 16461.0,
+    "n_pt": 128863.0,
+    "n_cases": 18045317.0,
+    "prr": 2.291,
+    "ror": 2.313,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "AMIODARONE",
+    "pt": "EXTRAPYRAMIDAL DISORDER",
+    "a": 31.0,
+    "n_drug": 16461.0,
+    "n_pt": 9739.0,
+    "n_cases": 18045317.0,
+    "prr": 3.497,
+    "ror": 3.502,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "apraclonidine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100002216'] stereo ['CID000002216']",
+  "quote": "no frequency row for mapped PTs ['Orthostatic hypotension', 'Postural dizziness']; meddra_all_se lists: []; drug has 141 meddra_freq rows, 201 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "armodafinil",
+  "liability": "eps",
+  "label": 1,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100004236'] stereo ['CID009690109']",
+  "quote": [
+   "CID100004236\tCID009690109\tC0040822\tNone\t1%\t0.01\t0.01\tLLT\tC0040822\tTremor",
+   "CID100004236\tCID009690109\tC0040822\tNone\t1%\t0.01\t0.01\tPT\tC0040822\tTremor",
+   "CID100004236\tCID009690109\tC0040822\tplacebo\t0%\t0\t0\tLLT\tC0040822\tTremor",
+   "CID100004236\tCID009690109\tC0040822\tplacebo\t0%\t0\t0\tPT\tC0040822\tTremor"
+  ],
+  "frequency": [
+   {
+    "pt": "Tremor",
+    "drug_frequency_upper": "0.01",
+    "placebo_frequency_upper": "0",
+    "adjusted": "0.01",
+    "placebo_uncontrolled": false,
+    "meets_threshold": true,
+    "frequency_desc": [
+     "1%"
+    ]
+   }
+  ],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": true,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "astemizole",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['ASTEMIZOLE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (17 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "astemizole",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['ASTEMIZOLE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (17 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "benperidol",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['BENPERIDOL'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "BENPERIDOL",
+    "pt": "EXTRAPYRAMIDAL DISORDER",
+    "a": 9.0,
+    "n_drug": 84.0,
+    "n_pt": 9739.0,
+    "n_cases": 18045317.0,
+    "prr": 198.707,
+    "ror": 222.432,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "benztropine",
+  "liability": "orthostatic_hypotension",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['BENZTROPINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": [
+   {
+    "ingredient": "BENZTROPINE",
+    "pt": "ORTHOSTATIC HYPOTENSION",
+    "a": 8.0,
+    "n_drug": 1737.0,
+    "n_pt": 13593.0,
+    "n_cases": 18045317.0,
+    "prr": 6.117,
+    "ror": 6.141,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "blonanserin",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['BLONANSERIN'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "BLONANSERIN",
+    "pt": "TARDIVE DYSKINESIA",
+    "a": 4.0,
+    "n_drug": 280.0,
+    "n_pt": 10566.0,
+    "n_cases": 18045317.0,
+    "prr": 24.407,
+    "ror": 24.746,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "BLONANSERIN",
+    "pt": "MUSCLE RIGIDITY",
+    "a": 6.0,
+    "n_drug": 280.0,
+    "n_pt": 9372.0,
+    "n_cases": 18045317.0,
+    "prr": 41.285,
+    "ror": 42.168,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "BLONANSERIN",
+    "pt": "PARKINSONISM",
+    "a": 12.0,
+    "n_drug": 280.0,
+    "n_pt": 7640.0,
+    "n_cases": 18045317.0,
+    "prr": 101.384,
+    "ror": 105.879,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "BLONANSERIN",
+    "pt": "TREMOR",
+    "a": 11.0,
+    "n_drug": 280.0,
+    "n_pt": 128863.0,
+    "n_cases": 18045317.0,
+    "prr": 5.502,
+    "ror": 5.686,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "BLONANSERIN",
+    "pt": "AKATHISIA",
+    "a": 11.0,
+    "n_drug": 280.0,
+    "n_pt": 9779.0,
+    "n_cases": 18045317.0,
+    "prr": 72.575,
+    "ror": 75.502,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "BLONANSERIN",
+    "pt": "EXTRAPYRAMIDAL DISORDER",
+    "a": 11.0,
+    "n_drug": 280.0,
+    "n_pt": 9739.0,
+    "n_cases": 18045317.0,
+    "prr": 72.873,
+    "ror": 75.812,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "BLONANSERIN",
+    "pt": "DYSTONIA",
+    "a": 6.0,
+    "n_drug": 280.0,
+    "n_pt": 9862.0,
+    "n_cases": 18045317.0,
+    "prr": 39.233,
+    "ror": 40.07,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "blonanserin",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['BLONANSERIN'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (118 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "bromopride",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['BROMOPRIDE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (7 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "bromperidol",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['BROMPERIDOL'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "BROMPERIDOL",
+    "pt": "TARDIVE DYSKINESIA",
+    "a": 3.0,
+    "n_drug": 53.0,
+    "n_pt": 10566.0,
+    "n_cases": 18045317.0,
+    "prr": 96.699,
+    "ror": 102.441,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "BROMPERIDOL",
+    "pt": "DYSTONIA",
+    "a": 4.0,
+    "n_drug": 53.0,
+    "n_pt": 9862.0,
+    "n_cases": 18045317.0,
+    "prr": 138.152,
+    "ror": 149.349,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "bromperidol",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['BROMPERIDOL'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (12 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "cannabidiol",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['CANNABIDIOL'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "CANNABIDIOL",
+    "pt": "EXTRAPYRAMIDAL DISORDER",
+    "a": 3.0,
+    "n_drug": 19991.0,
+    "n_pt": 9739.0,
+    "n_cases": 18045317.0,
+    "prr": 0.278,
+    "ror": 0.278,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CANNABIDIOL",
+    "pt": "DYSTONIA",
+    "a": 13.0,
+    "n_drug": 19991.0,
+    "n_pt": 9862.0,
+    "n_cases": 18045317.0,
+    "prr": 1.19,
+    "ror": 1.19,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CANNABIDIOL",
+    "pt": "TARDIVE DYSKINESIA",
+    "a": 10.0,
+    "n_drug": 19991.0,
+    "n_pt": 10566.0,
+    "n_cases": 18045317.0,
+    "prr": 0.854,
+    "ror": 0.854,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CANNABIDIOL",
+    "pt": "PARKINSONISM",
+    "a": 3.0,
+    "n_drug": 19991.0,
+    "n_pt": 7640.0,
+    "n_cases": 18045317.0,
+    "prr": 0.354,
+    "ror": 0.354,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CANNABIDIOL",
+    "pt": "TREMOR",
+    "a": 94.0,
+    "n_drug": 19991.0,
+    "n_pt": 128863.0,
+    "n_cases": 18045317.0,
+    "prr": 0.658,
+    "ror": 0.657,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CANNABIDIOL",
+    "pt": "MUSCLE RIGIDITY",
+    "a": 5.0,
+    "n_drug": 19991.0,
+    "n_pt": 9372.0,
+    "n_cases": 18045317.0,
+    "prr": 0.481,
+    "ror": 0.481,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "carbamazepine",
+  "liability": "eps",
+  "label": 1,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100002554'] stereo ['CID000002554']",
+  "quote": [
+   "CID100002554\tCID000002554\tC0040822\tNone\t3%\t0.03\t0.03\tLLT\tC0040822\tTremor",
+   "CID100002554\tCID000002554\tC0040822\tNone\t3%\t0.03\t0.03\tPT\tC0040822\tTremor",
+   "CID100002554\tCID000002554\tC0040822\tNone\tpostmarketing\t0\t0.001\tLLT\tC0040822\tTremor",
+   "CID100002554\tCID000002554\tC0040822\tNone\tpostmarketing\t0\t0.001\tPT\tC0040822\tTremor",
+   "CID100002554\tCID000002554\tC0040822\tNone\tuncommon\t0.001\t0.01\tLLT\tC0040822\tTremor",
+   "CID100002554\tCID000002554\tC0040822\tNone\tuncommon\t0.001\t0.01\tPT\tC0040822\tTremor",
+   "CID100002554\tCID000002554\tC0040822\tplacebo\t1%\t0.01\t0.01\tLLT\tC0040822\tTremor",
+   "CID100002554\tCID000002554\tC0040822\tplacebo\t1%\t0.01\t0.01\tPT\tC0040822\tTremor",
+   "CID100002554\tCID000002554\tC0234369\tNone\tcommon\t0.01\t1\tPT\tC0040822\tTremor"
+  ],
+  "frequency": [
+   {
+    "pt": "Tremor",
+    "drug_frequency_upper": "1",
+    "placebo_frequency_upper": "0.01",
+    "adjusted": "0.99",
+    "placebo_uncontrolled": false,
+    "meets_threshold": true,
+    "frequency_desc": [
+     "3%",
+     "common",
+     "postmarketing",
+     "uncommon"
+    ]
+   }
+  ],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": [
+    "Extrapyramidal disorder"
+   ]
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "cariprazine",
+  "liability": "orthostatic_hypotension",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['CARIPRAZINE', 'CARIPRAZINE HYDROCHLORIDE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": [
+   {
+    "ingredient": "CARIPRAZINE",
+    "pt": "ORTHOSTATIC HYPOTENSION",
+    "a": 38.0,
+    "n_drug": 7176.0,
+    "n_pt": 13593.0,
+    "n_cases": 18045317.0,
+    "prr": 7.047,
+    "ror": 7.079,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "cefixime",
+  "liability": "eps",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100002675'] stereo ['CID005362065']",
+  "quote": "no frequency row for mapped PTs ['Extrapyramidal disorder', 'Akathisia', 'Dystonia', 'Parkinsonism', 'Tardive dyskinesia', 'Tremor', 'Muscle rigidity']; meddra_all_se lists: []; drug has 17 meddra_freq rows, 94 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "chlorprothixene",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['CHLORPROTHIXENE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "CHLORPROTHIXENE",
+    "pt": "TARDIVE DYSKINESIA",
+    "a": 19.0,
+    "n_drug": 602.0,
+    "n_pt": 10566.0,
+    "n_cases": 18045317.0,
+    "prr": 53.998,
+    "ror": 55.725,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CHLORPROTHIXENE",
+    "pt": "PARKINSONISM",
+    "a": 6.0,
+    "n_drug": 602.0,
+    "n_pt": 7640.0,
+    "n_cases": 18045317.0,
+    "prr": 23.559,
+    "ror": 23.786,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CHLORPROTHIXENE",
+    "pt": "TREMOR",
+    "a": 31.0,
+    "n_drug": 602.0,
+    "n_pt": 128863.0,
+    "n_cases": 18045317.0,
+    "prr": 7.213,
+    "ror": 7.55,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CHLORPROTHIXENE",
+    "pt": "AKATHISIA",
+    "a": 22.0,
+    "n_drug": 602.0,
+    "n_pt": 9779.0,
+    "n_cases": 18045317.0,
+    "prr": 67.586,
+    "ror": 70.112,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CHLORPROTHIXENE",
+    "pt": "EXTRAPYRAMIDAL DISORDER",
+    "a": 27.0,
+    "n_drug": 602.0,
+    "n_pt": 9739.0,
+    "n_cases": 18045317.0,
+    "prr": 83.331,
+    "ror": 87.197,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CHLORPROTHIXENE",
+    "pt": "MUSCLE RIGIDITY",
+    "a": 9.0,
+    "n_drug": 602.0,
+    "n_pt": 9372.0,
+    "n_cases": 18045317.0,
+    "prr": 28.813,
+    "ror": 29.235,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "chlorprothixene",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['CHLORPROTHIXENE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (290 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "cinnarizine",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['CINNARIZINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "CINNARIZINE",
+    "pt": "TREMOR",
+    "a": 6.0,
+    "n_drug": 133.0,
+    "n_pt": 128863.0,
+    "n_cases": 18045317.0,
+    "prr": 6.318,
+    "ror": 6.569,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "cinnarizine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['CINNARIZINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (96 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "cisapride",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['CISAPRIDE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (69 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "cisapride",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['CISAPRIDE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (69 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "citalopram",
+  "liability": "orthostatic_hypotension",
+  "label": 1,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100002771'] stereo ['CID000002771']",
+  "quote": [
+   "CID100002771\tCID000002771\tC0020651\tNone\tcommon\t0.01\t1\tLLT\tC0020651\tOrthostatic hypotension",
+   "CID100002771\tCID000002771\tC0020651\tNone\tcommon\t0.01\t1\tPT\tC0020651\tOrthostatic hypotension",
+   "CID100002771\tCID000002771\tC0020651\tNone\tfrequent\t0.01\t1\tLLT\tC0020651\tOrthostatic hypotension",
+   "CID100002771\tCID000002771\tC0020651\tNone\tfrequent\t0.01\t1\tPT\tC0020651\tOrthostatic hypotension",
+   "CID100002771\tCID000002771\tC0020651\tNone\tpostmarketing\t0\t0.001\tLLT\tC0020651\tOrthostatic hypotension",
+   "CID100002771\tCID000002771\tC0020651\tNone\tpostmarketing\t0\t0.001\tPT\tC0020651\tOrthostatic hypotension"
+  ],
+  "frequency": [
+   {
+    "pt": "Orthostatic hypotension",
+    "drug_frequency_upper": "1",
+    "placebo_frequency_upper": null,
+    "adjusted": "1",
+    "placebo_uncontrolled": true,
+    "meets_threshold": true,
+    "frequency_desc": [
+     "common",
+     "frequent",
+     "postmarketing"
+    ]
+   }
+  ],
+  "derived": {
+   "positive_only_placebo_uncontrolled": true,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "clothiapine",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['CLOTHIAPINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "CLOTHIAPINE",
+    "pt": "AKATHISIA",
+    "a": 7.0,
+    "n_drug": 532.0,
+    "n_pt": 9779.0,
+    "n_cases": 18045317.0,
+    "prr": 24.297,
+    "ror": 24.608,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CLOTHIAPINE",
+    "pt": "MUSCLE RIGIDITY",
+    "a": 5.0,
+    "n_drug": 532.0,
+    "n_pt": 9372.0,
+    "n_cases": 18045317.0,
+    "prr": 18.105,
+    "ror": 18.268,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CLOTHIAPINE",
+    "pt": "PARKINSONISM",
+    "a": 3.0,
+    "n_drug": 532.0,
+    "n_pt": 7640.0,
+    "n_cases": 18045317.0,
+    "prr": 13.324,
+    "ror": 13.394,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CLOTHIAPINE",
+    "pt": "TREMOR",
+    "a": 23.0,
+    "n_drug": 532.0,
+    "n_pt": 128863.0,
+    "n_cases": 18045317.0,
+    "prr": 6.055,
+    "ror": 6.283,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CLOTHIAPINE",
+    "pt": "EXTRAPYRAMIDAL DISORDER",
+    "a": 7.0,
+    "n_drug": 532.0,
+    "n_pt": 9739.0,
+    "n_cases": 18045317.0,
+    "prr": 24.397,
+    "ror": 24.709,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CLOTHIAPINE",
+    "pt": "DYSTONIA",
+    "a": 6.0,
+    "n_drug": 532.0,
+    "n_pt": 9862.0,
+    "n_cases": 18045317.0,
+    "prr": 20.649,
+    "ror": 20.873,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "clozapine",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['CLOZAPINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "CLOZAPINE",
+    "pt": "TARDIVE DYSKINESIA",
+    "a": 375.0,
+    "n_drug": 102038.0,
+    "n_pt": 10566.0,
+    "n_cases": 18045317.0,
+    "prr": 6.471,
+    "ror": 6.491,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CLOZAPINE",
+    "pt": "DYSTONIA",
+    "a": 763.0,
+    "n_drug": 102038.0,
+    "n_pt": 9862.0,
+    "n_cases": 18045317.0,
+    "prr": 14.746,
+    "ror": 14.849,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CLOZAPINE",
+    "pt": "PARKINSONISM",
+    "a": 394.0,
+    "n_drug": 102038.0,
+    "n_pt": 7640.0,
+    "n_cases": 18045317.0,
+    "prr": 9.562,
+    "ror": 9.595,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CLOZAPINE",
+    "pt": "AKATHISIA",
+    "a": 508.0,
+    "n_drug": 102038.0,
+    "n_pt": 9779.0,
+    "n_cases": 18045317.0,
+    "prr": 9.636,
+    "ror": 9.679,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CLOZAPINE",
+    "pt": "EXTRAPYRAMIDAL DISORDER",
+    "a": 546.0,
+    "n_drug": 102038.0,
+    "n_pt": 9739.0,
+    "n_cases": 18045317.0,
+    "prr": 10.444,
+    "ror": 10.495,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CLOZAPINE",
+    "pt": "MUSCLE RIGIDITY",
+    "a": 279.0,
+    "n_drug": 102038.0,
+    "n_pt": 9372.0,
+    "n_cases": 18045317.0,
+    "prr": 5.396,
+    "ror": 5.408,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "clozapine",
+  "liability": "orthostatic_hypotension",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['CLOZAPINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": [
+   {
+    "ingredient": "CLOZAPINE",
+    "pt": "ORTHOSTATIC HYPOTENSION",
+    "a": 604.0,
+    "n_drug": 102038.0,
+    "n_pt": 13593.0,
+    "n_cases": 18045317.0,
+    "prr": 8.177,
+    "ror": 8.22,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "cyamemazine",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['CYAMEMAZINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "CYAMEMAZINE",
+    "pt": "DYSTONIA",
+    "a": 13.0,
+    "n_drug": 5974.0,
+    "n_pt": 9862.0,
+    "n_cases": 18045317.0,
+    "prr": 3.986,
+    "ror": 3.992,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CYAMEMAZINE",
+    "pt": "PARKINSONISM",
+    "a": 9.0,
+    "n_drug": 5974.0,
+    "n_pt": 7640.0,
+    "n_cases": 18045317.0,
+    "prr": 3.561,
+    "ror": 3.565,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CYAMEMAZINE",
+    "pt": "MUSCLE RIGIDITY",
+    "a": 30.0,
+    "n_drug": 5974.0,
+    "n_pt": 9372.0,
+    "n_cases": 18045317.0,
+    "prr": 9.697,
+    "ror": 9.741,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CYAMEMAZINE",
+    "pt": "AKATHISIA",
+    "a": 11.0,
+    "n_drug": 5974.0,
+    "n_pt": 9779.0,
+    "n_cases": 18045317.0,
+    "prr": 3.4,
+    "ror": 3.405,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "CYAMEMAZINE",
+    "pt": "EXTRAPYRAMIDAL DISORDER",
+    "a": 137.0,
+    "n_drug": 5974.0,
+    "n_pt": 9739.0,
+    "n_cases": 18045317.0,
+    "prr": 43.084,
+    "ror": 44.072,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "cyclizine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100006726'] stereo ['CID000006726']",
+  "quote": "no frequency row for mapped PTs ['Orthostatic hypotension', 'Postural dizziness']; meddra_all_se lists: []; drug has 0 meddra_freq rows, 109 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": true,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "dapiprazole",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['DAPIPRAZOLE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (15 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "dexfenfluramine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['DEXFENFLURAMINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (2 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "dihydroergocristine",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['DIHYDROERGOCRISTINE', 'DIHYDROERGOCRISTINE MESYLATE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (1 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "dihydroergocristine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['DIHYDROERGOCRISTINE', 'DIHYDROERGOCRISTINE MESYLATE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (1 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "disulfiram",
+  "liability": "eps",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100003117'] stereo ['CID000003117']",
+  "quote": "no frequency row for mapped PTs ['Extrapyramidal disorder', 'Akathisia', 'Dystonia', 'Parkinsonism', 'Tardive dyskinesia', 'Tremor', 'Muscle rigidity']; meddra_all_se lists: []; drug has 0 meddra_freq rows, 65 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": true,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "domperidone",
+  "liability": "eps",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100003151'] stereo ['CID000003151']",
+  "quote": "no frequency row for mapped PTs ['Extrapyramidal disorder', 'Akathisia', 'Dystonia', 'Parkinsonism', 'Tardive dyskinesia', 'Tremor', 'Muscle rigidity']; meddra_all_se lists: ['Dystonia']; drug has 10 meddra_freq rows, 87 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": [
+    "Dystonia"
+   ]
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "domperidone",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100003151'] stereo ['CID000003151']",
+  "quote": "no frequency row for mapped PTs ['Orthostatic hypotension', 'Postural dizziness']; meddra_all_se lists: []; drug has 10 meddra_freq rows, 87 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "dordaviprone",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['DORDAVIPRONE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (24 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "doxazosin",
+  "liability": "orthostatic_hypotension",
+  "label": 1,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100003157'] stereo ['CID000003157']",
+  "quote": [
+   "CID100003157\tCID000003157\tC0020651\tNone\t0%\t0\t0\tLLT\tC0020651\tOrthostatic hypotension",
+   "CID100003157\tCID000003157\tC0020651\tNone\t0%\t0\t0\tPT\tC0020651\tOrthostatic hypotension",
+   "CID100003157\tCID000003157\tC0020651\tNone\t0.3%\t0.003\t0.003\tLLT\tC0020651\tOrthostatic hypotension",
+   "CID100003157\tCID000003157\tC0020651\tNone\t0.3%\t0.003\t0.003\tPT\tC0020651\tOrthostatic hypotension",
+   "CID100003157\tCID000003157\tC0020651\tNone\t1%\t0.01\t0.01\tLLT\tC0020651\tOrthostatic hypotension",
+   "CID100003157\tCID000003157\tC0020651\tNone\t1%\t0.01\t0.01\tPT\tC0020651\tOrthostatic hypotension",
+   "CID100003157\tCID000003157\tC0020651\tNone\t1.2%\t0.012\t0.012\tLLT\tC0020651\tOrthostatic hypotension",
+   "CID100003157\tCID000003157\tC0020651\tNone\t1.2%\t0.012\t0.012\tPT\tC0020651\tOrthostatic hypotension",
+   "CID100003157\tCID000003157\tC0020651\tNone\t2.2%\t0.022\t0.022\tLLT\tC0020651\tOrthostatic hypotension",
+   "CID100003157\tCID000003157\tC0020651\tNone\t2.2%\t0.022\t0.022\tPT\tC0020651\tOrthostatic hypotension",
+   "CID100003157\tCID000003157\tC0020651\tplacebo\t0%\t0\t0\tLLT\tC0020651\tOrthostatic hypotension",
+   "CID100003157\tCID000003157\tC0020651\tplacebo\t0%\t0\t0\tPT\tC0020651\tOrthostatic hypotension",
+   "CID100003157\tCID000003157\tC0020651\tplacebo\t0.6%\t0.006\t0.006\tLLT\tC0020651\tOrthostatic hypotension",
+   "CID100003157\tCID000003157\tC0020651\tplacebo\t0.6%\t0.006\t0.006\tPT\tC0020651\tOrthostatic hypotension"
+  ],
+  "frequency": [
+   {
+    "pt": "Orthostatic hypotension",
+    "drug_frequency_upper": "0.022",
+    "placebo_frequency_upper": "0.006",
+    "adjusted": "0.016",
+    "placebo_uncontrolled": false,
+    "meets_threshold": true,
+    "frequency_desc": [
+     "0%",
+     "0.3%",
+     "1%",
+     "1.2%",
+     "2.2%"
+    ]
+   }
+  ],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "ebastine",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['EBASTINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (297 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "ebastine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['EBASTINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (297 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "fenoldopam",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['FENOLDOPAM'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (2 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "fenoldopam",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['FENOLDOPAM'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (2 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "fexofenadine",
+  "liability": "eps",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100003348'] stereo ['CID000003348']",
+  "quote": "no frequency row for mapped PTs ['Extrapyramidal disorder', 'Akathisia', 'Dystonia', 'Parkinsonism', 'Tardive dyskinesia', 'Tremor', 'Muscle rigidity']; meddra_all_se lists: []; drug has 332 meddra_freq rows, 119 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "flibanserin",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['FLIBANSERIN'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "FLIBANSERIN",
+    "pt": "TREMOR",
+    "a": 13.0,
+    "n_drug": 1964.0,
+    "n_pt": 128863.0,
+    "n_cases": 18045317.0,
+    "prr": 0.927,
+    "ror": 0.926,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "flunarizine",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['FLUNARIZINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "FLUNARIZINE",
+    "pt": "AKATHISIA",
+    "a": 12.0,
+    "n_drug": 315.0,
+    "n_pt": 9779.0,
+    "n_cases": 18045317.0,
+    "prr": 70.383,
+    "ror": 73.131,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "FLUNARIZINE",
+    "pt": "PARKINSONISM",
+    "a": 4.0,
+    "n_drug": 315.0,
+    "n_pt": 7640.0,
+    "n_cases": 18045317.0,
+    "prr": 30.008,
+    "ror": 30.381,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "flunarizine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['FLUNARIZINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (96 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "fluspirilene",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['FLUSPIRILENE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (5 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "formoterol",
+  "liability": "eps",
+  "label": 1,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100003410'] stereo ['CID000003410']",
+  "quote": [
+   "CID100003410\tCID000003410\tC0040822\tNone\t1.9%\t0.019\t0.019\tLLT\tC0040822\tTremor",
+   "CID100003410\tCID000003410\tC0040822\tNone\t1.9%\t0.019\t0.019\tPT\tC0040822\tTremor",
+   "CID100003410\tCID000003410\tC0040822\tNone\t2%\t0.02\t0.02\tLLT\tC0040822\tTremor",
+   "CID100003410\tCID000003410\tC0040822\tNone\t2%\t0.02\t0.02\tPT\tC0040822\tTremor",
+   "CID100003410\tCID000003410\tC0040822\tNone\t3%\t0.03\t0.03\tLLT\tC0040822\tTremor",
+   "CID100003410\tCID000003410\tC0040822\tNone\t3%\t0.03\t0.03\tPT\tC0040822\tTremor",
+   "CID100003410\tCID000003410\tC0040822\tNone\t4%\t0.04\t0.04\tLLT\tC0040822\tTremor",
+   "CID100003410\tCID000003410\tC0040822\tNone\t4%\t0.04\t0.04\tPT\tC0040822\tTremor",
+   "CID100003410\tCID000003410\tC0040822\tplacebo\t0.4%\t0.004\t0.004\tLLT\tC0040822\tTremor",
+   "CID100003410\tCID000003410\tC0040822\tplacebo\t0.4%\t0.004\t0.004\tPT\tC0040822\tTremor"
+  ],
+  "frequency": [
+   {
+    "pt": "Tremor",
+    "drug_frequency_upper": "0.04",
+    "placebo_frequency_upper": "0.004",
+    "adjusted": "0.036",
+    "placebo_uncontrolled": false,
+    "meets_threshold": true,
+    "frequency_desc": [
+     "1.9%",
+     "2%",
+     "3%",
+     "4%"
+    ]
+   }
+  ],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "gentian violet",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['GENTIAN VIOLET'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (3 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "gentian violet",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['GENTIAN VIOLET'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (3 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "ibogaine",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['IBOGAINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (8 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "ifenprodil",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['IFENPRODIL'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (17 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "ifenprodil",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['IFENPRODIL'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (17 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "indoramin",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['INDORAMIN'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (2 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "iptacopan",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['IPTACOPAN'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (38 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "isoproterenol",
+  "liability": "eps",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100003779'] stereo ['CID000003779']",
+  "quote": "no frequency row for mapped PTs ['Extrapyramidal disorder', 'Akathisia', 'Dystonia', 'Parkinsonism', 'Tardive dyskinesia', 'Tremor', 'Muscle rigidity']; meddra_all_se lists: ['Tremor', 'Tremor']; drug has 0 meddra_freq rows, 55 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": true,
+   "listed_without_frequency": [
+    "Tremor"
+   ]
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "isoproterenol",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100003779'] stereo ['CID000003779']",
+  "quote": "no frequency row for mapped PTs ['Orthostatic hypotension', 'Postural dizziness']; meddra_all_se lists: []; drug has 0 meddra_freq rows, 55 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": true,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "ketanserin",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['KETANSERIN'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (4 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "ketanserin",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['KETANSERIN'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (4 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "lumateperone",
+  "liability": "orthostatic_hypotension",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['LUMATEPERONE', 'LUMATEPERONE TOSYLATE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": [
+   {
+    "ingredient": "LUMATEPERONE",
+    "pt": "ORTHOSTATIC HYPOTENSION",
+    "a": 47.0,
+    "n_drug": 7198.0,
+    "n_pt": 13593.0,
+    "n_cases": 18045317.0,
+    "prr": 8.695,
+    "ror": 8.746,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "mavorixafor",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['MAVORIXAFOR'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (1 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "melperone",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['MELPERONE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "MELPERONE",
+    "pt": "PARKINSONISM",
+    "a": 3.0,
+    "n_drug": 493.0,
+    "n_pt": 7640.0,
+    "n_cases": 18045317.0,
+    "prr": 14.378,
+    "ror": 14.46,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "MELPERONE",
+    "pt": "TARDIVE DYSKINESIA",
+    "a": 3.0,
+    "n_drug": 493.0,
+    "n_pt": 10566.0,
+    "n_cases": 18045317.0,
+    "prr": 10.395,
+    "ror": 10.453,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "MELPERONE",
+    "pt": "AKATHISIA",
+    "a": 4.0,
+    "n_drug": 493.0,
+    "n_pt": 9779.0,
+    "n_cases": 18045317.0,
+    "prr": 14.978,
+    "ror": 15.092,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "MELPERONE",
+    "pt": "MUSCLE RIGIDITY",
+    "a": 3.0,
+    "n_drug": 493.0,
+    "n_pt": 9372.0,
+    "n_cases": 18045317.0,
+    "prr": 11.72,
+    "ror": 11.786,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "melperone",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['MELPERONE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (208 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "mephedrone",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['MEPHEDRONE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (14 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "mephedrone",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['MEPHEDRONE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (14 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "methoxamine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['METHOXAMINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (7 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "metopimazine",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['METOPIMAZINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "METOPIMAZINE",
+    "pt": "TREMOR",
+    "a": 15.0,
+    "n_drug": 483.0,
+    "n_pt": 128863.0,
+    "n_cases": 18045317.0,
+    "prr": 4.349,
+    "ror": 4.457,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "mianserin",
+  "liability": "eps",
+  "label": 1,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100004184'] stereo ['CID000004184']",
+  "quote": [
+   "CID100004184\tCID000004184\tC0040822\tNone\tcommon\t0.01\t1\tLLT\tC0040822\tTremor",
+   "CID100004184\tCID000004184\tC0040822\tNone\tcommon\t0.01\t1\tPT\tC0040822\tTremor"
+  ],
+  "frequency": [
+   {
+    "pt": "Tremor",
+    "drug_frequency_upper": "1",
+    "placebo_frequency_upper": null,
+    "adjusted": "1",
+    "placebo_uncontrolled": true,
+    "meets_threshold": true,
+    "frequency_desc": [
+     "common"
+    ]
+   }
+  ],
+  "derived": {
+   "positive_only_placebo_uncontrolled": true,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "mianserin",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100004184'] stereo ['CID000004184']",
+  "quote": "no frequency row for mapped PTs ['Orthostatic hypotension', 'Postural dizziness']; meddra_all_se lists: []; drug has 21 meddra_freq rows, 138 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "miconazole",
+  "liability": "eps",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100004189'] stereo ['CID000004189']",
+  "quote": "no frequency row for mapped PTs ['Extrapyramidal disorder', 'Akathisia', 'Dystonia', 'Parkinsonism', 'Tardive dyskinesia', 'Tremor', 'Muscle rigidity']; meddra_all_se lists: []; drug has 144 meddra_freq rows, 122 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "miconazole",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100004189'] stereo ['CID000004189']",
+  "quote": "no frequency row for mapped PTs ['Orthostatic hypotension', 'Postural dizziness']; meddra_all_se lists: []; drug has 144 meddra_freq rows, 122 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "midomafetamine",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['MIDOMAFETAMINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "MIDOMAFETAMINE",
+    "pt": "AKATHISIA",
+    "a": 3.0,
+    "n_drug": 1763.0,
+    "n_pt": 9779.0,
+    "n_cases": 18045317.0,
+    "prr": 3.141,
+    "ror": 3.144,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "MIDOMAFETAMINE",
+    "pt": "MUSCLE RIGIDITY",
+    "a": 3.0,
+    "n_drug": 1763.0,
+    "n_pt": 9372.0,
+    "n_cases": 18045317.0,
+    "prr": 3.277,
+    "ror": 3.281,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "midomafetamine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['MIDOMAFETAMINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (319 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "naphazoline",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100004436'] stereo ['CID000004436']",
+  "quote": "no frequency row for mapped PTs ['Orthostatic hypotension', 'Postural dizziness']; meddra_all_se lists: []; drug has 11 meddra_freq rows, 50 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "norepinephrine",
+  "liability": "eps",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100000951'] stereo ['CID000439260']",
+  "quote": "no frequency row for mapped PTs ['Extrapyramidal disorder', 'Akathisia', 'Dystonia', 'Parkinsonism', 'Tardive dyskinesia', 'Tremor', 'Muscle rigidity']; meddra_all_se lists: []; drug has 0 meddra_freq rows, 38 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": true,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "norepinephrine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100000951'] stereo ['CID000439260']",
+  "quote": "no frequency row for mapped PTs ['Orthostatic hypotension', 'Postural dizziness']; meddra_all_se lists: []; drug has 0 meddra_freq rows, 38 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": true,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "norfluoxetine",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['NORFLUOXETINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (5 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "norfluoxetine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['NORFLUOXETINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (5 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "perphenazine",
+  "liability": "eps",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100004748'] stereo ['CID000004748']",
+  "quote": "no frequency row for mapped PTs ['Extrapyramidal disorder', 'Akathisia', 'Dystonia', 'Parkinsonism', 'Tardive dyskinesia', 'Tremor', 'Muscle rigidity']; meddra_all_se lists: ['Extrapyramidal disorder', 'Parkinsonism', 'Parkinsonism', 'Akathisia', 'Akathisia', 'Tardive dyskinesia', 'Tardive dyskinesia', 'Akathisia']; drug has 0 meddra_freq rows, 231 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": true,
+   "listed_without_frequency": [
+    "Akathisia",
+    "Extrapyramidal disorder",
+    "Parkinsonism",
+    "Tardive dyskinesia"
+   ]
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "perphenazine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100004748'] stereo ['CID000004748']",
+  "quote": "no frequency row for mapped PTs ['Orthostatic hypotension', 'Postural dizziness']; meddra_all_se lists: ['Orthostatic hypotension', 'Orthostatic hypotension']; drug has 0 meddra_freq rows, 231 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": true,
+   "listed_without_frequency": [
+    "Orthostatic hypotension"
+   ]
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "phenoxybenzamine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100004768'] stereo ['CID000004768']",
+  "quote": "no frequency row for mapped PTs ['Orthostatic hypotension', 'Postural dizziness']; meddra_all_se lists: ['Orthostatic hypotension', 'Orthostatic hypotension']; drug has 0 meddra_freq rows, 16 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": true,
+   "listed_without_frequency": [
+    "Orthostatic hypotension"
+   ]
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "phenylpropanolamine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['PHENYLPROPANOLAMINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (27 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "pimozide",
+  "liability": "eps",
+  "label": 1,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100016362'] stereo ['CID000016362']",
+  "quote": [
+   "CID100016362\tCID000016362\tC0015371\tNone\tpostmarketing\t0\t0.001\tLLT\tC0015371\tExtrapyramidal disorder",
+   "CID100016362\tCID000016362\tC0015371\tNone\tpostmarketing\t0\t0.001\tPT\tC0015371\tExtrapyramidal disorder",
+   "CID100016362\tCID000016362\tC0026837\tNone\t2%\t0.02\t0.02\tLLT\tC0026837\tMuscle rigidity",
+   "CID100016362\tCID000016362\tC0026837\tNone\t2%\t0.02\t0.02\tPT\tC0026837\tMuscle rigidity",
+   "CID100016362\tCID000016362\tC0026837\tNone\tpostmarketing\t0\t0.001\tLLT\tC0026837\tMuscle rigidity",
+   "CID100016362\tCID000016362\tC0026837\tNone\tpostmarketing\t0\t0.001\tPT\tC0026837\tMuscle rigidity",
+   "CID100016362\tCID000016362\tC0026837\tplacebo\t0%\t0\t0\tLLT\tC0026837\tMuscle rigidity",
+   "CID100016362\tCID000016362\tC0026837\tplacebo\t0%\t0\t0\tPT\tC0026837\tMuscle rigidity",
+   "CID100016362\tCID000016362\tC0040822\tNone\t2.78%\t0.0277778\t0.0277778\tLLT\tC0040822\tTremor",
+   "CID100016362\tCID000016362\tC0040822\tNone\t2.78%\t0.0277778\t0.0277778\tPT\tC0040822\tTremor",
+   "CID100016362\tCID000016362\tC0040822\tNone\tpostmarketing\t0\t0.001\tLLT\tC0040822\tTremor",
+   "CID100016362\tCID000016362\tC0040822\tNone\tpostmarketing\t0\t0.001\tPT\tC0040822\tTremor",
+   "CID100016362\tCID000016362\tC0392156\tNone\t8%\t0.08\t0.08\tLLT\tC0392156\tAkathisia",
+   "CID100016362\tCID000016362\tC0392156\tNone\t8%\t0.08\t0.08\tPT\tC0392156\tAkathisia",
+   "CID100016362\tCID000016362\tC0392156\tNone\tpostmarketing\t0\t0.001\tLLT\tC0392156\tAkathisia",
+   "CID100016362\tCID000016362\tC0392156\tNone\tpostmarketing\t0\t0.001\tPT\tC0392156\tAkathisia",
+   "CID100016362\tCID000016362\tC0392156\tplacebo\t0%\t0\t0\tLLT\tC0392156\tAkathisia",
+   "CID100016362\tCID000016362\tC0392156\tplacebo\t0%\t0\t0\tPT\tC0392156\tAkathisia",
+   "CID100016362\tCID000016362\tC0686347\tNone\tpostmarketing\t0\t0.001\tLLT\tC0686347\tTardive dyskinesia",
+   "CID100016362\tCID000016362\tC0686347\tNone\tpostmarketing\t0\t0.001\tPT\tC0686347\tTardive dyskinesia"
+  ],
+  "frequency": [
+   {
+    "pt": "Extrapyramidal disorder",
+    "drug_frequency_upper": "0.001",
+    "placebo_frequency_upper": null,
+    "adjusted": "0.001",
+    "placebo_uncontrolled": true,
+    "meets_threshold": false,
+    "frequency_desc": [
+     "postmarketing"
+    ]
+   },
+   {
+    "pt": "Akathisia",
+    "drug_frequency_upper": "0.08",
+    "placebo_frequency_upper": "0",
+    "adjusted": "0.08",
+    "placebo_uncontrolled": false,
+    "meets_threshold": true,
+    "frequency_desc": [
+     "8%",
+     "postmarketing"
+    ]
+   },
+   {
+    "pt": "Tardive dyskinesia",
+    "drug_frequency_upper": "0.001",
+    "placebo_frequency_upper": null,
+    "adjusted": "0.001",
+    "placebo_uncontrolled": true,
+    "meets_threshold": false,
+    "frequency_desc": [
+     "postmarketing"
+    ]
+   },
+   {
+    "pt": "Tremor",
+    "drug_frequency_upper": "0.0277778",
+    "placebo_frequency_upper": null,
+    "adjusted": "0.0277778",
+    "placebo_uncontrolled": true,
+    "meets_threshold": true,
+    "frequency_desc": [
+     "2.78%",
+     "postmarketing"
+    ]
+   },
+   {
+    "pt": "Muscle rigidity",
+    "drug_frequency_upper": "0.02",
+    "placebo_frequency_upper": "0",
+    "adjusted": "0.02",
+    "placebo_uncontrolled": false,
+    "meets_threshold": true,
+    "frequency_desc": [
+     "2%",
+     "postmarketing"
+    ]
+   }
+  ],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": [
+    "Parkinsonism"
+   ]
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "pimozide",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100016362'] stereo ['CID000016362']",
+  "quote": "no frequency row for mapped PTs ['Orthostatic hypotension', 'Postural dizziness']; meddra_all_se lists: ['Orthostatic hypotension', 'Orthostatic hypotension']; drug has 253 meddra_freq rows, 231 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": [
+    "Orthostatic hypotension"
+   ]
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "piribedil",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['PIRIBEDIL'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "PIRIBEDIL",
+    "pt": "TREMOR",
+    "a": 8.0,
+    "n_drug": 145.0,
+    "n_pt": 128863.0,
+    "n_cases": 18045317.0,
+    "prr": 7.726,
+    "ror": 8.119,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "piribedil",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['PIRIBEDIL'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (94 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "pizotyline",
+  "liability": "eps",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100027400'] stereo ['CID000027400']",
+  "quote": "no frequency row for mapped PTs ['Extrapyramidal disorder', 'Akathisia', 'Dystonia', 'Parkinsonism', 'Tardive dyskinesia', 'Tremor', 'Muscle rigidity']; meddra_all_se lists: []; drug has 0 meddra_freq rows, 36 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": true,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "pizotyline",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100027400'] stereo ['CID000027400']",
+  "quote": "no frequency row for mapped PTs ['Orthostatic hypotension', 'Postural dizziness']; meddra_all_se lists: []; drug has 0 meddra_freq rows, 36 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": true,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "prucalopride",
+  "liability": "eps",
+  "label": 1,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID103052762'] stereo ['CID003052762']",
+  "quote": [
+   "CID103052762\tCID003052762\tC0040822\tNone\tuncommon\t0.001\t0.01\tLLT\tC0040822\tTremor",
+   "CID103052762\tCID003052762\tC0040822\tNone\tuncommon\t0.001\t0.01\tPT\tC0040822\tTremor"
+  ],
+  "frequency": [
+   {
+    "pt": "Tremor",
+    "drug_frequency_upper": "0.01",
+    "placebo_frequency_upper": null,
+    "adjusted": "0.01",
+    "placebo_uncontrolled": true,
+    "meets_threshold": true,
+    "frequency_desc": [
+     "uncommon"
+    ]
+   }
+  ],
+  "derived": {
+   "positive_only_placebo_uncontrolled": true,
+   "positive_only_at_boundary": true,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "psilocin",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['PSILOCIN'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (3 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "psilocin",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['PSILOCIN'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (3 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "pyrovalerone",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['PYROVALERONE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (7 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "pyrovalerone",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['PYROVALERONE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (7 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "quercetin",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['QUERCETIN'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (15 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "quinacrine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['QUINACRINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (32 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "racepinephrine",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['RACEPINEPHRINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (8 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "racepinephrine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['RACEPINEPHRINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (8 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "reserpine",
+  "liability": "eps",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100005052'] stereo ['CID000005770']",
+  "quote": "no frequency row for mapped PTs ['Extrapyramidal disorder', 'Akathisia', 'Dystonia', 'Parkinsonism', 'Tardive dyskinesia', 'Tremor', 'Muscle rigidity']; meddra_all_se lists: ['Parkinsonism', 'Parkinsonism']; drug has 0 meddra_freq rows, 75 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": true,
+   "listed_without_frequency": [
+    "Parkinsonism"
+   ]
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "rilmenidine",
+  "liability": "orthostatic_hypotension",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['RILMENIDINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": [
+   {
+    "ingredient": "RILMENIDINE",
+    "pt": "ORTHOSTATIC HYPOTENSION",
+    "a": 7.0,
+    "n_drug": 723.0,
+    "n_pt": 13593.0,
+    "n_cases": 18045317.0,
+    "prr": 12.859,
+    "ror": 12.975,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "sarpogrelate",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['SARPOGRELATE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (10 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "serotonin",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['SEROTONIN'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "SEROTONIN",
+    "pt": "TREMOR",
+    "a": 3.0,
+    "n_drug": 77.0,
+    "n_pt": 128863.0,
+    "n_cases": 18045317.0,
+    "prr": 5.456,
+    "ror": 5.637,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "sulpiride",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['SULPIRIDE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "SULPIRIDE",
+    "pt": "TARDIVE DYSKINESIA",
+    "a": 10.0,
+    "n_drug": 1058.0,
+    "n_pt": 10566.0,
+    "n_cases": 18045317.0,
+    "prr": 16.157,
+    "ror": 16.301,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "SULPIRIDE",
+    "pt": "DYSTONIA",
+    "a": 13.0,
+    "n_drug": 1058.0,
+    "n_pt": 9862.0,
+    "n_cases": 18045317.0,
+    "prr": 22.512,
+    "ror": 22.779,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "SULPIRIDE",
+    "pt": "PARKINSONISM",
+    "a": 42.0,
+    "n_drug": 1058.0,
+    "n_pt": 7640.0,
+    "n_cases": 18045317.0,
+    "prr": 94.276,
+    "ror": 98.132,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "SULPIRIDE",
+    "pt": "TREMOR",
+    "a": 26.0,
+    "n_drug": 1058.0,
+    "n_pt": 128863.0,
+    "n_cases": 18045317.0,
+    "prr": 3.442,
+    "ror": 3.503,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "SULPIRIDE",
+    "pt": "EXTRAPYRAMIDAL DISORDER",
+    "a": 29.0,
+    "n_drug": 1058.0,
+    "n_pt": 9739.0,
+    "n_cases": 18045317.0,
+    "prr": 50.937,
+    "ror": 52.344,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "SULPIRIDE",
+    "pt": "AKATHISIA",
+    "a": 5.0,
+    "n_drug": 1058.0,
+    "n_pt": 9779.0,
+    "n_cases": 18045317.0,
+    "prr": 8.725,
+    "ror": 8.761,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "sulpiride",
+  "liability": "orthostatic_hypotension",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['SULPIRIDE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": [
+   {
+    "ingredient": "SULPIRIDE",
+    "pt": "ORTHOSTATIC HYPOTENSION",
+    "a": 8.0,
+    "n_drug": 1058.0,
+    "n_pt": 13593.0,
+    "n_cases": 18045317.0,
+    "prr": 10.043,
+    "ror": 10.112,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "tamsulosin",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['TAMSULOSIN'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "TAMSULOSIN",
+    "pt": "PARKINSONISM",
+    "a": 7.0,
+    "n_drug": 8396.0,
+    "n_pt": 7640.0,
+    "n_cases": 18045317.0,
+    "prr": 1.97,
+    "ror": 1.971,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "TAMSULOSIN",
+    "pt": "EXTRAPYRAMIDAL DISORDER",
+    "a": 7.0,
+    "n_drug": 8396.0,
+    "n_pt": 9739.0,
+    "n_cases": 18045317.0,
+    "prr": 1.545,
+    "ror": 1.546,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "TAMSULOSIN",
+    "pt": "MUSCLE RIGIDITY",
+    "a": 7.0,
+    "n_drug": 8396.0,
+    "n_pt": 9372.0,
+    "n_cases": 18045317.0,
+    "prr": 1.606,
+    "ror": 1.606,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "TAMSULOSIN",
+    "pt": "TREMOR",
+    "a": 60.0,
+    "n_drug": 8396.0,
+    "n_pt": 128863.0,
+    "n_cases": 18045317.0,
+    "prr": 1.001,
+    "ror": 1.001,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "tandospirone",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['TANDOSPIRONE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "TANDOSPIRONE",
+    "pt": "AKATHISIA",
+    "a": 3.0,
+    "n_drug": 43.0,
+    "n_pt": 9779.0,
+    "n_cases": 18045317.0,
+    "prr": 128.782,
+    "ror": 138.366,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "tasimelteon",
+  "liability": "eps",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID109794842'] stereo ['CID010220503']",
+  "quote": "no frequency row for mapped PTs ['Extrapyramidal disorder', 'Akathisia', 'Dystonia', 'Parkinsonism', 'Tardive dyskinesia', 'Tremor', 'Muscle rigidity']; meddra_all_se lists: []; drug has 24 meddra_freq rows, 12 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "tasimelteon",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID109794842'] stereo ['CID010220503']",
+  "quote": "no frequency row for mapped PTs ['Orthostatic hypotension', 'Postural dizziness']; meddra_all_se lists: []; drug has 24 meddra_freq rows, 12 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": false,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "tegaserod",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['TEGASEROD', 'TEGASEROD MALEATE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (33 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "tegaserod",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['TEGASEROD', 'TEGASEROD MALEATE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (33 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "terfenadine",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['TERFENADINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (10 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "terfenadine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['TERFENADINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (10 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "tetrahydropalmatine",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['TETRAHYDROPALMATINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (16 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "thiethylperazine",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['THIETHYLPERAZINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (8 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "thiethylperazine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['THIETHYLPERAZINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (8 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "thiothixene",
+  "liability": "eps",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100005454'] stereo ['CID000941651']",
+  "quote": "no frequency row for mapped PTs ['Extrapyramidal disorder', 'Akathisia', 'Dystonia', 'Parkinsonism', 'Tardive dyskinesia', 'Tremor', 'Muscle rigidity']; meddra_all_se lists: ['Extrapyramidal disorder', 'Akathisia', 'Akathisia', 'Parkinsonism', 'Tardive dyskinesia', 'Tardive dyskinesia']; drug has 0 meddra_freq rows, 145 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": true,
+   "listed_without_frequency": [
+    "Akathisia",
+    "Extrapyramidal disorder",
+    "Parkinsonism",
+    "Tardive dyskinesia"
+   ]
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "thiothixene",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "SIDER",
+  "source_id": "SIDER 4.1 clinical.sider_frequencies/sider_side_effects; STITCH flat ['CID100005454'] stereo ['CID000941651']",
+  "quote": "no frequency row for mapped PTs ['Orthostatic hypotension', 'Postural dizziness']; meddra_all_se lists: []; drug has 0 meddra_freq rows, 145 meddra_all_se rows",
+  "frequency": [],
+  "derived": {
+   "positive_only_placebo_uncontrolled": false,
+   "positive_only_at_boundary": false,
+   "no_frequency_rows": true,
+   "listed_without_frequency": []
+  },
+  "rule_note": "P35 rule: positive iff mapped PT placebo-adjusted frequency_upper>=1% (raw if no placebo row)"
+ },
+ {
+  "inn": "tiapride",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['TIAPRIDE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "TIAPRIDE",
+    "pt": "MUSCLE RIGIDITY",
+    "a": 3.0,
+    "n_drug": 405.0,
+    "n_pt": 9372.0,
+    "n_cases": 18045317.0,
+    "prr": 14.267,
+    "ror": 14.366,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "TIAPRIDE",
+    "pt": "EXTRAPYRAMIDAL DISORDER",
+    "a": 37.0,
+    "n_drug": 405.0,
+    "n_pt": 9739.0,
+    "n_cases": 18045317.0,
+    "prr": 169.918,
+    "ror": 186.902,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "TIAPRIDE",
+    "pt": "DYSTONIA",
+    "a": 8.0,
+    "n_drug": 405.0,
+    "n_pt": 9862.0,
+    "n_cases": 18045317.0,
+    "prr": 36.172,
+    "ror": 36.881,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "TIAPRIDE",
+    "pt": "PARKINSONISM",
+    "a": 21.0,
+    "n_drug": 405.0,
+    "n_pt": 7640.0,
+    "n_cases": 18045317.0,
+    "prr": 122.806,
+    "ror": 129.468,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "yohimbine",
+  "liability": "eps",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['YOHIMBINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": "ingredient present in faers_signal (17 PT rows); no row for mapped PTs ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "yohimbine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['YOHIMBINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (17 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "zotepine",
+  "liability": "eps",
+  "label": 1,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['ZOTEPINE'] AND pt IN ['AKATHISIA', 'DYSTONIA', 'EXTRAPYRAMIDAL DISORDER', 'MUSCLE RIGIDITY', 'PARKINSONISM', 'TARDIVE DYSKINESIA', 'TREMOR']",
+  "quote": [
+   {
+    "ingredient": "ZOTEPINE",
+    "pt": "TARDIVE DYSKINESIA",
+    "a": 3.0,
+    "n_drug": 187.0,
+    "n_pt": 10566.0,
+    "n_cases": 18045317.0,
+    "prr": 27.406,
+    "ror": 27.837,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "ZOTEPINE",
+    "pt": "PARKINSONISM",
+    "a": 4.0,
+    "n_drug": 187.0,
+    "n_pt": 7640.0,
+    "n_cases": 18045317.0,
+    "prr": 50.549,
+    "ror": 51.632,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "ZOTEPINE",
+    "pt": "EXTRAPYRAMIDAL DISORDER",
+    "a": 8.0,
+    "n_drug": 187.0,
+    "n_pt": 9739.0,
+    "n_cases": 18045317.0,
+    "prr": 79.332,
+    "ror": 82.833,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "ZOTEPINE",
+    "pt": "MUSCLE RIGIDITY",
+    "a": 7.0,
+    "n_drug": 187.0,
+    "n_pt": 9372.0,
+    "n_cases": 18045317.0,
+    "prr": 72.129,
+    "ror": 74.895,
+    "quarters": "2012q4..2026q3"
+   },
+   {
+    "ingredient": "ZOTEPINE",
+    "pt": "DYSTONIA",
+    "a": 4.0,
+    "n_drug": 187.0,
+    "n_pt": 9862.0,
+    "n_cases": 18045317.0,
+    "prr": 39.155,
+    "ror": 39.989,
+    "quarters": "2012q4..2026q3"
+   }
+  ],
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ },
+ {
+  "inn": "zotepine",
+  "liability": "orthostatic_hypotension",
+  "label": 0,
+  "tier": "FAERS",
+  "source_id": "core.faers_signal WHERE upper(ingredient) IN ['ZOTEPINE'] AND pt IN ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "quote": "ingredient present in faers_signal (77 PT rows); no row for mapped PTs ['ORTHOSTATIC HYPOTENSION', 'POSTURAL DIZZINESS']",
+  "frequency": null,
+  "rule_note": "positive iff mapped PT PRR>=2 AND a>=3; negative iff ingredient present, no qualifying mapped PT"
+ }
+]

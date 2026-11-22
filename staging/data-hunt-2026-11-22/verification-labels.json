@@ -1,0 +1,1212 @@
+[
+ {
+  "inn": "alizapride",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "WRONG",
+  "note": "core.faers_signal re-derived (ingredient names ['ALIZAPRIDE', 'ALIZAPRIDE HYDROCHLORIDE']): qualifying [('DYSTONIA', 9.0, 61.0), ('TREMOR', 6.0, 3.1)]. openFDA live re-query: DISAGREES ([['DYSTONIA', 11, 5.9], ['TREMOR', 33, 2.1]], n_drug 2009). staged exact-match `ingredient IN ['ALIZAPRIDE']` missed salt-named ingredient rows ['ALIZAPRIDE HYDROCHLORIDE']; qualifying rows are under those names.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "amiodarone",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['AMIODARONE HCL', 'AMIODARONE HYDROCHLORIDE INJECTION', 'AMIODARONE', 'AMIODARONE HYDROCHLORIDE 150MG/100ML = 1.5 MG/ML APP PHARMACEUTICALS. SCHAMBURG, ILL. 60173']): qualifying [('PARKINSONISM', 13.0, 2.6), ('PARKINSONISM', 16.0, 2.3), ('TREMOR', 12.0, 4.7), ('TREMOR', 240.0, 2.9)]. openFDA live re-query: DISAGREES ([], n_drug 64997). weak signal (min PRR<3 or max a<5); qualifying signal only PARKINSONISM a=16 PRR 2.3 (near threshold); openFDA live all-time data disagrees (signal unstable across sources).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "apraclonidine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "SIDER re-lookup (stereo ['CID000002216']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 141 freq rows, 201 all_se rows.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "armodafinil",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "SIDER",
+  "rederived_label": 1,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID009690109']): rows exist; re-derived label 1; PubChem name->CID agrees; mapped PTs [('tremor', '0.01', '0')]; 189 freq rows, 112 all_se rows. tremor-only EPS positive (Tremor is in the P35 map). positive only at exactly the 1% boundary.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "astemizole",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['ASTEMIZOLE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: DISAGREES ([['TREMOR', 3, 3.9]], n_drug 97). openFDA live all-time data disagrees (signal unstable across sources).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "astemizole",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['ASTEMIZOLE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "benperidol",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['BENPERIDOL']): qualifying [('EXTRAPYRAMIDAL DISORDER', 9.0, 198.7)]. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "benztropine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['BENZTROPINE', 'BENZTROPINE MESYLATE']): qualifying [('ORTHOSTATIC HYPOTENSION', 8.0, 6.1), ('ORTHOSTATIC HYPOTENSION', 3.0, 5.0)]. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "blonanserin",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['BLONANSERIN']): qualifying [('MUSCLE RIGIDITY', 6.0, 41.3), ('PARKINSONISM', 12.0, 101.4), ('DYSTONIA', 6.0, 39.2), ('TARDIVE DYSKINESIA', 4.0, 24.4)]. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "blonanserin",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['BLONANSERIN']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: DISAGREES ([['ORTHOSTATIC HYPOTENSION', 4, 7.4], ['DIZZINESS POSTURAL', 3, 10.0]], n_drug 654). 'DIZZINESS POSTURAL' (the actual FAERS PT spelling) would flip this to positive: a=3.0 PRR=22.8; verbatim 'POSTURAL DIZZINESS' never exists in FAERS; openFDA live all-time data disagrees (signal unstable across sources).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "bromopride",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['BROMOPRIDE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: DISAGREES ([['TREMOR', 7, 2.4]], n_drug 367). openFDA live all-time data disagrees (signal unstable across sources).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "bromperidol",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['BROMPERIDOL']): qualifying [('DYSTONIA', 4.0, 138.2), ('TARDIVE DYSKINESIA', 3.0, 96.7)]. openFDA live re-query: agrees. weak signal (min PRR<3 or max a<5).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "bromperidol",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['BROMPERIDOL']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "cannabidiol",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['CANNABIDIOL']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "carbamazepine",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "SIDER",
+  "rederived_label": 1,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000002554']): rows exist; re-derived label 1; PubChem name->CID agrees; mapped PTs [('tremor', '1', '0.01')]; 638 freq rows, 633 all_se rows. tremor-only EPS positive (Tremor is in the P35 map).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "cariprazine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['CARIPRAZINE HYDROCHLORIDE', 'CARIPRAZINE']): qualifying [('ORTHOSTATIC HYPOTENSION', 38.0, 7.0)]. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "cefixime",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID005362065']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 17 freq rows, 94 all_se rows. Eligibility note: antibiotic: DRD2 Ki likely assay artefact; eligible only if Cmax+Ki rows exist.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "chlorprothixene",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['CHLORPROTHIXENE', 'CHLORPROTHIXENE HYDROCHLORIDE']): qualifying [('TREMOR', 31.0, 7.2), ('EXTRAPYRAMIDAL DISORDER', 3.0, 57.9), ('AKATHISIA', 22.0, 67.6), ('EXTRAPYRAMIDAL DISORDER', 27.0, 83.3)]. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "chlorprothixene",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['CHLORPROTHIXENE', 'CHLORPROTHIXENE HYDROCHLORIDE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: DISAGREES ([['ORTHOSTATIC HYPOTENSION', 5, 4.9]], n_drug 1232). openFDA live all-time data disagrees (signal unstable across sources).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "cinnarizine",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['CINNARIZINE']): qualifying [('TREMOR', 6.0, 6.3)]. openFDA live re-query: agrees. tremor-only EPS positive.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "cinnarizine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['CINNARIZINE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: DISAGREES ([['ORTHOSTATIC HYPOTENSION', 14, 16.5], ['DIZZINESS POSTURAL', 3, 6.3]], n_drug 1026). openFDA live all-time data disagrees (signal unstable across sources).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "cisapride",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['CISAPRIDE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "cisapride",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['CISAPRIDE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "citalopram",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 1,
+  "tier": "SIDER",
+  "rederived_label": 1,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000002771']): rows exist; re-derived label 1; PubChem name->CID agrees; mapped PTs [('orthostatic hypotension', '1', None)]; 1338 freq rows, 789 all_se rows. placebo-uncontrolled row only (raw frequency used per prereg).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "clothiapine",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['CLOTHIAPINE']): qualifying [('DYSTONIA', 6.0, 20.6), ('TREMOR', 23.0, 6.1), ('AKATHISIA', 7.0, 24.3), ('MUSCLE RIGIDITY', 5.0, 18.1)]. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "clozapine",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['CLOZAPINE ACTAVIS', 'CLOZAPINE (CLOZAPINE)', 'CLOZAPINE TABLETS', 'CLOZAPINE']): qualifying [('AKATHISIA', 508.0, 9.6), ('EXTRAPYRAMIDAL DISORDER', 546.0, 10.4), ('MUSCLE RIGIDITY', 279.0, 5.4), ('PARKINSONISM', 394.0, 9.6)]. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "clozapine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['CLOZAPINE (CLOZAPINE)', 'CLOZAPINE ACTAVIS', 'CLOZAPINE TABLETS', 'CLOZAPINE']): qualifying [('ORTHOSTATIC HYPOTENSION', 604.0, 8.2)]. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "cyamemazine",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['CYAMEMAZINE']): qualifying [('DYSTONIA', 13.0, 4.0), ('PARKINSONISM', 9.0, 3.6), ('MUSCLE RIGIDITY', 30.0, 9.7), ('AKATHISIA', 11.0, 3.4)]. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "cyclizine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000006726']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 0 freq rows, 109 all_se rows. negative rests on a drug with zero meddra_freq rows (record only in all_se); prereg counts it negative.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "dapiprazole",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['DAPIPRAZOLE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "dexfenfluramine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['DEXFENFLURAMINE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "dihydroergocristine",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['DIHYDROERGOCRISTINE MESYLATE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "dihydroergocristine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['DIHYDROERGOCRISTINE MESYLATE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "disulfiram",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000003117']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 0 freq rows, 65 all_se rows. negative rests on a drug with zero meddra_freq rows (record only in all_se); prereg counts it negative.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "domperidone",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000003151']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 10 freq rows, 87 all_se rows. all_se lists mapped PT(s) ['Dystonia'] without a >=1% frequency row; negative by rule, clinically doubtful.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "domperidone",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "SIDER re-lookup (stereo ['CID000003151']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 10 freq rows, 87 all_se rows.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "dordaviprone",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['DORDAVIPRONE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "doxazosin",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 1,
+  "tier": "SIDER",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "SIDER re-lookup (stereo ['CID000003157']): rows exist; re-derived label 1; PubChem name->CID agrees; mapped PTs [('orthostatic hypotension', '0.022', '0.006')]; 783 freq rows, 459 all_se rows.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "ebastine",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['EBASTINE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "ebastine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['EBASTINE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "fenoldopam",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['FENOLDOPAM']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "fenoldopam",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['FENOLDOPAM']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "fexofenadine",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "SIDER re-lookup (stereo ['CID000003348']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 332 freq rows, 119 all_se rows.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "flibanserin",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['FLIBANSERIN']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "flunarizine",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['FLUNARIZINE HYDROCHLORIDE', 'FLUNARIZINE']): qualifying [('AKATHISIA', 12.0, 70.4), ('PARKINSONISM', 4.0, 30.0)]. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "flunarizine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['FLUNARIZINE HYDROCHLORIDE', 'FLUNARIZINE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "fluspirilene",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['FLUSPIRILENE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "formoterol",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "SIDER",
+  "rederived_label": 1,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000003410']): rows exist; re-derived label 1; PubChem name->CID agrees; mapped PTs [('tremor', '0.04', '0.004')]; 202 freq rows, 173 all_se rows. tremor-only EPS positive (Tremor is in the P35 map).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "gentian violet",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['GENTIAN VIOLET']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. Eligibility note: topical antiseptic dye; no CNS indication.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "gentian violet",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['GENTIAN VIOLET']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. Eligibility note: topical antiseptic dye; no CNS indication.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "ibogaine",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "INELIGIBLE",
+  "note": "core.faers_signal re-derived (ingredient names ['IBOGAINE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. Ineligible: unapproved research/ethnobotanical alkaloid.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "ifenprodil",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['IFENPRODIL']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: DISAGREES ([['TREMOR', 4, 2.1]], n_drug 242). openFDA live all-time data disagrees (signal unstable across sources).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "ifenprodil",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['IFENPRODIL']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "indoramin",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['INDORAMIN']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "iptacopan",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['IPTACOPAN HYDROCHLORIDE', 'IPTACOPAN']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "isoproterenol",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000003779']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 0 freq rows, 55 all_se rows. negative rests on a drug with zero meddra_freq rows (record only in all_se); prereg counts it negative. all_se lists mapped PT(s) ['Tremor'] without a >=1% frequency row; negative by rule, clinically doubtful. Eligibility note: synthetic catecholamine, approved IV cardiac drug; not CNS.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "isoproterenol",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000003779']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 0 freq rows, 55 all_se rows. negative rests on a drug with zero meddra_freq rows (record only in all_se); prereg counts it negative. Eligibility note: synthetic catecholamine, approved IV cardiac drug; not CNS.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "ketanserin",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['KETANSERIN']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "ketanserin",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['KETANSERIN']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "lumateperone",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['LUMATEPERONE']): qualifying [('ORTHOSTATIC HYPOTENSION', 47.0, 8.7)]. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "mavorixafor",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['MAVORIXAFOR']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "melperone",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['MELPERONE', 'MELPERONE (MELPERONE)', 'MELPERONE HYDROCHLORIDE']): qualifying [('PARKINSONISM', 3.0, 14.4), ('AKATHISIA', 4.0, 15.0), ('MUSCLE RIGIDITY', 3.0, 11.7), ('TREMOR', 3.0, 3.3)]. openFDA live re-query: agrees. weak signal (min PRR<3 or max a<5).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "melperone",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['MELPERONE', 'MELPERONE (MELPERONE)', 'MELPERONE HYDROCHLORIDE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "mephedrone",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "INELIGIBLE",
+  "note": "core.faers_signal re-derived (ingredient names ['MEPHEDRONE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. Ineligible: illicit research/recreational cathinone, no therapeutic use.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "mephedrone",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "INELIGIBLE",
+  "note": "core.faers_signal re-derived (ingredient names ['MEPHEDRONE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. Ineligible: illicit research/recreational cathinone, no therapeutic use.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "methoxamine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['METHOXAMINE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "metopimazine",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['METOPIMAZINE']): qualifying [('TREMOR', 15.0, 4.3)]. openFDA live re-query: agrees. tremor-only EPS positive.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "mianserin",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "SIDER",
+  "rederived_label": 1,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000004184']): rows exist; re-derived label 1; PubChem name->CID agrees; mapped PTs [('tremor', '1', None)]; 21 freq rows, 138 all_se rows. tremor-only EPS positive (Tremor is in the P35 map). placebo-uncontrolled row only (raw frequency used per prereg).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "mianserin",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "SIDER re-lookup (stereo ['CID000004184']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 21 freq rows, 138 all_se rows.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "miconazole",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000004189']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 144 freq rows, 122 all_se rows. Eligibility note: topical/antifungal; DRD2/alpha1 Ki likely off-target screen data.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "miconazole",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000004189']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 144 freq rows, 122 all_se rows. Eligibility note: topical/antifungal; DRD2/alpha1 Ki likely off-target screen data.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "midomafetamine",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "INELIGIBLE",
+  "note": "core.faers_signal re-derived (ingredient names ['MIDOMAFETAMINE']): qualifying [('AKATHISIA', 3.0, 3.1), ('MUSCLE RIGIDITY', 3.0, 3.3)]. openFDA live re-query: agrees. weak signal (min PRR<3 or max a<5). Ineligible: MDMA: Schedule I, investigational only, not an approved therapeutic.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "midomafetamine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "INELIGIBLE",
+  "note": "core.faers_signal re-derived (ingredient names ['MIDOMAFETAMINE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. Ineligible: MDMA: Schedule I, investigational only, not an approved therapeutic.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "naphazoline",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "SIDER re-lookup (stereo ['CID000004436']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 11 freq rows, 50 all_se rows.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "norepinephrine",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000439260']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 0 freq rows, 38 all_se rows. negative rests on a drug with zero meddra_freq rows (record only in all_se); prereg counts it negative. Eligibility note: endogenous catecholamine (approved IV vasopressor); eligibility doubtful for a CNS-liability universe.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "norepinephrine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000439260']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 0 freq rows, 38 all_se rows. negative rests on a drug with zero meddra_freq rows (record only in all_se); prereg counts it negative. Eligibility note: endogenous catecholamine (approved IV vasopressor); eligibility doubtful for a CNS-liability universe.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "norfluoxetine",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "INELIGIBLE",
+  "note": "core.faers_signal re-derived (ingredient names ['NORFLUOXETINE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. Ineligible: active metabolite of fluoxetine, not marketed as a drug.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "norfluoxetine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "INELIGIBLE",
+  "note": "core.faers_signal re-derived (ingredient names ['NORFLUOXETINE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. Ineligible: active metabolite of fluoxetine, not marketed as a drug.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "perphenazine",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000004748']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 0 freq rows, 231 all_se rows. negative rests on a drug with zero meddra_freq rows (record only in all_se); prereg counts it negative. all_se lists mapped PT(s) ['Akathisia', 'Extrapyramidal disorder', 'Parkinsonism', 'Tardive dyskinesia'] without a >=1% frequency row; negative by rule, clinically doubtful.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "perphenazine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000004748']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 0 freq rows, 231 all_se rows. negative rests on a drug with zero meddra_freq rows (record only in all_se); prereg counts it negative. all_se lists mapped PT(s) ['Orthostatic hypotension'] without a >=1% frequency row; negative by rule, clinically doubtful.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "phenoxybenzamine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000004768']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 0 freq rows, 16 all_se rows. negative rests on a drug with zero meddra_freq rows (record only in all_se); prereg counts it negative. all_se lists mapped PT(s) ['Orthostatic hypotension'] without a >=1% frequency row; negative by rule, clinically doubtful.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "phenylpropanolamine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['PHENYLPROPANOLAMINE', 'PHENYLPROPANOLAMINE HYDROCHLORIDE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "pimozide",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "SIDER",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "SIDER re-lookup (stereo ['CID000016362']): rows exist; re-derived label 1; PubChem name->CID agrees; mapped PTs [('extrapyramidal disorder', '0.001', None), ('muscle rigidity', '0.02', '0'), ('tremor', '0.0277778', None), ('akathisia', '0.08', '0'), ('tardive dyskinesia', '0.001', None)]; 253 freq rows, 231 all_se rows.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "pimozide",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000016362']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 253 freq rows, 231 all_se rows. all_se lists mapped PT(s) ['Orthostatic hypotension'] without a >=1% frequency row; negative by rule, clinically doubtful.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "piribedil",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['PIRIBEDIL']): qualifying [('TREMOR', 8.0, 7.7)]. openFDA live re-query: agrees. tremor-only EPS positive.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "piribedil",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['PIRIBEDIL']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: DISAGREES ([['ORTHOSTATIC HYPOTENSION', 6, 21.2]], n_drug 342). openFDA live all-time data disagrees (signal unstable across sources).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "pizotyline",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000027400']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 0 freq rows, 36 all_se rows. negative rests on a drug with zero meddra_freq rows (record only in all_se); prereg counts it negative.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "pizotyline",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000027400']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 0 freq rows, 36 all_se rows. negative rests on a drug with zero meddra_freq rows (record only in all_se); prereg counts it negative.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "prucalopride",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "SIDER",
+  "rederived_label": 1,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID003052762']): rows exist; re-derived label 1; PubChem name->CID agrees; mapped PTs [('tremor', '0.01', None)]; 55 freq rows, 83 all_se rows. tremor-only EPS positive (Tremor is in the P35 map). placebo-uncontrolled row only (raw frequency used per prereg). positive only at exactly the 1% boundary.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "psilocin",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "INELIGIBLE",
+  "note": "core.faers_signal re-derived (ingredient names ['PSILOCIN']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. Ineligible: research psychedelic / active metabolite of psilocybin, not an approved drug.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "psilocin",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "INELIGIBLE",
+  "note": "core.faers_signal re-derived (ingredient names ['PSILOCIN']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. Ineligible: research psychedelic / active metabolite of psilocybin, not an approved drug.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "pyrovalerone",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['PYROVALERONE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. Eligibility note: stimulant formerly marketed (Centroton), withdrawn/controlled; therapeutic status doubtful.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "pyrovalerone",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['PYROVALERONE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. Eligibility note: stimulant formerly marketed (Centroton), withdrawn/controlled; therapeutic status doubtful.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "quercetin",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "INELIGIBLE",
+  "note": "core.faers_signal re-derived (ingredient names ['QUERCETIN']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. Ineligible: dietary flavonoid/supplement, not a therapeutic drug.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "quinacrine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['QUINACRINE', 'QUINACRINE HYDROCHLORIDE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "racepinephrine",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['RACEPINEPHRINE', 'RACEPINEPHRINE HYDROCHLORIDE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. SIDER has epinephrine under a different stereo CID (no match under P35 enantiomer rule), so FAERS tier is defensible. Eligibility note: racemic epinephrine, endogenous catecholamine analogue (approved inhaled/OTC).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "racepinephrine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['RACEPINEPHRINE', 'RACEPINEPHRINE HYDROCHLORIDE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. SIDER has epinephrine under a different stereo CID (no match under P35 enantiomer rule), so FAERS tier is defensible. Eligibility note: racemic epinephrine, endogenous catecholamine analogue (approved inhaled/OTC).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "reserpine",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000005770']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 0 freq rows, 75 all_se rows. negative rests on a drug with zero meddra_freq rows (record only in all_se); prereg counts it negative. all_se lists mapped PT(s) ['Parkinsonism'] without a >=1% frequency row; negative by rule, clinically doubtful.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "rilmenidine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['RILMENIDINE', 'RILMENIDINE PHOSPHATE']): qualifying [('ORTHOSTATIC HYPOTENSION', 7.0, 12.9), ('ORTHOSTATIC HYPOTENSION', 3.0, 14.4)]. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "sarpogrelate",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['SARPOGRELATE', 'SARPOGRELATE HYDROCHLORIDE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "serotonin",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "INELIGIBLE",
+  "note": "core.faers_signal re-derived (ingredient names ['SEROTONIN']): qualifying [('TREMOR', 3.0, 5.5)]. openFDA live re-query: agrees. tremor-only EPS positive; weak signal (min PRR<3 or max a<5). Ineligible: endogenous neurotransmitter, not a therapeutic drug.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "sulpiride",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['SULPIRIDE']): qualifying [('DYSTONIA', 13.0, 22.5), ('PARKINSONISM', 42.0, 94.3), ('EXTRAPYRAMIDAL DISORDER', 29.0, 50.9), ('AKATHISIA', 5.0, 8.7)]. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "sulpiride",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['SULPIRIDE']): qualifying [('ORTHOSTATIC HYPOTENSION', 8.0, 10.0)]. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "tamsulosin",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['TAMSULOSIN (TAMSULOSIN)', 'TAMSULOSIN', 'TAMSULOSIN CAPSULES', 'TAMSULOSIN HCL']): qualifying [('MUSCLE RIGIDITY', 13.0, 2.7)]. openFDA live re-query: agrees. tier misattributed: tamsulosin has a SIDER record (STITCH stereo CID000129211, 566 freq rows, no mapped EPS PT), so the hierarchy sets label 0 from SIDER, not FAERS. Label 0 stands. (FAERS ingredient-variant aggregation would have given 1 via Muscle rigidity a=13 PRR 2.75, but FAERS is not consulted.)",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "tandospirone",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['TANDOSPIRONE CITRATE', 'TANDOSPIRONE']): qualifying [('AKATHISIA', 3.0, 128.8)]. openFDA live re-query: agrees. weak signal (min PRR<3 or max a<5).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "tasimelteon",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "SIDER re-lookup (stereo ['CID010220503']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 24 freq rows, 12 all_se rows.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "tasimelteon",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "SIDER re-lookup (stereo ['CID010220503']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 24 freq rows, 12 all_se rows.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "tegaserod",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['TEGASEROD', 'TEGASEROD MALEATE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "tegaserod",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['TEGASEROD', 'TEGASEROD MALEATE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "terfenadine",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['TERFENADINE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "terfenadine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['TERFENADINE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "tetrahydropalmatine",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['TETRAHYDROPALMATINE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees. Eligibility note: herbal alkaloid, approved only in China.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "thiethylperazine",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['THIETHYLPERAZINE', 'THIETHYLPERAZINE MALATE', 'THIETHYLPERAZINE MALEATE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: DISAGREES ([['TREMOR', 3, 2.1]], n_drug 180). openFDA live all-time data disagrees (signal unstable across sources).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "thiethylperazine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['THIETHYLPERAZINE', 'THIETHYLPERAZINE MALATE', 'THIETHYLPERAZINE MALEATE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "thiothixene",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000941651']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 0 freq rows, 145 all_se rows. negative rests on a drug with zero meddra_freq rows (record only in all_se); prereg counts it negative. all_se lists mapped PT(s) ['Akathisia', 'Extrapyramidal disorder', 'Parkinsonism', 'Tardive dyskinesia'] without a >=1% frequency row; negative by rule, clinically doubtful.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "thiothixene",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "SIDER",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "SIDER re-lookup (stereo ['CID000941651']): rows exist; re-derived label 0; PubChem name->CID agrees; mapped PTs none; 0 freq rows, 145 all_se rows. negative rests on a drug with zero meddra_freq rows (record only in all_se); prereg counts it negative.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "tiapride",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['TIAPRIDE', 'TIAPRIDE HYDROCHLORIDE']): qualifying [('DYSTONIA', 5.0, 13.3), ('DYSTONIA', 8.0, 36.2), ('PARKINSONISM', 21.0, 122.8), ('PARKINSONISM', 7.0, 24.0)]. openFDA live re-query: agrees. weak signal (min PRR<3 or max a<5).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "yohimbine",
+  "liability": "eps",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "core.faers_signal re-derived (ingredient names ['YOHIMBINE', 'YOHIMBINE HYDROCHLORIDE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: DISAGREES ([['TREMOR', 4, 6.0]], n_drug 84). openFDA live all-time data disagrees (signal unstable across sources).",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "yohimbine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['YOHIMBINE HYDROCHLORIDE', 'YOHIMBINE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "zotepine",
+  "liability": "eps",
+  "staged_label": 1,
+  "tier": "FAERS",
+  "rederived_label": 1,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['ZOTEPINE']): qualifying [('EXTRAPYRAMIDAL DISORDER', 8.0, 79.3), ('MUSCLE RIGIDITY', 7.0, 72.1), ('PARKINSONISM', 4.0, 50.5), ('TARDIVE DYSKINESIA', 3.0, 27.4)]. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ },
+ {
+  "inn": "zotepine",
+  "liability": "orthostatic_hypotension",
+  "staged_label": 0,
+  "tier": "FAERS",
+  "rederived_label": 0,
+  "verdict": "VERIFIED",
+  "note": "core.faers_signal re-derived (ingredient names ['ZOTEPINE']): no mapped PT with PRR>=2 and a>=3. openFDA live re-query: agrees.",
+  "check_inn": "OK"
+ }
+]

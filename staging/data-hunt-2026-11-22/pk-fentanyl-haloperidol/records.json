@@ -1,0 +1,120 @@
+[
+ {
+  "id": "holley1983-aggregate-iv",
+  "drug": "haloperidol",
+  "route": "IV",
+  "species": "human",
+  "kind": "aggregate_pk_not_micro_parameters",
+  "source": "PMID 6831826; DOI 10.1038/clpt.1983.65; Clin Pharmacol Ther 33(4):477-84",
+  "locator": "PubMed abstract (full text not obtainable)",
+  "verbatim_quote": "Haloperidol kinetics were determined after oral and intravenous drug doses in 15 men. Mean elimination t1/2 for the subjects was 17.9 +/- 6.4 (SD) hr. After 0.125 mg/kg IV, mean distribution t1/2s in six subjects were 0.19 +/- 0.07 and 2 +/- 1 hr, and in 12 subjects mean clearance was 11.8 +/- 2.9 ml/kg/min and mean steady-state volume of distribution was 17.8 +/- 6.5 l/kg.",
+  "population": "healthy men, 0.125 mg/kg IV",
+  "values": {
+   "CL_mL_per_kg_per_min": {
+    "mean": 11.8,
+    "sd": 2.9,
+    "n": 12
+   },
+   "Vss_L_per_kg": {
+    "mean": 17.8,
+    "sd": 6.5,
+    "n": 12
+   },
+   "t_half_distribution_h": {
+    "alpha": [
+     0.19,
+     0.07
+    ],
+    "beta": [
+     2,
+     1
+    ],
+    "n": 6
+   },
+   "t_half_elim_h": [
+    17.9,
+    6.4
+   ]
+  },
+  "V1": null,
+  "V2": null,
+  "V3": null,
+  "Q2": null,
+  "Q3": null,
+  "value_origin": "text (abstract)",
+  "status": "already known to repo; V1/V2/V3/Q NOT obtained"
+ },
+ {
+  "id": "chang1992-aggregate-iv",
+  "drug": "haloperidol",
+  "route": "IV",
+  "species": "human",
+  "kind": "aggregate_pk_not_micro_parameters",
+  "source": "PMID 1579624; Psychopharmacology 106(4):517-22",
+  "locator": "PubMed abstract",
+  "verbatim_quote": "The mean plasma clearance was 21.71/h and the mean volume of distribution during the distribution phase was 1754.3 1.",
+  "population": "8 Chinese schizophrenic patients, three-compartment fit",
+  "values": {
+   "CL_L_per_h": 21.7,
+   "V_distribution_phase_L": 1754.3,
+   "t_half_elim_h_model_dependent": 54.8
+  },
+  "note": "abstract OCR renders '21.71/h' and '1754.3 1' (= 21.7 L/h, 1754.3 L). Micro-parameters not printed in abstract.",
+  "V1": null,
+  "V2": null,
+  "V3": null,
+  "Q2": null,
+  "Q3": null,
+  "value_origin": "text (abstract)",
+  "status": "already known to repo"
+ },
+ {
+  "id": "cheng1987-aggregate-iv",
+  "drug": "haloperidol",
+  "route": "IV",
+  "species": "human",
+  "kind": "aggregate_pk_not_micro_parameters",
+  "source": "PMID 3108922; Psychopharmacology (Berl) 1987",
+  "locator": "PubMed abstract",
+  "verbatim_quote": "The blood clearance was then calculated to be 550 +/- 133 ml/min. The volume of distribution at steady state (Vdss) was large (7.9 +/- 2.5 l/kg).",
+  "population": "9 psychotic patients, 1.5-5 mg IV and/or oral",
+  "values": {
+   "blood_CL_mL_per_min": [
+    550,
+    133
+   ],
+   "Vdss_L_per_kg": [
+    7.9,
+    2.5
+   ]
+  },
+  "V1": null,
+  "V2": null,
+  "V3": null,
+  "value_origin": "text (abstract)",
+  "status": "already known to repo; non-compartmental"
+ },
+ {
+  "id": "holley1983-consistency-check",
+  "drug": "haloperidol",
+  "kind": "consistency_check",
+  "value_origin": "model_derived",
+  "method": "Arithmetic on the abstract's own means, 70 kg reference weight assumed (not from paper). CL = 11.8 mL/kg/min = 0.708 L/kg/h. Vz = CL*t1/2/ln2 = 0.708*17.9/0.693 = 18.3 L/kg versus printed Vss 17.8 L/kg (3% apart, consistent). For 70 kg: CL ~ 49.6 L/h, Vss ~ 1246 L.",
+  "implication": "Any V1+V2+V3 must sum to ~17.8 L/kg (+/-6.5 SD) and CL ~11.8 mL/kg/min. Chang 1992's CL 21.7 L/h is ~2.3x lower than Holley's ~50 L/h for 70 kg, a patient-vs-volunteer discrepancy to argue, not average."
+ },
+ {
+  "id": "gap1-microparams",
+  "drug": "haloperidol",
+  "route": "IV",
+  "kind": "EMPTY",
+  "status": "searched-and-empty",
+  "reason": "no human IV haloperidol V1/V2/V3/Q source with a readable table found; see searched_empty.json"
+ },
+ {
+  "id": "gap2-paired-occupancy",
+  "drug": "haloperidol",
+  "kind": "EMPTY",
+  "status": "searched-and-empty",
+  "reason": "no new open-access source printing paired dose/plasma/occupancy per subject; see searched_empty.json"
+ }
+]

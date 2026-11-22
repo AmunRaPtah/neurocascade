@@ -1,0 +1,442 @@
+[
+ {
+  "folder": "cmax",
+  "index": 0,
+  "inn": "aclidinium bromide",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "Quote verbatim in PMC10691958 Table 2 (extraction spacing \"C max ,\"); title/PMID match; N=20 healthy Chinese; aclidinium column Day 9 gmean 341.3 (gCV 40.2), Day 1 238.6. Dosing: Day 1 single, 96 h washout, BID Days 5-8, morning dose Day 9. TUDORZA label quote verified (setid 6f92cceb). Caveat: study used Genuair DPI, label is Pressair device; healthy not COPD."
+ },
+ {
+  "folder": "cmax",
+  "index": 1,
+  "inn": "apomorphine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "Quote verbatim in PMC8571442 Table 3 (extraction spacing); column header APL 20 mg/SC-APO 3 mg/SC-APO-GO 3 mg gives 6.01 = SC-APO 3 mg, n=2, geometric mean (CV%) per methods. Single dose, PD pts OFF episodes, PMID/title match. APOKYN label quote verified (setid 3235535d). Caveat: n=2 only, CV 9.7% unreliable; 3 mg is within label range."
+ },
+ {
+  "folder": "cmax",
+  "index": 2,
+  "inn": "atropine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "ATNAA label (596c7a8f) 12.3 Table 2: \"C max (mean \u00b1 standard deviation) 13 \u00b1 3 ng/mL\", single ATNAA IM injection, 24 healthy adults, 2.1 mg atropine + 600 mg pralidoxime. Usual-dose quote verified in a different label (atropine sulfate injection d5e07279, IV 0.5-1 mg). Caveat: Cmax measured with co-administered pralidoxime; label does not state basis explicitly (assumed total); usual-dose label is a different product/route."
+ },
+ {
+  "folder": "cmax",
+  "index": 3,
+  "inn": "cannabidiol",
+  "parameter": "Cmax",
+  "verdict": "WRONG",
+  "note": "REGIMEN DISCREPANCY: record says 5 mg/kg BID x14 d; source (PMC12741916) says 2.5 mg/kg BID x3 d then 5 mg/kg BID x11 d. Value 428.1 (NM column, Table 1, N=15) correct; units ng/mL inferred (table unitless). Epidiolex quote verified. Original verifier note: Quote verbatim in PMC12741916 Table 1 (steady state CBD Cmax, IM 302.5 / NM 428.1 / RM 435.9, mean \u00b1 SD; NM N=15). Table gives no units (ng/mL inferred). Caveat: regimen was 2.5 mg/kg BID x3 d then 5 mg/kg BID x11 d (record says 5 mg/kg BID for 14 d); high-fat meal; NM stratum chosen not overall; Epidiolex label maintenance quote verified (8bf27097)."
+ },
+ {
+  "folder": "cmax",
+  "index": 4,
+  "inn": "cariprazine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "Quote verbatim in PMC11522146 Table 3; Overall Day 28 24.99 (43.1) N=40 correct column. Analyte is Total CAR (cariprazine+DCAR+DDCAR) in nmol/L, not parent; 1.5 mg daily x28 d steady state, male schizophrenia patients (42 dosed). VRAYLAR label quote verified (4b5f7c65). Table caption says \"mean\" with CV%; geometric status per record not independently confirmed."
+ },
+ {
+  "folder": "cmax",
+  "index": 5,
+  "inn": "cyclobenzaprine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "Label 34e57aff verbatim: \"At steady state in healthy subjects receiving 10 mg t.i.d. (n=18), peak plasma concentration was 25.9 ng/mL (range, 12.8-46.1)\". Dose quote verified. Caveat: 10 mg TID is the upper dose, recommended is 5 mg TID; mean not specified in label wording."
+ },
+ {
+  "folder": "cmax",
+  "index": 6,
+  "inn": "desvenlafaxine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "Quote verbatim in PMC10819155 results text (median 135.21, Q1-Q3 104.34-169.67 for 50 mg). Single dose, healthy volunteers; Table 5 shows trials B (50 mg fasting, n=36) and C (50 mg fed, n=36) so fed/fasted pooling inferred (not explicit in sentence); crossover of two formulations. Dose quote verified in label ff837eb1. Caveat: median not mean, pooled fed+fasted, single dose."
+ },
+ {
+  "folder": "cmax",
+  "index": 7,
+  "inn": "droxidopa",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC5833910 Table 2 verbatim: Mean (SD) Cmax Fed 2057 (611), Fasted 3160 (1089), fed n=23, fasted n=24; 300 mg single dose; title/PMID match. Fasted = 3160 correct. Caveat: population is healthy ELDERLY (>=65 y), record says only healthy volunteers. NORTHERA dose quote verified (2179f02c)."
+ },
+ {
+  "folder": "cmax",
+  "index": 8,
+  "inn": "droxidopa",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "Same Table 2 as index 7; fed column 2057 (611), n=23, single 300 mg dose after high-fat/high-calorie meal. Caveat: healthy elderly >=65 y; fed state not a label-standard condition. Dose quote verified."
+ },
+ {
+  "folder": "cmax",
+  "index": 9,
+  "inn": "ecopipam",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC13180694 Table 1 verbatim: plasma ecopipam Cmax 59.4 (84.1) ng/mL geometric mean (CV%); single oral 179.2 mg [14C]-ecopipam, 8 healthy males; title/PMID match. Caveat: investigational, no label; dose not shown to equal clinical dose (record already flags dose_basis_confirmed=false)."
+ },
+ {
+  "folder": "cmax",
+  "index": 10,
+  "inn": "flibanserin",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED",
+  "note": "ADDYI label 3819daf3 12.3 verbatim: \"single 100 mg dose ... healthy premenopausal women (N=8), mean (SD) Cmax was 419 (206) ng/mL\"; dosing quote verified in 2.1. Single dose only (steady state not reported)."
+ },
+ {
+  "folder": "cmax",
+  "index": 11,
+  "inn": "glycopyrronium bromide",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC7791651 Table 2 verbatim; row Day 14 467/464/300/322, columns JP medium, JP high, CA medium (N=17), CA high, so 300 = Caucasian medium. Healthy men, IND/GLY/MF 150/50/80 ug o.d. x14 d via Breezhaler; title/PMID match. Caveat: fixed triple combination not monotherapy; Table 2 statistic (geometric mean vs CV) not stated in text I checked; no usual-dose quote supplied; also only men."
+ },
+ {
+  "folder": "cmax",
+  "index": 12,
+  "inn": "indacaterol",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC7513528 Table 3 verbatim: C max,ss 253 (236 to 273) = geometric LSM (90% CI) for maleate 150 ug o.d., N=51, Day 14, asthma pts on ICS; title match (no PMID cited, source PMC only). Caveat: Table 2 gives arithmetic mean 264 \u00b1 80.2 (CV 30.3%); record uses Table 3 geometric LSM; no usual-dose quote given; asthma not COPD."
+ },
+ {
+  "folder": "cmax",
+  "index": 13,
+  "inn": "iptacopan",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC9636331 verbatim: \"only at the highest dose of 200 mg (mean C max 4520 ng/mL, mean AUC 19 900 h\u00b7ng/mL)\"; AUC 19,900 stated as day 57 200 mg BID; PK profiles at steady state days 29 and 57; PNH monotherapy phase 2. Caveat: Cmax day not explicit in sentence (inferred to be day 57), arithmetic mean; no PMID given. FABHALTA label (a76b5845) 200 mg BID dosing quote confirmed."
+ },
+ {
+  "folder": "cmax",
+  "index": 14,
+  "inn": "ketamine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "Quote and 0.5 mg/kg IM, n=6, 31.8 y, 70.7 kg found verbatim in PMC13275523 text and Table 2 (Grant 1981 ref 36 / Clements 1982 ref 40). Caveats: secondary review (primary not fetched); +/- not specified SD vs SE; healthy-volunteer sub-anaesthetic dose, not label dose. Label (setid 64a483f2) does contain 'human intramuscular dose of 10 mg/kg' but only in the pregnancy/animal-comparison section, not a dosing section."
+ },
+ {
+  "folder": "cmax",
+  "index": 15,
+  "inn": "vemurafenib",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED",
+  "note": "Zelboraf label 38eea320 sec 12.3 quote verbatim: Cmax 62 +/- 17 ug/mL, AUC0-12 601 +/- 170; steady state, 960 mg BID; recommended-dose quote found in sec 2/highlights. Population is 'patients' (label does not name melanoma in that sentence)."
+ },
+ {
+  "folder": "cmax",
+  "index": 16,
+  "inn": "paliperidone",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "Quote verbatim in label 9c2593ed sec 12.2 QT: Cmax ss 113 (8 mg IR) and 45 ng/mL (12 mg ER 'respectively', with standard breakfast). Caveats: fed condition; mean/SD not stated; population not stated; 12 mg is the max dose not the 6 mg initial dose (dosing table confirmed 6/3-12/12 mg/day); the 12 mg value is not in a PK section."
+ },
+ {
+  "folder": "cmax",
+  "index": 17,
+  "inn": "prucalopride",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "Label 6d82dfbd sec 12.3 quote verbatim; 2 mg once daily steady state. Caveat: 7 ng/mL is a approximate 'peak value' of the fluctuation range, not a labelled mean Cmax with SD; population not stated (label says CIC similar to healthy). Usual dose 2 mg adults confirmed in Table 1."
+ },
+ {
+  "folder": "cmax",
+  "index": 18,
+  "inn": "revefenacin",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED",
+  "note": "YUPELRI label 6dfebf04 quote verbatim: Cmax 0.16 ng/mL (0.11, SD) steady state after 175 mcg in COPD patients; parent (not metabolite); usual dose quote verbatim in sec 2. Label does not label the parenthetical as SD (assumed SD)."
+ },
+ {
+  "folder": "cmax",
+  "index": 19,
+  "inn": "solifenacin succinate",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "Label d155c739 sec 12.3 verbatim: steady-state 'ranged from 32.3 to 62.9 ng/mL for the 5 and 10 mg' in healthy volunteers. Caveat: label gives no statistic (mean not stated) and mapping 32.3->5 mg by order is an inference ('respectively'); usual dose quote verbatim."
+ },
+ {
+  "folder": "cmax",
+  "index": 20,
+  "inn": "solifenacin succinate",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "Same sentence as idx 19; 62.9 ng/mL for 10 mg (max dose, not usual 5 mg start). Same caveats: statistic not stated, order-based mapping."
+ },
+ {
+  "folder": "cmax",
+  "index": 21,
+  "inn": "oliceridine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC11227858 (PMID 38974123, Ni et al., Chinese chronic non-cancer pain patients) Table 2 verbatim: 1.5 mg Cmax 65.969 (CV 71.03) geomean, N=10*; units ng/mL from abstract (table lacks units); 2-min IV infusion single dose. Caveat: Cmax is geomean, 1.5 mg column is the 2nd column by header; usual-dose quote 'Initiate treatment with a 1.5 mg dose' verified in label ce167984. PMC full-text endpoint on Europe PMC returned HTTP 500 twice, verified via NCBI efetch instead."
+ },
+ {
+  "folder": "cmax",
+  "index": 22,
+  "inn": "ropinirole",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC11235607 (PMID 37955562) Table 2 row 'Serum concentration 6 h/Cmax, nM' ropinirole Control 4.2 +/- 2.4 verbatim; ropinirole dosage control 8.4 +/- 4.9 mg. Caveats: value is a single 6 h sample assumed Cmax (authors' assumption), not true Cmax; depot formulation; sparse sampling; serum. Usual-dose quote (24 mg max) not checked: label file 'ropi.txt' has no setid in the record (not verified). Europe PMC endpoint 500, used NCBI efetch."
+ },
+ {
+  "folder": "cmax",
+  "index": 23,
+  "inn": "pridopidine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC10043059 Table 4 verbatim: 45 mg bid geometric mean Cmax 618 ng/mL (PRIDE-HD, HD patients). Caveats: table is a QT-prediction table ('observed geometric Cmax'); steady-state inferred from the dosing text; investigational drug; 'clinically relevant dose of 45 mg bid' quote verified."
+ },
+ {
+  "folder": "cmax",
+  "index": 24,
+  "inn": "ulotaront",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC10684410 (PMID 37882999) Table 1 verbatim: Cmax 87.9 (CV 21.6%) geomean alone vs 115 with paroxetine; single oral 25 mg, 24 healthy CYP2D6 NMs. Caveat: geometric mean; 25 mg is a DDI-study dose not a therapeutic dose. Europe PMC 500, used efetch."
+ },
+ {
+  "folder": "cmax",
+  "index": 25,
+  "inn": "ezogabine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC9095778 (XEN496 paper, PMID 35380370) Table 4 verbatim: retigabine 400 mg fasted Cmax mean 729 (SD 301), N=22. Caveat: Table 4 data is from FDA review of study VRX-RET-E22-104 (24 male subjects, single dose, tablet), not this trial; secondary; value mapping to 'fasted' by column order is correct. Dose is single 400 mg, not a label TID regimen."
+ },
+ {
+  "folder": "cmax",
+  "index": 26,
+  "inn": "ezogabine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "Same table: retigabine 400 mg fed Cmax 939 (SD 219), N=22; verbatim. Same caveats (data from FDA review of VRX-RET-E22-104, male volunteers, single dose, fed after high-fat breakfast)."
+ },
+ {
+  "folder": "cmax",
+  "index": 27,
+  "inn": "dexmedetomidine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "IGALMI label 99476e8c sec 12.3 verbatim: Cmax 143 ng/L after 40 mcg sublingual (144 ng/L for 20 mcg IV 90 min) in healthy volunteers. Caveat: 40 mcg is sub-therapeutic (0.33x lowest initial dose, usual unsupervised dose 120 mcg confirmed) and with water drinking at 2 h; statistic not stated; single dose."
+ },
+ {
+  "folder": "cmax",
+  "index": 28,
+  "inn": "carbamoylcholine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "Quote verbatim in Yuvezzi label 12.3 (setid 68198098...); 2.75%/0.1% confirmed in section 3; 1 drop each eye. Value is max-observed 'up to', 6/14 quantifiable, topical systemic exposure, not oral-equivalent."
+ },
+ {
+  "folder": "cmax",
+  "index": 29,
+  "inn": "chloral hydrate",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMID 9522024 abstract quote verbatim; 6131 is the 500 mg drinking-solution reference arm for CH capsule study (n=18 male 21-31). Analyte is metabolite trichloroethanol, not parent; the abstract states 500 mg solution as the study-1 reference but doesn't tie 6131 to a dose in the same sentence (inference)."
+ },
+ {
+  "folder": "cmax",
+  "index": 30,
+  "inn": "clemastine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMID 8930778 abstract quote verbatim (0.577 +/- 0.252 ng/mL/mg, tmax 4.77 h), single oral solution 1/2/4 mg, healthy males. Value is dose-normalized per mg, not absolute; SD/statistic fine."
+ },
+ {
+  "folder": "cmax",
+  "index": 31,
+  "inn": "bupivacaine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC12499247 verbatim: Cmax 258.40 ng/mL, 0.25% bupivacaine HCl 75 mg injection comparator, Table 4 (SD 71.11, n=10). Patients after open inguinal hernia repair; single dose. Comparator arm in a trial of QP002, not a standard PK study; no label cited."
+ },
+ {
+  "folder": "cmax",
+  "index": 32,
+  "inn": "levetiracetam",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED",
+  "note": "PMID 28363098 abstract: brand LEV Cmax 37.8+/-10.4 mg/L, steady-state multiple-dose, 12 epilepsy patients, mean daily dose 2583 mg; generic arm 41.6 not rechecked. Keppra label usual_dose_note text verified verbatim in DailyMed 3ca9df05 section 2.2. Label unbound-fraction claim not checked."
+ },
+ {
+  "folder": "cmax",
+  "index": 33,
+  "inn": "oxcarbazepine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMID 7993989 abstract verbatim: Cmax 25.5 (4.8) umol/L fasted, 6 healthy males, single 600 mg; fed 31.4 (5.3). Analyte is MHD metabolite (abstract: MHD is the major plasma component); record notes this. Trileptal label: recommended daily dose 1200 mg/day confirmed."
+ },
+ {
+  "folder": "cmax",
+  "index": 34,
+  "inn": "miconazole",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMID 11808824 abstract verbatim: mean Cmax 10.7 ng/ml at 18.4 h, Dose Group 1 n=10, single 1200 mg vaginal ovule, healthy premenopausal females. Vaginal route (local), not systemic therapeutic. '1200 mg per vaginal insert' is the studied dose; OTC Monistat 1 marketing claim not checked."
+ },
+ {
+  "folder": "cmax",
+  "index": 35,
+  "inn": "zuranolone",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC11531078 Table 3 verbatim row (21, 106.40 LS mean; with alprazolam 98.23), zuranolone 50 mg daily, Part A. Plasma sampled days 5 and 9 (day not specified in table); label says steady state by day 5 (per paper). Zuranolone column is alone, but with alprazolam placebo. LS mean may be geometric; population 'healthy adults' fine."
+ },
+ {
+  "folder": "cmax",
+  "index": 36,
+  "inn": "zuranolone",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC11531078 Table 3 verbatim row (24, 93.50; with ethanol 95.77), Part B, 50 mg daily. Same caveats: day 5 vs 9 unspecified, LS mean."
+ },
+ {
+  "folder": "cmax",
+  "index": 37,
+  "inn": "trofinetide",
+  "parameter": "Cmax",
+  "verdict": "WRONG",
+  "note": "LOCATION DISCREPANCY (minor): row is in Table 3, record cites Table 4. Value 150 (31.9) ug/mL whole blood, single 12 g, N=38 verbatim. Original verifier note: PMC9188616 verbatim row 'Whole blood Cmax, ug/mL 150 (31.9) 118 (23.1) 149 (32.7)', treatment A morning fasted, N=38, single 12 g oral solution, healthy adults; whole blood basis. Location error: row is in Table 3, not Table 4 (Table 4 is bioequivalence analysis)."
+ },
+ {
+  "folder": "cmax",
+  "index": 38,
+  "inn": "raloxifene",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC9305550 Table 1 verbatim: Cmax 0.33 +/- 0.16 ng/mL raloxifene alone (arithmetic mean), 0.27 +/- 0.09 with cholecalciferol; single 60 mg, 20 healthy Korean males, fasted. Single-dose, not steady state or postmenopausal women (noted in record). Label Table 3 claim not rechecked."
+ },
+ {
+  "folder": "cmax",
+  "index": 39,
+  "inn": "terazosin",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED",
+  "note": "PMID 4042526 abstract verbatim: 1 mg oral dose mean peak 19.6 ng/ml in normal subjects, linear kinetics stated. Abstract only; n not stated. Label starting dose 1 mg claim not rechecked (record already flags dose-basis difference)."
+ },
+ {
+  "folder": "cmax",
+  "index": 40,
+  "inn": "prilocaine",
+  "parameter": "Cmax",
+  "verdict": "VERIFIED",
+  "note": "PMID 19954712 abstract verbatim: mean Cmax 1.51 ug/ml, 300 mg prilocaine then 75 mg ropivacaine, 60 patients, total plasma, brachial plexus block, single dose. Abstract only; usual-dose label not verified (record states so)."
+ },
+ {
+  "folder": "clint-fumic",
+  "index": 0,
+  "inn": "chlordiazepoxide",
+  "parameter": "CLint,app HLM",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "ChEMBL activity row re-fetched and matches (molecule, value, units, assay CHEMBL3301370, doc CHEMBL3301361). Caveat: AZ deposit; microsomal protein conc and unbound correction not stated, treat as apparent CLint; no fu_mic (record correctly says false). Cited RCM 2010 method paper not fetched."
+ },
+ {
+  "folder": "clint-fumic",
+  "index": 1,
+  "inn": "lorazepam",
+  "parameter": "CLint,app HLM",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "ChEMBL activity row re-fetched and matches (molecule, value, units, assay CHEMBL3301370, doc CHEMBL3301361). Caveat: AZ deposit; microsomal protein conc and unbound correction not stated, treat as apparent CLint; no fu_mic (record correctly says false). Cited RCM 2010 method paper not fetched."
+ },
+ {
+  "folder": "clint-fumic",
+  "index": 2,
+  "inn": "thioridazine",
+  "parameter": "CLint,app HLM",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "ChEMBL activity row re-fetched and matches (molecule, value, units, assay CHEMBL3301370, doc CHEMBL3301361). Caveat: AZ deposit; microsomal protein conc and unbound correction not stated, treat as apparent CLint; no fu_mic (record correctly says false). Cited RCM 2010 method paper not fetched."
+ },
+ {
+  "folder": "clint-fumic",
+  "index": 3,
+  "inn": "benperidol",
+  "parameter": "CLint,app HLM half-life based",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC3155282 Table 1 text 'benperidol ... 42.0 +/- 1.7 (n = 4)' confirmed; ChEMBL act 10865948 (CHEMBL297302, CLH 42.0 uL/min/mg, assay CHEMBL2027633 'at 1 uM', doc CHEMBL2021815 = PMID 21841964) matches. Caveat: protein conc not in main text (SI not fetched), apparent CLint, no fu_mic. Paper also mentions fentanyl but not in this record."
+ },
+ {
+  "folder": "clint-fumic",
+  "index": 4,
+  "inn": "pimozide",
+  "parameter": "CLint,app HLM half-life based",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMC3155282 Table 1 text 'pimozide ... 57.0 +/- 24.0 (n = 12)' confirmed; ChEMBL act 10865999 matches (CHEMBL1423, 57.0 uL/min/mg). Caveat: protein conc unstated (SI not fetched), apparent CLint, no fu_mic."
+ },
+ {
+  "folder": "clint-fumic",
+  "index": 5,
+  "inn": "mardepodect",
+  "parameter": "CLint,app HLM",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "ChEMBL act 2687835 matches (CHEMBL562318, type CL 37.2 uL/min/mg, assay CHEMBL1051669, doc CHEMBL1152448 = PMID 19630403 PF-2545920 paper, title confirmed via EuropePMC). Caveat: paper not read (paywalled), protein conc/incubation conditions and correction unknown; assay says only 'assessed as intrinsic clearance'."
+ },
+ {
+  "folder": "clint-fumic",
+  "index": 6,
+  "inn": "vortioxetine",
+  "parameter": "CLint,app HLM",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "ChEMBL act 19289445 matches (6.5 uL/min/mg, assay CHEMBL4410702, doc CHEMBL4406900 = PMID 31699607). Conflict claim confirmed: act 19283927 in doc CHEMBL4406867 (PMID 31627993) has value 6.47 'uL/min/ug' (standard 6470 mL/min/g), a 1000x units discrepancy; record handles it appropriately. Caveat: reference comparator, protein conc unknown, paper not read; the 'typo' interpretation is unverified."
+ },
+ {
+  "folder": "clint-fumic",
+  "index": 7,
+  "inn": "basimglurant",
+  "parameter": "CLint,app HLM (censored)",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "ChEMBL act 15195178 matches (CHEMBL3301626, relation '<', 10.0 uL/min/mg, assay CHEMBL3412494 '1 uM, 30 min', doc CHEMBL3407448 = PMID 25565255, title confirmed). Value correctly stored as null with censored '<10.0'. Caveat: protein conc unknown, paper not read, apparent CLint."
+ },
+ {
+  "folder": "pk-fentanyl-haloperidol",
+  "index": 0,
+  "inn": "haloperidol",
+  "parameter": "IV CL, Vss, t1/2 (Holley 1983)",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMID 6831826 title 'Haloperidol kinetics after oral and intravenous doses', Clin Pharmacol Ther 33(4); quote matches PubMed abstract verbatim; values (CL 11.8+/-2.9 n=12, Vss 17.8+/-6.5, t1/2 17.9+/-6.4, distribution t1/2 0.19/2 n=6) match. Caveat: record says 'healthy men' but abstract says only '15 men'; aggregate only, no micro-parameters; DOI not checked."
+ },
+ {
+  "folder": "pk-fentanyl-haloperidol",
+  "index": 1,
+  "inn": "haloperidol",
+  "parameter": "IV CL, Vd (Chang 1992)",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMID 1579624 Psychopharmacology 106(4), Chinese schizophrenic patients, n=8, 3-compartment; quote matches abstract (OCR '21.71/h' = 21.7 L/h, '1754.3 1' = L); t1/2 54.8 h confirmed in abstract. Caveat: OCR-unit interpretation is inferred; 1754.3 L is 'Vd during distribution phase' (Vbeta-like), not Vss; aggregate only."
+ },
+ {
+  "folder": "pk-fentanyl-haloperidol",
+  "index": 2,
+  "inn": "haloperidol",
+  "parameter": "blood CL, Vdss (Cheng 1987)",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "PMID 3108922 'Pharmacokinetics of haloperidol in psychotic patients', Psychopharmacology 91(4); quote and values (550+/-133 mL/min, Vdss 7.9+/-2.5 L/kg, n=9) match abstract. Caveat: blood (not plasma) clearance, patients on chronic oral haloperidol; 'non-compartmental' status is not stated in abstract (unverified); IV-only subset n unclear."
+ },
+ {
+  "folder": "pk-fentanyl-haloperidol",
+  "index": 3,
+  "inn": "haloperidol",
+  "parameter": "consistency check arithmetic",
+  "verdict": "VERIFIED-WITH-CAVEAT",
+  "note": "Recomputed: 11.8 mL/kg/min=0.708 L/kg/h; Vz=0.708*17.9/ln2=18.3 L/kg vs 17.8 (2.8%, ok); 70 kg: CL 49.6 L/h, Vss 1246 L ok; Chang 21.7 L/h is 2.3x lower than 49.6 (ok). Caveat: 70 kg weight assumed; Chang patient weights unknown so the 'patient-vs-volunteer' explanation is speculation; Holley t1/2 and CL are means of different n so Vz check is approximate."
+ },
+ {
+  "folder": "pk-fentanyl-haloperidol",
+  "index": 4,
+  "inn": "haloperidol",
+  "parameter": "gap: V1/V2/V3/Q micro-params",
+  "verdict": "UNVERIFIABLE",
+  "note": "Negative/empty gap entry; absence cannot be verified from sources, referenced searched_empty.json not checked here."
+ },
+ {
+  "folder": "pk-fentanyl-haloperidol",
+  "index": 5,
+  "inn": "haloperidol",
+  "parameter": "gap: paired dose/plasma/occupancy",
+  "verdict": "UNVERIFIABLE",
+  "note": "Negative/empty gap entry; absence cannot be verified, searched_empty.json not checked here. No record in this folder mentions fentanyl."
+ }
+]

@@ -1,0 +1,41 @@
+[
+ {
+  "inn": "pimavanserin",
+  "searched": [
+   "DailyMed Nuplazid label 1e6bea44 (grep Cmax: only fold-change/DDI statements, no absolute value; PK summary is in a figure)",
+   "Europe PMC pimavanserin PK queries (only remlifanserin/review hits; pediatric popPK has no PMC full text)"
+  ],
+  "note": "No absolute Cmax quote obtained. fu note: label gives ~95% protein bound but no Cmax."
+ },
+ {
+  "inn": "tiotropium bromide",
+  "searched": [
+   "DailyMed Spiriva HandiHaler 820839ef and Respimat 7b656b14 (no absolute Cmax; only % changes; Tmax 7 min)",
+   "Europe PMC tiotropium PK/BE queries (PMC6379222 full text fetch returned 500 repeatedly; 31613148 has no PMC)"
+  ],
+  "note": "Label lacks absolute plasma Cmax in text."
+ },
+ {
+  "inn": "namodenoson",
+  "searched": [
+   "Europe PMC namodenoson/CF102 PK queries; PMC9229414 review of A3AR clinical data (describes Phase I/II 1/5/25 mg BID but gives no Cmax)"
+  ],
+  "note": "No Cmax quote available."
+ },
+ {
+  "inn": "vabicaserin",
+  "searched": [
+   "Europe PMC vabicaserin pharmacokinetics/Cmax (only preclinical/imaging hits)"
+  ],
+  "note": "No human Cmax source found."
+ },
+ {
+  "inn": "sibutramine",
+  "searched": [
+   "DailyMed sibutramine (no SPL; withdrawn)",
+   "openFDA label sibutramine 404",
+   "Europe PMC sibutramine Cmax queries (no PK paper)"
+  ],
+  "note": "No source found."
+ }
+]

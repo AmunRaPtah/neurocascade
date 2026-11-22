@@ -1,0 +1,721 @@
+[
+ {
+  "inn": "brexpiprazole",
+  "searched": [
+   "DailyMed Rexulti label (no numeric Cmax in text)",
+   "Europe PMC searches (no usable human Cmax paper retrieved)",
+   "PMC9504618 review (no Cmax)"
+  ],
+  "note": "No sourced human therapeutic Cmax found."
+ },
+ {
+  "inn": "disulfiram",
+  "searched": [
+   "DailyMed disulfiram label (no PK values)",
+   "Europe PMC searches (reviews/preclinical only)"
+  ],
+  "note": "No sourced human therapeutic Cmax found."
+ },
+ {
+  "inn": "genistein",
+  "searched": [
+   "Europe PMC searches (reviews, soy-food papers)",
+   "PMC3796665 (daidzein Cmax only, no clean genistein value)"
+  ],
+  "note": "No sourced therapeutic-dose Cmax found; supplement/food exposure only."
+ },
+ {
+  "inn": "idalopirdine",
+  "searched": [
+   "Europe PMC: idalopirdine pharmacokinetics; Lu AE58054 Cmax; idalopirdine 60 mg plasma Alzheimer"
+  ],
+  "note": "Only reviews without numeric Cmax; no PK paper found."
+ },
+ {
+  "inn": "intepirdine",
+  "searched": [
+   "Europe PMC: intepirdine pharmacokinetics; SB-742457 plasma"
+  ],
+  "note": "No numeric human Cmax found."
+ },
+ {
+  "inn": "lasmiditan",
+  "searched": [
+   "DailyMed REYVOW aea3358c (grep Cmax/ng/mL)",
+   "Europe PMC lasmiditan PK queries; PMC7384162, PMC8195962 full text HTTP 500; PMC7761673 review has no numeric Cmax"
+  ],
+  "note": "Label gives only relative Cmax changes; no absolute value fetched."
+ },
+ {
+  "inn": "latrepirdine",
+  "searched": [
+   "Europe PMC latrepirdine/dimebon Cmax; PMC8021625 and PMC9992171 full text 500; abstract of 33898159 is a GastroPlus simulation"
+  ],
+  "note": "Only simulated or non-fetchable data; not recorded."
+ },
+ {
+  "inn": "lb-102",
+  "searched": [
+   "Europe PMC LB-102 queries; PMC13103885 full text 500 (efficacy trial)"
+  ],
+  "note": "No fetched PK quote."
+ },
+ {
+  "inn": "levocabastine",
+  "searched": [
+   "DailyMed levocabastine (no results)",
+   "Europe PMC levocabastine Cmax (only 1995 review 8549024, no full text)"
+  ],
+  "note": "Nothing quotable."
+ },
+ {
+  "inn": "litoxetine",
+  "searched": [
+   "Europe PMC litoxetine PK; PMC1364592/PMC1365170 full text 500"
+  ],
+  "note": "Nothing quotable."
+ },
+ {
+  "inn": "lumateperone",
+  "searched": [
+   "DailyMed CAPLYTA db730b06 (grep Cmax/ng/mL)",
+   "reviews PMC11678021, PMC10612995, PMC10741391 full text 500"
+  ],
+  "note": "Label gives no absolute Cmax (only CV 68-97%, ratios)."
+ },
+ {
+  "inn": "lumateperone tosylate",
+  "searched": [
+   "same as lumateperone"
+  ],
+  "note": "Same salt; no absolute Cmax."
+ },
+ {
+  "inn": "methadone",
+  "searched": [
+   "DailyMed methadone 8f4cf84e section 12.3",
+   "Europe PMC methadone steady-state queries"
+  ],
+  "note": "Label gives only range: 'peak concentrations ranged between 124 to 1,255 ng/mL' over 10-225 mg/day; not a point value so not recorded."
+ },
+ {
+  "inn": "mk-0249",
+  "searched": [
+   "Europe PMC MK-0249 PK queries"
+  ],
+  "note": "No PK source found."
+ },
+ {
+  "inn": "pimavanserin",
+  "searched": [
+   "DailyMed Nuplazid label 1e6bea44 (grep Cmax: only fold-change/DDI statements, no absolute value; PK summary is in a figure)",
+   "Europe PMC pimavanserin PK queries (only remlifanserin/review hits; pediatric popPK has no PMC full text)"
+  ],
+  "note": "No absolute Cmax quote obtained. fu note: label gives ~95% protein bound but no Cmax."
+ },
+ {
+  "inn": "tiotropium bromide",
+  "searched": [
+   "DailyMed Spiriva HandiHaler 820839ef and Respimat 7b656b14 (no absolute Cmax; only % changes; Tmax 7 min)",
+   "Europe PMC tiotropium PK/BE queries (PMC6379222 full text fetch returned 500 repeatedly; 31613148 has no PMC)"
+  ],
+  "note": "Label lacks absolute plasma Cmax in text."
+ },
+ {
+  "inn": "namodenoson",
+  "searched": [
+   "Europe PMC namodenoson/CF102 PK queries; PMC9229414 review of A3AR clinical data (describes Phase I/II 1/5/25 mg BID but gives no Cmax)"
+  ],
+  "note": "No Cmax quote available."
+ },
+ {
+  "inn": "vabicaserin",
+  "searched": [
+   "Europe PMC vabicaserin pharmacokinetics/Cmax (only preclinical/imaging hits)"
+  ],
+  "note": "No human Cmax source found."
+ },
+ {
+  "inn": "sibutramine",
+  "searched": [
+   "DailyMed sibutramine (no SPL; withdrawn)",
+   "openFDA label sibutramine 404",
+   "Europe PMC sibutramine Cmax queries (no PK paper)"
+  ],
+  "note": "No source found."
+ },
+ {
+  "inn": "acetylcholine",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "ambenonium",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "armodafinil",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number",
+   "NUVIGIL label has no numeric Cmax; pooled PK paper (PMID 19133704) abstract lacks numeric Cmax, full text not OA; DDI papers give co-drug Cmax only"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "benztropine",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "biperiden",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "capsaicin",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "carbetapentane",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "cevimeline",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number",
+   "Only radiolabel SNI-2011 abstract (PMID 12642962) with no numeric Cmax in snippet"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "chlordiazepoxide",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "chloroprocaine",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number",
+   "Papers found were intraperitoneal/implant, not therapeutic-dose systemic Cmax"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "chlorpromazine",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number",
+   "PMID 42163632 (100 mg BE study) abstract gives only geometric mean ratios, no absolute Cmax; no OA full text"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "cyproheptadine",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number",
+   "PMID 21432861 bioequivalence abstract gives ratios only, not OA"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "dapiprazole",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "desflurane",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "dibucaine",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "dihydrocodeine",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "dimenhydrinate",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "dobutamine",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "econazole",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "enflurane",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "ethosuximide",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number",
+   "PMC9764106 abstract gives only dose-normalized relative bioavailability; full-text fetch returned HTTP 500 twice; labels no numeric Cmax"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "ethotoin",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number",
+   "PMID 1350205 (1000 mg single dose) abstract has no numeric Cmax"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "ethyl chloride",
+  "searched": [
+   "DailyMed label(s) fetched and regex-scanned for numeric Cmax/peak concentration: none found",
+   "Europe PMC abstract search (Cmax/peak plasma concentration + drug in title/abstract): no usable human therapeutic-dose value with quotable number"
+  ],
+  "note": "empty after ~6 fetches"
+ },
+ {
+  "inn": "felbamate",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "DailyMed Felbatol label gives only pediatric steady-state peaks (children 4-12) and adult Cmin; Europe PMC abstracts lacked adult Cmax numbers."
+ },
+ {
+  "inn": "fenoldopam",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "No DailyMed label found; only PubMed hit is oral fed/fasted study (route not the approved IV)."
+ },
+ {
+  "inn": "fosphenytoin",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Label has no Cmax numbers in text; only PubMed hit is oral administration (not approved route)."
+ },
+ {
+  "inn": "haloperidol decanoate",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Label states peak ~6 days but no numeric Cmax; PubMed abstracts have no numeric Cmax."
+ },
+ {
+  "inn": "halothane",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "No DailyMed label; inhaled anesthetic, no human Cmax in abstracts."
+ },
+ {
+  "inn": "homatropine",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Only hydrocodone/homatropine combination label; numeric Cmax is for hydrocodone, not homatropine."
+ },
+ {
+  "inn": "isocarboxazid",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Marplan label has no PK numbers; no abstracts found."
+ },
+ {
+  "inn": "isoflurane",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Label has no blood concentration PK; abstracts only veterinary/irrelevant."
+ },
+ {
+  "inn": "istradefylline",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Nourianz label gives only relative changes (fold), no absolute Cmax in text."
+ },
+ {
+  "inn": "labetalol",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Label gives only tmax; abstracts either genotype subgroup (single 200 mg) or pregnancy hypertension, no clean overall mean."
+ },
+ {
+  "inn": "lemborexant",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Dayvigo label and abstracts give only fold changes/tmax, no absolute Cmax in text."
+ },
+ {
+  "inn": "maprotiline",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "No DailyMed label; no abstract with Cmax."
+ },
+ {
+  "inn": "mephobarbital",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "No DailyMed label; no abstracts found."
+ },
+ {
+  "inn": "methamphetamine",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Desoxyn-type label has no numeric Cmax; abstracts are selegiline metabolite/urine data."
+ },
+ {
+  "inn": "methohexital",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Label has only pediatric rectal/IM concentrations, not usual IV use."
+ },
+ {
+  "inn": "methscopolamine",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Label has no numeric PK; no abstracts found."
+ },
+ {
+  "inn": "methsuximide",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Label gives no Cmax (only toxic levels); no abstracts found."
+ },
+ {
+  "inn": "methysergide",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "No DailyMed label; one abstract without Cmax number."
+ },
+ {
+  "inn": "molindone",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Label says peak blood level at 1.5 h only; no numeric value."
+ },
+ {
+  "inn": "naltrexone",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Label has no numeric Cmax in fetched text; abstracts were other opioids or hemodialysis patients."
+ },
+ {
+  "inn": "naratriptan",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Label has no numeric Cmax; only adolescent abstract (11210397, 8.0 ng/mL) found, not adult - not recorded."
+ },
+ {
+  "inn": "nitrous oxide",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Medical gas label, no PK; no abstracts."
+ },
+ {
+  "inn": "norepinephrine",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Label has no PK numbers; abstracts irrelevant (other drugs)."
+ },
+ {
+  "inn": "orphenadrine",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Abstract PMID 16580894 gives Cmax 82.8+/-26.2 ng/mL in 24 healthy subjects but dose not stated in abstract and full text not fetched, so not recorded."
+ },
+ {
+  "inn": "pemoline",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "No DailyMed label; only abstract says pemoline not detected."
+ },
+ {
+  "inn": "pentobarbital",
+  "searched": [
+   "DailyMed spls search + label text regex for Cmax/peak",
+   "Europe PMC abstract search (Cmax/peak/pharmacokinetic, healthy/patients)"
+  ],
+  "note": "Label has no numeric Cmax; no abstracts with Cmax."
+ },
+ {
+  "inn": "pergolide",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (Permax a26390e8: \"information on oral systemic bioavailability unavailable\"); EPMC hit was equine only"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "phenobarbital",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (fa09b4f2 tablets, Sezaby 8c7d0402)",
+   "EPMC searches returned only veterinary or neonatal trough/range data"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "phentolamine",
+  "searched": [
+   "EPMC abstract search: no human phentolamine Cmax hits; DailyMed label not read for PK"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "pimozide",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (70b079e2: only \"peak serum levels occur 6-8 h\", no value)",
+   "Europe PMC abstract/full-text searches (Cmax in abstract; OA full-text scan) found no usable human point value"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "plerixafor",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (Mozobil 0ed08d2b: only relative peaks, no absolute)",
+   "Europe PMC abstract/full-text searches (Cmax in abstract; OA full-text scan) found no usable human point value"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "procaine",
+  "searched": [
+   "EPMC: only procaine penicillin (animal/benzylpenicillin) hits; DailyMed procaine items are penicillin G procaine or Novocain without PK"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "prochlorperazine",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (3b022837)",
+   "EPMC: only ranges (402-5608 ng/ml paediatric; 95-1100 ng/ml IV phase I), no point value at usual dose"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "propofol",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (76ae0147)",
+   "EPMC: no human propofol Cmax abstract hit"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "protriptyline",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (c6c7c39e)",
+   "EPMC abstract search no hits"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "remimazolam",
+  "searched": [
+   "Byfavo label 4e1838f2 gives only a range across 0.01-0.5 mg/kg (\"189 to 6,960 ng/mL\"), not a point at the usual dose; EPMC hit sheep only"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "safinamide",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (Xadago c4d65f28)",
+   "EPMC abstracts (PMID 37293981, 36057952, 27121562) report AUC/tmax/ratios, not Cmax values; PMC full text not available (HTTP 500/no PMCID)"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "secobarbital",
+  "searched": [
+   "EPMC abstract search, no hits"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "sevoflurane",
+  "searched": [
+   "EPMC search: no human Cmax; inhaled anaesthetic, plasma Cmax not a standard parameter"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "stiripentol",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (Diacomit 58304ba8: \"median Tmax 2 to 3 hours\" only)",
+   "EPMC auto full-text search timed out/no abstract hit"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "sulconazole",
+  "searched": [
+   "EPMC abstract search, no hits"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "suvorexant",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (Belsomra e5b72731)",
+   "EPMC PMID 29705869 abstract has ratios/tmax only; PMC6929321 full text HTTP 500; no OA hits"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "tetracaine",
+  "searched": [
+   "EPMC: only rabbit topical data (PMID 8060403) and lidocaine hits; no human tetracaine Cmax"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "thiopental",
+  "searched": [
+   "EPMC abstract search, no hits"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "thioridazine",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (56b3f4c2: relative 2.4-fold Cmax only)",
+   "EPMC: poisoning case and psychotic-patient studies without usable point values"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "thiothixene",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (81c40311)",
+   "EPMC abstract search no hits"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "tiagabine",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (Gabitril 72b7f357: troughs only 1-234 ng/mL)",
+   "EPMC PMID 9578011 gives only a range across renal groups (52-108 ng/ml); 9109895 dose-normalised paediatric"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "vigabatrin",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (5ed8d293: no numeric Cmax)",
+   "EPMC PMC4243872 is head-injury patients with microdialysis (31.7 umol/l median IQR), not used as atypical population; no healthy/epilepsy Cmax found"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ },
+ {
+  "inn": "zolmitriptan",
+  "searched": [
+   "DailyMed label fetched, no absolute Cmax/numeric peak (text grep for Cmax/peak/ng/mL) (Zomig 2438c223)",
+   "EPMC PMC9315618 oral tablet Cmax 21.4 ng/mL is a topical-NLC formulation study whose subject species was not checked; not used"
+  ],
+  "note": "no verbatim human therapeutic Cmax obtained within budget"
+ }
+]

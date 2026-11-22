@@ -1,0 +1,382 @@
+[
+ {
+  "drug": "quetiapine",
+  "pmid": "10839333",
+  "doi": "10.1001/archpsyc.57.6.553",
+  "cite": "Kapur 2000, Arch Gen Psychiatry",
+  "title": "A positron emission tomography study of quetiapine in schizophrenia: a preliminary finding of an antipsychotic effect with only transiently high dopamine D2 receptor occupancy.",
+  "need": "paired plasma + occupancy (LODO)",
+  "why": "no plasma in abstract; closed",
+  "heldout": true
+ },
+ {
+  "drug": "quetiapine",
+  "pmid": "11103759",
+  "doi": "10.1067/mcp.2000.110975",
+  "cite": "Kimko 2000, Clin Pharmacol Ther",
+  "title": "Prediction of the outcome of a phase 3 clinical trial of an antischizophrenic agent (quetiapine fumarate) by simulation with a population pharmacokinetic and pharmacodynamic model.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "Candidate(\"Kimko HC, et al. 2000. Clin Pharmacol Ther 68(5):568-77\", \"11103759\", \"paywalle",
+  "heldout": true
+ },
+ {
+  "drug": "quetiapine",
+  "pmid": "11313155",
+  "doi": "10.1016/s0924-977x(00)00133-4",
+  "cite": "Gefvert 2001, Eur Neuropsychopharmacol",
+  "title": "D(2) and 5HT(2A) receptor occupancy of different doses of quetiapine in schizophrenia: a PET study.",
+  "need": "paired plasma + occupancy (LODO)",
+  "why": "no plasma values in abstract; closed",
+  "heldout": true
+ },
+ {
+  "drug": "haloperidol",
+  "pmid": "1533719",
+  "doi": "10.1007/BF02244811",
+  "cite": "Nordstr\u00f6m 1992, Psychopharmacology (Berl)",
+  "title": "Time course of D2-dopamine receptor occupancy examined by PET after single oral doses of haloperidol.",
+  "need": "paired plasma + occupancy (LODO)",
+  "why": "paywalled; abstract prints no plasma value",
+  "heldout": false
+ },
+ {
+  "drug": "clozapine",
+  "pmid": "16738543",
+  "doi": "10.1038/sj.npp.1301108",
+  "cite": "Kessler 2006, Neuropsychopharmacology",
+  "title": "Occupancy of striatal and extrastriatal dopamine D2 receptors by clozapine and quetiapine.",
+  "need": "paired plasma + occupancy (LODO)",
+  "why": "no plasma in abstract; closed",
+  "heldout": false
+ },
+ {
+  "drug": "haloperidol",
+  "pmid": "17111172",
+  "doi": "10.1007/s00213-006-0611-0",
+  "cite": "Reimold 2007, Psychopharmacology (Berl)",
+  "title": "Occupancy of dopamine D(1), D (2) and serotonin (2A) receptors in schizophrenic patients treated with flupentixol in comparison with risperidone and haloperidol.",
+  "need": "paired plasma + occupancy (LODO)",
+  "why": "paywalled; abstract gives haloperidol D1 only",
+  "heldout": false
+ },
+ {
+  "drug": "risperidone",
+  "pmid": "17136449",
+  "doi": "10.1007/s10928-006-9040-2",
+  "cite": "Vermeulen 2007, J Pharmacokinet Pharmacodyn",
+  "title": "Population pharmacokinetics of risperidone and 9-hydroxyrisperidone in patients with acute episodes associated with bipolar I disorder.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "Candidate(\"Vermeulen A, et al. 2007. J Pharmacokinet Pharmacodyn 34(2):183-206\", \"17136449",
+  "heldout": false
+ },
+ {
+  "drug": "clozapine",
+  "pmid": "19349931",
+  "doi": "10.1097/FTD.0b013e31819c7037",
+  "cite": "Ng 2009, Ther Drug Monit",
+  "title": "Clozapine exposure and the impact of smoking and gender: a population pharmacokinetic study.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "paywalled; abstract: V fixed 7 L/kg, CL/F 18.0 L/h),",
+  "heldout": false
+ },
+ {
+  "drug": "haloperidol",
+  "pmid": "20361897",
+  "doi": "10.4088/JCP.08m04307yel",
+  "cite": "Arakawa 2010, J Clin Psychiatry",
+  "title": "Positron emission tomography measurement of dopamine D\u2082 receptor occupancy in the pituitary and cerebral cortex: relation to antipsychotic-induced hyperprolactinemia.",
+  "need": "paired plasma + occupancy (LODO)",
+  "why": "paywalled; extrastriatal FLB 457; no plasma value",
+  "heldout": false
+ },
+ {
+  "drug": "quetiapine",
+  "pmid": "20392299",
+  "doi": "10.1017/S1461145710000374",
+  "cite": "Vernaleken 2010, Int J Neuropsychopharmacol",
+  "title": "Dopamine D2/3 receptor occupancy by quetiapine in striatal and extrastriatal areas.",
+  "need": "paired plasma + occupancy (LODO)",
+  "why": "Table 1 prints per-subject serum and occupancy; the HTML omits the table and the PDF is be",
+  "heldout": true
+ },
+ {
+  "drug": "risperidone",
+  "pmid": "20528007",
+  "doi": "10.2165/11531730-000000000-00000",
+  "cite": "Thyssen 2010, Clin Pharmacokinet",
+  "title": "Population pharmacokinetics of oral risperidone in children, adolescents and adults with psychiatric disorders.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "Candidate(\"Thyssen A, et al. 2010. Clin Pharmacokinet 49(7):465-78\", \"20528007\", \"paywalle",
+  "heldout": false
+ },
+ {
+  "drug": "risperidone",
+  "pmid": "20599499",
+  "doi": "10.1016/j.ejps.2010.06.016",
+  "cite": "Locatelli 2010, Eur J Pharm Sci",
+  "title": "A population pharmacokinetic evaluation of the influence of CYP2D6 genotype on risperidone metabolism in patients with acute episode of schizophrenia.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "Candidate(\"Locatelli I, et al. 2010. Eur J Pharm Sci 41(2):289-98\", \"20599499\", \"paywalled",
+  "heldout": false
+ },
+ {
+  "drug": "ziprasidone",
+  "pmid": "21209243",
+  "doi": "10.1177/0091270010387604",
+  "cite": "Wessels 2011, J Clin Pharmacol",
+  "title": "Population pharmacokinetic modeling of ziprasidone in patients with schizophrenia from the CATIE study.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "21209243, \"paywalled\",",
+  "heldout": true
+ },
+ {
+  "drug": "clozapine",
+  "pmid": "21422906",
+  "doi": "10.1097/JGP.0b013e3182118318",
+  "cite": "Ismail 2012, Am J Geriatr Psychiatry",
+  "title": "Age and sex impact clozapine plasma concentrations in inpatients and outpatients with schizophrenia.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "Candidate(\"Ismail Z, et al. 2012. Am J Geriatr Psychiatry 20(1):53-60\", \"21422906\", \"paywa",
+  "heldout": false
+ },
+ {
+  "drug": "risperidone",
+  "pmid": "22623266",
+  "doi": "10.1007/s10928-012-9253-5",
+  "cite": "Yoo 2012, J Pharmacokinet Pharmacodyn",
+  "title": "Population pharmacokinetic analysis of risperidone and 9-hydroxyrisperidone with genetic polymorphisms of CYP2D6 and ABCB1.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "Candidate(\"Yoo HD, et al. 2012. J Pharmacokinet Pharmacodyn 39(4):329-41\", \"22623266\", \"pa",
+  "heldout": false
+ },
+ {
+  "drug": "haloperidol",
+  "pmid": "23138261",
+  "doi": "10.1007/s11095-012-0906-2",
+  "cite": "Lim 2013, Pharm Res",
+  "title": "Exploration of optimal dosing regimens of haloperidol, a D2 Antagonist, via modeling and simulation analysis in a D2 receptor occupancy study.",
+  "need": "paired plasma + occupancy (LODO)",
+  "why": "paywalled; abstract prints only a fitted EC50 (putamen 0.791 ng/ml)",
+  "heldout": false
+ },
+ {
+  "drug": "clozapine",
+  "pmid": "24342896",
+  "doi": "10.1097/FTD.0000000000000014",
+  "cite": "Shang 2014, Ther Drug Monit",
+  "title": "Population pharmacokinetic/pharmacodynamic model of clozapine for characterizing the relationship between accumulated exposure and PANSS scores in patients with schizophrenia.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "Candidate(\"Shang DW, et al. 2014. Ther Drug Monit 36(3):378-86\", \"24342896\", \"paywalled\", ",
+  "heldout": false
+ },
+ {
+  "drug": "quetiapine",
+  "pmid": "25975812",
+  "doi": "10.1002/jcph.544",
+  "cite": "Zhou 2015, J Clin Pharmacol",
+  "title": "Population pharmacokinetic modeling of quetiapine after administration of seroquel and seroquel XR formulations to Western and Chinese patients with schizophrenia, schizoaffective disorder, or bipolar disorder.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "paywalled; abstract: one-compartment, V/F 574 L, k 0.12 h-1, ka 1.46 (IR) and 0.10 h-1 (X\naripiprazole\t26902506\tadult oral popPK (literature_popk)\tCandidate(Jeon JY, Chae SW, Kim MG. 2016. Int J Clin Pharmacol Ther 54(4):293-304\", \"2690",
+  "heldout": true
+ },
+ {
+  "drug": "risperidone",
+  "pmid": "27007997",
+  "doi": "10.5414/CP202498",
+  "cite": "Ji 2016, Int J Clin Pharmacol Ther",
+  "title": "Population pharmacokinetic-pharmacodynamic (PopPK/PD) modeling of risperidone and its active metabolite in Chinese schizophrenia patients.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "Candidate(\"Ji S, et al. 2016. Int J Clin Pharmacol Ther 54(5):378-89\", \"27007997\", \"paywal",
+  "heldout": false
+ },
+ {
+  "drug": "quetiapine",
+  "pmid": "27137148",
+  "doi": "10.1002/cpdd.172",
+  "cite": "Shilbayeh 2015, Clin Pharmacol Drug Dev",
+  "title": "Quantitation of the impact of CYP3A5 A6986G polymorphism on quetiapine pharmacokinetics by simulation of target attainment.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "Candidate(\"Shilbayeh SA, et al. 2015. Clin Pharmacol Drug Dev 4(5):387-94\", \"27137148\", \"p",
+  "heldout": true
+ },
+ {
+  "drug": "haloperidol",
+  "pmid": "2785373",
+  "doi": "10.1001/archpsyc.1989.01810050096021",
+  "cite": "Wolkin 1989, Arch Gen Psychiatry",
+  "title": "Dopamine receptor occupancy and plasma haloperidol levels.",
+  "need": "paired plasma + occupancy (LODO)",
+  "why": "paywalled; the PubMed record carries no abstract",
+  "heldout": false
+ },
+ {
+  "drug": "haloperidol",
+  "pmid": "2892477",
+  "doi": "10.1001/archpsyc.1988.01800250087012",
+  "cite": "Farde 1988, Arch Gen Psychiatry",
+  "title": "Central D2-dopamine receptor occupancy in schizophrenic patients treated with antipsychotic drugs.",
+  "need": "paired plasma + occupancy (LODO)",
+  "why": "paywalled; serum data only in figures",
+  "heldout": false
+ },
+ {
+  "drug": "quetiapine",
+  "pmid": "32518042",
+  "doi": "10.1016/j.clinthera.2020.04.006",
+  "cite": "Fukushi 2020, Clin Ther",
+  "title": "Population Pharmacokinetics Analysis of Quetiapine Extended-release Formulation in Japanese Patients with Bipolar Depression.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "paywalled; abstract: XR, Japanese, CL/F 87.7 L/h, V/F 277 L),",
+  "heldout": true
+ },
+ {
+  "drug": "clozapine",
+  "pmid": "36097334",
+  "doi": "10.1097/FTD.0000000000001030",
+  "cite": "Park 2023, Ther Drug Monit",
+  "title": "Modeling Approach with Therapeutic Drug Monitoring Data to Describe Time Course of Clozapine Exposure and Positive and Negative Syndrome Scale Scores.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "Candidate(\"Park SI, et al. 2023. Ther Drug Monit 45(3):417-424\", \"36097334\", \"paywalled\", ",
+  "heldout": false
+ },
+ {
+  "drug": "clozapine",
+  "pmid": "38446630",
+  "doi": "10.1097/FTD.0000000000001184",
+  "cite": "Berneri 2024, Ther Drug Monit",
+  "title": "Validation of Population Pharmacokinetic Models for Clozapine Dosage Prediction.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "Candidate(\"Berneri M, et al. 2024. Ther Drug Monit 46(2):217-226\", \"38446630\", \"paywalled\"",
+  "heldout": false
+ },
+ {
+  "drug": "ziprasidone",
+  "pmid": "38918237",
+  "doi": "10.1007/s00210-024-03244-y",
+  "cite": "Bao 2024, Naunyn Schmiedebergs Arch Pharmacol",
+  "title": "Ziprasidone population pharmacokinetics and co-medication effects in Chinese patients.",
+  "need": "adult oral popPK (literature_popk)",
+  "why": "Unpaywall closed; the Springer PDF URL returns an HTML page. The abstract prints 'Ka was \nclozapine\t41380932\tadult oral popPK (literature_popk)\tpaywalled; abstract: CL/F 26.4 L/h (female non-smoker)\"),",
+  "heldout": true
+ },
+ {
+  "drug": "clozapine",
+  "pmid": "7573582",
+  "doi": "10.1176/ajp.152.10.1444",
+  "cite": "Nordstr\u00f6m 1995, Am J Psychiatry",
+  "title": "D1, D2, and 5-HT2 receptor occupancy in relation to clozapine serum concentration: a PET study of schizophrenic patients.",
+  "need": "paired plasma + occupancy (LODO)",
+  "why": "abstract prints serum 105-2121 ng/ml and occupancy 20-67% as ranges; table closed",
+  "heldout": false
+ },
+ {
+  "drug": "olanzapine",
+  "pmid": "9659858",
+  "doi": "10.1176/ajp.155.7.921",
+  "cite": "Kapur 1998, Am J Psychiatry",
+  "title": "5-HT2 and D2 receptor occupancy of olanzapine in schizophrenia: a PET investigation.",
+  "need": "paired plasma + occupancy (LODO)",
+  "why": "closed; probably the Kapur 1999 cohort, so not disjoint",
+  "heldout": false
+ },
+ {
+  "drug": "clozapine",
+  "pmid": "9989565",
+  "doi": "10.1176/ajp.156.2.286",
+  "cite": "Kapur 1999, Am J Psychiatry",
+  "title": "Clinical and theoretical implications of 5-HT2 and D2 receptor occupancy of clozapine, risperidone, and olanzapine in schizophrenia.",
+  "need": "paired plasma + occupancy (LODO)",
+  "why": "no plasma in abstract; closed",
+  "heldout": false
+ },
+ {
+  "drug": "haloperidol",
+  "pmid": "6831826",
+  "doi": "10.1038/clpt.1983.65",
+  "cite": "Holley 1983, Clin Pharmacol Ther",
+  "title": "Haloperidol kinetics after oral and intravenous doses.",
+  "need": "human IV micro-parameters (Table 1)",
+  "why": "Holley 1983, Wiley Cloudflare",
+  "heldout": false
+ },
+ {
+  "drug": "haloperidol",
+  "pmid": "1579624",
+  "doi": "10.1007/BF02244824",
+  "cite": "Chang 1992, Psychopharmacology (Berl)",
+  "title": "Pharmacokinetics of haloperidol and reduced haloperidol in Chinese schizophrenic patients after intravenous and oral administration of haloperidol.",
+  "need": "human IV 3-compartment fit",
+  "why": "Chang 1992, Springer closed",
+  "heldout": false
+ },
+ {
+  "drug": "(CLint/fu_mic)",
+  "pmid": "10534321",
+  "doi": "",
+  "cite": "Obach 1999, Drug Metab Dispos",
+  "title": "Prediction of human clearance of twenty-nine drugs from hepatic microsomal intrinsic clearance data: An examination of in vitro half-life approach and nonspecific binding to microsomes.",
+  "need": "HLM CLint / fu_mic table",
+  "why": "403/closed",
+  "heldout": false
+ },
+ {
+  "drug": "(CLint/fu_mic)",
+  "pmid": "12433825",
+  "doi": "10.1124/dmd.30.12.1497",
+  "cite": "Austin 2002, Drug Metab Dispos",
+  "title": "The influence of nonspecific microsomal binding on apparent intrinsic clearance, and its prediction from physicochemical properties.",
+  "need": "HLM CLint / fu_mic table",
+  "why": "403/closed",
+  "heldout": false
+ },
+ {
+  "drug": "(CLint/fu_mic)",
+  "pmid": "16552024",
+  "doi": "10.1124/dmd.105.007658",
+  "cite": "Hallifax 2006, Drug Metab Dispos",
+  "title": "Binding of drugs to hepatic microsomes: comment and assessment of current prediction methodology with recommendation for improvement.",
+  "need": "HLM CLint / fu_mic table",
+  "why": "403/closed",
+  "heldout": false
+ },
+ {
+  "drug": "lurasidone",
+  "pmid": "23649882",
+  "doi": "10.1007/s00213-013-3103-z",
+  "cite": "Wong 2013, Psychopharmacology (Berl)",
+  "title": "Determination of dopamine D\u2082 receptor occupancy by lurasidone using positron emission tomography in healthy male subjects.",
+  "need": "PET dose/plasma/occupancy pairs",
+  "why": "Wong 2013 closed; only path to 6/8 in P29.5",
+  "heldout": true
+ },
+ {
+  "drug": "asenapine",
+  "pmid": "9226735",
+  "doi": "10.1007/s002130050301",
+  "cite": "Andr\u00e9e 1997, Psychopharmacology (Berl)",
+  "title": "Central 5-HT2A and D2 dopamine receptor occupancy after sublingual administration of ORG 5222 in healthy men.",
+  "need": "PET occupancy-vs-plasma pairs",
+  "why": "Andree 1997 paywalled",
+  "heldout": true
+ },
+ {
+  "drug": "milnacipran",
+  "pmid": "23067569",
+  "doi": "10.1017/S1461145712001009",
+  "cite": "Nogami 2013, Int J Neuropsychopharmacol",
+  "title": "Occupancy of serotonin and norepinephrine transporter by milnacipran in patients with major depressive disorder: a positron emission tomography study with [(11)C]DASB and (S,S)-[(18)F]FMeNER-D(2).",
+  "need": "PET plasma values (figure scatter only)",
+  "why": "Nogami 2013",
+  "heldout": true
+ },
+ {
+  "drug": "(CLint/fu_mic)",
+  "pmid": "36222269",
+  "doi": "10.1080/00498254.2022.2132426",
+  "cite": "Gardner 2022, Xenobiotica",
+  "title": "Non-specific binding of compounds in in\u00a0vitro metabolism assays: a comparison of microsomal and hepatocyte binding in different species and an assessment of the accuracy of prediction models.",
+  "need": "fu_mic database",
+  "why": "Xenobiotica 2022, 403",
+  "heldout": false
+ }
+]

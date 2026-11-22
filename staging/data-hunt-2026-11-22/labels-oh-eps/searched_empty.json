@@ -1,0 +1,132 @@
+[
+ {
+  "inn": "chlorophenylpiperazine",
+  "liability": "eps",
+  "searched": [
+   "SIDER (flat [], stereo matched [])",
+   "trial-AE (v3 rule, arms>=25, mapped terms)",
+   "FAERS ingredient match"
+  ],
+  "result": "no record in any tier: excluded"
+ },
+ {
+  "inn": "chlorophenylpiperazine",
+  "liability": "orthostatic_hypotension",
+  "searched": [
+   "SIDER (flat [], stereo matched [])",
+   "trial-AE (v3 rule, arms>=25, mapped terms)",
+   "FAERS ingredient match"
+  ],
+  "result": "no record in any tier: excluded"
+ },
+ {
+  "inn": "dothiepin",
+  "liability": "orthostatic_hypotension",
+  "searched": [
+   "SIDER (flat [3155], stereo matched [])",
+   "trial-AE (v3 rule, arms>=25, mapped terms)",
+   "FAERS ingredient match"
+  ],
+  "result": "no record in any tier: excluded"
+ },
+ {
+  "inn": "ecopipam",
+  "liability": "eps",
+  "searched": [
+   "SIDER (flat [], stereo matched [])",
+   "trial-AE (v3 rule, arms>=25, mapped terms)",
+   "FAERS ingredient match"
+  ],
+  "result": "no record in any tier: excluded"
+ },
+ {
+  "inn": "idalopirdine",
+  "liability": "eps",
+  "searched": [
+   "SIDER (flat [], stereo matched [])",
+   "trial-AE (v3 rule, arms>=25, mapped terms)",
+   "FAERS ingredient match"
+  ],
+  "result": "no record in any tier: excluded"
+ },
+ {
+  "inn": "latrepirdine",
+  "liability": "eps",
+  "searched": [
+   "SIDER (flat [], stereo matched [])",
+   "trial-AE (v3 rule, arms>=25, mapped terms)",
+   "FAERS ingredient match"
+  ],
+  "result": "no record in any tier: excluded"
+ },
+ {
+  "inn": "latrepirdine",
+  "liability": "orthostatic_hypotension",
+  "searched": [
+   "SIDER (flat [], stereo matched [])",
+   "trial-AE (v3 rule, arms>=25, mapped terms)",
+   "FAERS ingredient match"
+  ],
+  "result": "no record in any tier: excluded"
+ },
+ {
+  "inn": "n,n-dimethyltryptamine",
+  "liability": "eps",
+  "searched": [
+   "SIDER (flat [], stereo matched [])",
+   "trial-AE (v3 rule, arms>=25, mapped terms)",
+   "FAERS ingredient match"
+  ],
+  "result": "no record in any tier: excluded"
+ },
+ {
+  "inn": "n,n-dimethyltryptamine",
+  "liability": "orthostatic_hypotension",
+  "searched": [
+   "SIDER (flat [], stereo matched [])",
+   "trial-AE (v3 rule, arms>=25, mapped terms)",
+   "FAERS ingredient match"
+  ],
+  "result": "no record in any tier: excluded"
+ },
+ {
+  "inn": "n-desmethylclozapine",
+  "liability": "eps",
+  "searched": [
+   "SIDER (flat [], stereo matched [])",
+   "trial-AE (v3 rule, arms>=25, mapped terms)",
+   "FAERS ingredient match"
+  ],
+  "result": "no record in any tier: excluded"
+ },
+ {
+  "inn": "oliceridine",
+  "liability": "eps",
+  "searched": [
+   "SIDER (flat [], stereo matched [])",
+   "trial-AE (v3 rule, arms>=25, mapped terms)",
+   "FAERS ingredient match"
+  ],
+  "result": "no record in any tier: excluded"
+ },
+ {
+  "inn": "tyramine",
+  "liability": "eps",
+  "searched": [
+   "SIDER (flat [], stereo matched [])",
+   "trial-AE (v3 rule, arms>=25, mapped terms)",
+   "FAERS ingredient match"
+  ],
+  "result": "no record in any tier: excluded"
+ },
+ {
+  "inn": "ulotaront",
+  "liability": "eps",
+  "searched": [
+   "SIDER (flat [], stereo matched [])",
+   "trial-AE (v3 rule, arms>=25, mapped terms)",
+   "FAERS ingredient match"
+  ],
+  "result": "no record in any tier: excluded"
+ }
+]
