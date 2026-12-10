@@ -1,0 +1,54 @@
+{
+  "prereg": "docs/prereg-p38-broad-ivive-calibration.md",
+  "constants": {
+    "q_h_ml_min_kg": 20.7,
+    "cl_cap": 31.049999999999997,
+    "equiv_margin_log10": 0.3,
+    "boot_seed": 20261210,
+    "boot_n": 10000,
+    "alpha_gate": 0.05
+  },
+  "broad_set_seal_sha256": "37d6000cae85177465f9fa20d66f64f5218e941f7c9b73393f82a53f89261882",
+  "broad_set_n_extracted": 65,
+  "broad_n_scored": 65,
+  "broad_n_dropped_by_arm": 0,
+  "broad_dropped_pids": [],
+  "cns_n_scored": 15,
+  "cns_frozen_quantiles": {
+    "0.8": 0.8777958038721762,
+    "0.95": null
+  },
+  "cns_recomputed_quantiles": {
+    "0.8": 0.8777958038721762,
+    "0.95": null
+  },
+  "cns_reuse_matches_frozen": true,
+  "cns_e_summary": {
+    "n": 15,
+    "median": -0.3513535785355272,
+    "mean": -0.4543581448099172,
+    "std": 0.3707431966549606
+  },
+  "broad_e_summary": {
+    "n": 65,
+    "median": -0.5270475659111826,
+    "mean": -0.6282550833174813,
+    "std": 0.7955164928918348
+  },
+  "gate": {
+    "ks_statistic": 0.3025641025641026,
+    "ks_p": 0.17654389699365564,
+    "ks_pass": true,
+    "mannwhitney_u": 557.0,
+    "mannwhitney_p": 0.3950247642710979,
+    "mannwhitney_pass": true,
+    "median_diff_log10": -0.17569398737565545,
+    "median_diff_ci90": [
+      -0.4649453615493059,
+      0.15511088828961828
+    ],
+    "equivalence_pass": false,
+    "licensed": false
+  },
+  "conclusion": "NOT LICENSED: the broad public IVIVE data is not exchangeable with the CNS clearance arm (failed: equivalence). The CNS calibration set stays at n=15 and the honest-interval state stands. This negative is the result; the broad set is not pruned or retried."
+}

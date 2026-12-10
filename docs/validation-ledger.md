@@ -564,3 +564,58 @@ flagged occurrence (27 em-dashes, 9 citation mismatches, 1 not-found) is at or
 before line 342, in sections untouched by this change; this subsection (lines
 343 onward) contains none. Fixing that pre-existing debt is out of scope for
 a data-coverage change and is left for separate follow-up.
+
+## Broad-set calibration via an exchangeability gate (P-38)
+
+Route (b) of the P-37 addendum section 5: rather than source more oral-only CNS
+drugs (shown there to be structurally impossible from public literature), widen
+the candidate pool to compounds that already carry BOTH a valid in-vitro human
+liver CLint AND a measured human systemic clearance, and ask whether that broad
+set may calibrate the CNS clearance arm. Conformal validity requires the
+calibration set to be exchangeable with the CNS drugs the arm scores, so the
+licence to use the broad set was made conditional on a pre-committed
+exchangeability test fixed before any residual was read. Pre-registration:
+`docs/prereg-p38-broad-ivive-calibration.md` (committed 37a691e). Analysis:
+`scripts/p38_broad_ivive_calibration.py` (run with `python3 -I`; reads the
+datalake read-only, writes no benchmark file, never calls `freeze()`). Result:
+`results/P38.json`.
+
+This is not a new validated-claim row: it scores no new held-out compound and
+certifies no prediction. It records whether a larger reference set exists that
+could move the IVIVE arm off "honest, not yet calibrated".
+
+The broad reference set was extracted from `/root/datalake` under the frozen
+section-2 inclusion rule (human systemic CL from `core.pk_measurement`, in-vitro
+human liver CLint from the AZ microsome and hepatocyte TDC sets with 3 < Y < 150,
+human fu from `tdc_ppbr_az`, salts collapsed to parent ChEMBL id, CL capped at
+1.5 x Q_h = 31.05 mL/min/kg). It yielded **n=65** distinct parent compounds,
+sealed by sha256 `37d6000c...` before residuals were computed. All 65 were scored
+by the arm's own well-stirred function with zero rejected, and the same function
+reproduced the 15 frozen CNS residual quantiles exactly (faithful-reuse check
+passed), so the two groups were scored by an identical estimator.
+
+Pre-committed gate on the signed log10 fold errors e = log10(CL_pred / CL_obs):
+
+| test | statistic | threshold | pass |
+|---|---|---|---|
+| two-sample KS | p = 0.177 | p >= 0.05 | yes |
+| Mann-Whitney U | p = 0.395 | p >= 0.05 | yes |
+| median-diff equivalence | 90% CI [-0.465, 0.155] | within +/-0.30 log10 | no |
+
+CNS median e = -0.351, broad median e = -0.527; the broad set under-predicts CL
+a little more and is wider (SD 0.80 vs 0.37). The two marginal-distribution tests
+do not reject exchangeability, but the equivalence test does not confirm it: the
+90% bootstrap CI (10,000 resamples, seed 20261210) of the median fold-error
+difference runs from -0.465 to +0.155 and so extends past the -0.30 margin that
+was fixed as the largest median shift tolerable before calibrating one group on
+the other would distort the bands.
+
+**Outcome: NOT LICENSED.** The licence required all three tests to pass. Because
+a shift as large as 0.47 log10 (a factor of about 3 in fold error) cannot be
+ruled out at the pre-committed confidence, the broad public set is not admitted
+to calibrate the CNS arm. The calibration set stays at **n=15** and "honest
+interval under substantial uncertainty; coverage not yet demonstrated" stands.
+Per the pre-registration this negative is the reported result: the broad set is
+not pruned, re-weighted, or re-tested to force a pass, and no band was recomputed
+or promoted. The remaining un-run route is the internal-lake CLint and fu
+intersection (its own future pre-registration), which is outside P-38 scope.
