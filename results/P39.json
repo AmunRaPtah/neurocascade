@@ -1,0 +1,73 @@
+{
+  "prereg": "docs/prereg-p39-internal-ivive-calibration.md",
+  "constants": {
+    "q_h_ml_min_kg": 20.7,
+    "cl_cap": 31.049999999999997,
+    "equiv_margin_log10": 0.3,
+    "boot_seed": 20261211,
+    "boot_n": 10000,
+    "alpha_gate": 0.05
+  },
+  "internal_set_n_extracted": 82,
+  "internal_overlap_with_cns": 8,
+  "internal_comparison_n": 74,
+  "cns_parent_ids_resolved": [
+    "CHEMBL21731",
+    "CHEMBL415",
+    "CHEMBL42",
+    "CHEMBL451",
+    "CHEMBL54",
+    "CHEMBL549",
+    "CHEMBL564",
+    "CHEMBL568",
+    "CHEMBL580",
+    "CHEMBL621",
+    "CHEMBL644",
+    "CHEMBL654",
+    "CHEMBL71",
+    "CHEMBL72",
+    "CHEMBL85"
+  ],
+  "comparison_set_seal_sha256": "d359a45dbbeb647f37d5fb7485b185e96863bb5b89f3f0f9cb321df53c4543d9",
+  "internal_n_scored": 74,
+  "internal_n_dropped_by_arm": 0,
+  "internal_dropped_pids": [],
+  "cns_n_scored": 15,
+  "cns_frozen_quantiles": {
+    "0.8": 0.8777958038721762,
+    "0.95": null
+  },
+  "cns_recomputed_quantiles": {
+    "0.8": 0.8777958038721762,
+    "0.95": null
+  },
+  "cns_reuse_matches_frozen": true,
+  "cns_e_summary": {
+    "n": 15,
+    "median": -0.3513535785355272,
+    "mean": -0.4543581448099172,
+    "std": 0.3707431966549606
+  },
+  "internal_e_summary": {
+    "n": 74,
+    "median": -0.37993352423920185,
+    "mean": -0.5587223468982351,
+    "std": 0.9489711735823493
+  },
+  "gate": {
+    "ks_statistic": 0.2567567567567567,
+    "ks_p": 0.32721657256054676,
+    "ks_pass": true,
+    "mannwhitney_u": 544.0,
+    "mannwhitney_p": 0.9083822741362592,
+    "mannwhitney_pass": true,
+    "median_diff_log10": -0.02857994570367467,
+    "median_diff_ci90": [
+      -0.20632301263114494,
+      0.3030505942805044
+    ],
+    "equivalence_pass": false,
+    "licensed": false
+  },
+  "conclusion": "NOT LICENSED: the internal ChEMBL-aggregated IVIVE data is not exchangeable with the CNS clearance arm (failed: equivalence). The CNS calibration set stays at n=15 and the honest-interval state stands. The internal set is not pruned or retried."
+}
