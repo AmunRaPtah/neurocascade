@@ -98,6 +98,22 @@ needs n=17; ≥0.85 needs n=23; ≥0.90 needs n=36. Any coverage miss raises the
 Until a scored count clears a bar, the only licensed phrase stays "honest
 interval under substantial uncertainty; coverage not yet demonstrated".
 
+**Expansion attempt (2026-12-10), outcome: no qualifying additions.** A
+pre-registered, outcome-independent candidate set of 10 train drugs that already
+pass IVIVE input-eligibility and need only a sourceable truth CL or plasma fu was
+frozen (`docs/prereg-p37-addendum-expansion-set.md`) before any value was
+sourced. Sourcing (Aqueduct knowledge-base unavailable; via paper-lookup plus the
+Lombardo-Obach 2018 IV database) cleared the evidentiary bar for at most one drug
+(vortioxetine, on the oral+F rule), which is HELD rather than injected because a
+single addition takes n only 15→16, clears no threshold, and would break the
+IV-derived provenance homogeneity of the current set. The limiting factor is
+structural: the CNS drugs with a valid in-vitro CLint are overwhelmingly
+oral-only, so the human IV systemic CL the truth field requires is absent in the
+public literature, and measured human fu is absent for the two drugs that already
+have a truth CL. The calibration set stays at **n=15**; "honest, not yet
+calibrated" stands. See the addendum section 5 for the per-drug verdicts and the
+two remaining (un-run) routes to more IV-consistent calibration drugs.
+
 ## Untested and unvalidated
 
 | Layer | State | What it would take |
