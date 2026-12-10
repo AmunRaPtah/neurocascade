@@ -262,6 +262,18 @@ class Scenario:
                 return (step.low, step.high, step.unit)
         raise KeyError("no step named %r in this scenario" % name)
 
+    def licensing_link(self, source_metabolite, effect, *, links=None):
+        """The one supplied :class:`CausalLink` that licenses the
+        ``source_metabolite -> effect`` crossing (measured and human-relevant),
+        or ``None`` if the gap is not licensed. The single place the gate
+        decision is made, so :meth:`receptor_handoff` and the human-chain
+        bridge cannot drift apart on what opens it."""
+        candidate_links = tuple(links) if links is not None else self.links
+        for link in candidate_links:
+            if link.licenses(source_metabolite, effect):
+                return link
+        return None
+
     def receptor_handoff(self, source_metabolite, effect, *, links=None):
         """Attempt to cross the flux gap to the receptor layer.
 
@@ -272,8 +284,7 @@ class Scenario:
         so the caller cannot accidentally read a behavioural consequence off a
         metabolite concentration.
         """
-        candidate_links = tuple(links) if links is not None else self.links
-        if not any(link.licenses(source_metabolite, effect) for link in candidate_links):
+        if self.licensing_link(source_metabolite, effect, links=links) is None:
             raise FluxGapError(
                 "flux gap: %r -> %r is not licensed. A metabolite concentration "
                 "may be handed to the receptor layer only with a measured, "
