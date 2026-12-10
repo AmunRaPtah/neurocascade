@@ -3488,6 +3488,51 @@
       },
       "finished_at": "2026-10-30T03:40:25+00:00",
       "result": "complete"
+    },
+    {
+      "id": "P-KP.1",
+      "phase": "Phase KP: kynurenine-pathway metabolic flux layer",
+      "title": "KMO branch-point metabolic layer (conditional uncertainty propagation)",
+      "brief": "Add a NEW, self-contained upstream metabolic-flux layer for the kynurenine pathway, scoped to ONE enzyme (KMO) at the kynurenine branch point, per Xinjian Zhu's 2026-12-10 review: an occupancy engine is not the right substrate for KP translation, so this is a distinct metabolic layer, framed as conditional uncertainty propagation rather than a human behavioural prediction. The layer must carry enzyme-activity/flux and metabolite-concentration as two SEPARATELY-TYPED quantities and never let one stand for the other. A flux-gap gate (mirroring species_gate.py) must refuse to promote a metabolite concentration change to a downstream functional effect, or hand off to the existing receptor layer (NMDA glycine site / alpha7-nAChR for KYNA; NMDA for QUIN), unless a cited human-relevant causal link is supplied; otherwise it stops at the metabolite level and reports the uncertainty. Every value labelled measured/inferred/illustrative. Grounded in real KMO/KYNA/QUIN biochemistry with citations; no invented numbers. Do NOT wire into engine.py Simulation.rhs or the human prediction chain in this task - ship it standalone with its own scenario output object first.",
+      "acceptance": [
+        "src/neurocascade/kynurenine.py defines the KMO branch point with KYNA vs 3-HK/QUIN arms, flux and concentration as distinct types",
+        "A flux-gap gate refuses concentration->effect and metabolite->receptor handoff without a cited human causal link; raises a typed error analogous to species_gate.UnsourcedParameterError",
+        "Output is a structured scenario object (conditional ranges with explicit measured/inferred/illustrative labels per link), not a Prediction/occupancy number",
+        "Every parameter carries .species and routes through a species_gate check; non-human constants are refused or carry a TranslationTag",
+        "tests/test_kynurenine.py covers: flux!=concentration typing, the gate refusing an uncited handoff, and a scenario run that stops at the metabolite level",
+        "docs/kp-1-kmo-metabolic-layer.md records the design, the grounded parameter table with citations, and the explicit flux-gap boundary",
+        "All existing tests still pass unchanged"
+      ],
+      "validation": {
+        "kind": "test-and-doc",
+        "evidence": "20 tests pass (test_kynurenine.py); cite-check 27/27; committed 80a322b on branch kp/kmo-metabolic-layer, PR #74"
+      },
+      "deps": [],
+      "status": "done",
+      "attempts": 1
+    },
+    {
+      "id": "P-KP.2",
+      "phase": "Phase KP: kynurenine-pathway metabolic flux layer",
+      "title": "Bridge the KP metabolic layer to the human prediction chain",
+      "brief": "Connect kynurenine.py to the human occupancy chain through ONE bridge module, human/metabolic_flux.py, without grafting it into engine.Simulation.rhs. The bridge reports the flux gap as a named missing layer in refusal_layers() shape, and emits a ChainLayer(name='metabolic-flux', ...) stamped at the scenario's WEAKEST provenance (not the licensing link's), mapped measured->measured, inferred->structural, illustrative->illustrative. The ODE engine is deliberately NOT touched: it would need point-estimate re-routing rate constants the layer refuses to invent. This respects Zhu's line that the layer is not a configuration of the occupancy engine.",
+      "acceptance": [
+        "human/metabolic_flux.py: metabolic_refusal() returns (layer,reason) or None; metabolic_flux_layer() returns (ChainLayer, (low,high,unit)) and raises FluxGapError when unlicensed",
+        "The emitted ChainLayer provenance is scenario.provenance mapped into PROVENANCE_LEVELS; a measured link on an illustrative scenario yields an illustrative layer",
+        "The gate is not bypassed: metabolic_flux_layer calls through Scenario.receptor_handoff",
+        "engine.Simulation.rhs is NOT modified",
+        "tests/test_metabolic_flux.py covers refusal shape, licensed emission, and weakest-step provenance mapping",
+        "docs record the integration and why the ODE path was not taken"
+      ],
+      "validation": {
+        "kind": "test-and-doc",
+        "evidence": "9 tests pass (test_metabolic_flux.py); 20/20 KP tests green"
+      },
+      "deps": [
+        "P-KP.1"
+      ],
+      "status": "done",
+      "attempts": 1
     }
   ]
 }
