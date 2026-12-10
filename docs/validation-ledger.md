@@ -619,3 +619,58 @@ Per the pre-registration this negative is the reported result: the broad set is
 not pruned, re-weighted, or re-tested to force a pass, and no band was recomputed
 or promoted. The remaining un-run route is the internal-lake CLint and fu
 intersection (its own future pre-registration), which is outside P-38 scope.
+
+## Internal-lake calibration via the same exchangeability gate (P-39)
+
+Pre-registration: `docs/prereg-p39-internal-ivive-calibration.md`. This runs the
+one lever P-38 named and deferred: its in-vitro inputs are drawn instead from the
+datalake's own internal `core.pk_measurement` parameters (`CLint_microsomal`,
+`CLint_hepatocyte`, `fu`), which are ChEMBL-aggregated across many assays rather
+than a single documented TDC AstraZeneca source. Exactly one variable changes from
+P-38; the truth CL source, the 1.5 x Q_h cap, the 3 < CLint < 150 window, the
+salt-to-parent collapse, the well-stirred estimator, and the three-part gate are
+identical. One deliberate design improvement over P-38: the internal comparison
+group excludes the 15 CNS parent ChEMBL ids, so the two-sample tests compare
+disjoint groups and the gate tests exactly what a licence would pool.
+
+The internal reference set yielded **n=82** parent compounds under the frozen
+section-2 rule; 8 are among the 15 CNS calibration drugs and were removed by
+molecular identity, leaving an **n=74** disjoint comparison group, sealed by
+sha256 `d359a45d...` before residuals were computed. All 74 were scored by the
+arm's own well-stirred function with zero rejected, and that function reproduced
+the 15 frozen CNS residual quantiles exactly (faithful-reuse check passed), so the
+two groups were scored by an identical estimator.
+
+Pre-committed gate on the signed log10 fold errors e = log10(CL_pred / CL_obs):
+
+| test | statistic | threshold | pass |
+|---|---|---|---|
+| two-sample KS | p = 0.327 | p >= 0.05 | yes |
+| Mann-Whitney U | p = 0.908 | p >= 0.05 | yes |
+| median-diff equivalence | 90% CI [-0.206, +0.303] | within +/-0.30 log10 | no |
+
+CNS median e = -0.351, internal median e = -0.380; the central shift is tiny
+(median difference -0.029), and both marginal-distribution tests are far from
+rejecting exchangeability. But the internal set is much wider (SD 0.95 vs 0.37),
+and that spread pushes the 90% bootstrap CI (10,000 resamples, seed 20261211) of
+the median fold-error difference out to +0.303, just past the +0.30 margin fixed
+as the largest median shift tolerable before calibrating one group on the other
+would distort the bands.
+
+**Outcome: NOT LICENSED.** The licence required all three tests to pass. The
+equivalence test does not confirm exchangeability: a median shift up to about 0.30
+log10 cannot be ruled out at the pre-committed confidence, driven by the
+heterogeneous ChEMBL-aggregated assay basis the pre-registration named as the
+central new risk. The calibration set stays at **n=15** and "honest interval under
+substantial uncertainty; coverage not yet demonstrated" stands. Per the
+pre-registration this negative is the reported result: the internal set is not
+pruned, re-ranged, re-weighted, or re-tested to force a pass, and no band was
+recomputed or promoted.
+
+Taken together, P-37 (literature sourcing cannot grow the oral-only CNS set),
+P-38 (the single-source TDC broad set fails the gate on central shift), and P-39
+(the internal ChEMBL-aggregated set fails the gate on spread) are the structural
+conclusion of this arc: the CNS clearance arm cannot be calibrated to a
+demonstrated coverage level from currently available public or internal IVIVE
+data. Any further attempt would need a different calibration target or
+prospectively generated matched data, which is out of scope here.
