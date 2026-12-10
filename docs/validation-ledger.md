@@ -65,6 +65,39 @@ in this repository chose.
   raclopride, IBZM and FLB 457 sets a 2–2.5× floor larger than every held-out
   error above.
 
+## Calibration coverage of the conformal bands (P-37)
+
+This is not a new validated-claim row (rule 1: a V-row compares a prediction to a
+measured value, and this compares nothing new). It quantifies, with a confidence
+interval, how far the coverage already recorded in V20/V22 is from certifying
+calibration, and pre-registers the rule for closing that gap. Driven by Xinjian
+Zhu's 2026-12-10 note that at around 15 calibration drugs the clearance intervals
+are "an honest description of substantial uncertainty, not yet strong evidence
+that the uncertainty is reliably calibrated". Pre-registration:
+`docs/prereg-p37-calibration-coverage.md`. Analysis: `scripts/p37_calibration_coverage.py`
+(deterministic; reads no held-out truth, scores no new compound).
+
+Exact Clopper-Pearson 95% CI on the already-recorded coverage counts:
+
+| mode | level | covered / scored | 95% CI | lower bound clears nominal? |
+|---|---|---|---|---|
+| true held-out (V22) | 0.80 | 4 / 5 | [0.284, 0.995] | no |
+| true held-out (V22) | 0.95 | 5 / 5 | [0.478, 1.000] | no |
+| leave-one-drug-out (V20) | 0.80 | 12 / 15 | [0.519, 0.957] | no |
+
+**The finding is the width.** Not one of the three has a CI lower bound that
+reaches its nominal level: at n=5 even a perfect 5/5 is consistent with true
+coverage as low as 48%. The point estimates are honest and the intervals are
+wide, which is exactly the "honest, not yet calibrated" state Zhu named. The 95%
+band is additionally unbounded until n≥19 (as V20 already records), so no 95%
+claim on the IVIVE arm can be made at the present n=15 at all.
+
+**Pre-committed sample-size targets** (smallest scored n whose all-covered CI
+lower bound clears the bar, from `n_all_covered()`): ≥0.70 needs n=11; ≥0.80
+needs n=17; ≥0.85 needs n=23; ≥0.90 needs n=36. Any coverage miss raises these.
+Until a scored count clears a bar, the only licensed phrase stays "honest
+interval under substantial uncertainty; coverage not yet demonstrated".
+
 ## Untested and unvalidated
 
 | Layer | State | What it would take |
