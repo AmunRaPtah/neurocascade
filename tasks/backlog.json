@@ -3488,6 +3488,28 @@
       },
       "finished_at": "2026-10-30T03:40:25+00:00",
       "result": "complete"
+    },
+    {
+      "id": "P-KP.1",
+      "phase": "Phase KP: kynurenine-pathway metabolic flux layer",
+      "title": "KMO branch-point metabolic layer (conditional uncertainty propagation)",
+      "brief": "Add a NEW, self-contained upstream metabolic-flux layer for the kynurenine pathway, scoped to ONE enzyme (KMO) at the kynurenine branch point, per Xinjian Zhu's 2026-12-10 review: an occupancy engine is not the right substrate for KP translation, so this is a distinct metabolic layer, framed as conditional uncertainty propagation rather than a human behavioural prediction. The layer must carry enzyme-activity/flux and metabolite-concentration as two SEPARATELY-TYPED quantities and never let one stand for the other. A flux-gap gate (mirroring species_gate.py) must refuse to promote a metabolite concentration change to a downstream functional effect, or hand off to the existing receptor layer (NMDA glycine site / alpha7-nAChR for KYNA; NMDA for QUIN), unless a cited human-relevant causal link is supplied; otherwise it stops at the metabolite level and reports the uncertainty. Every value labelled measured/inferred/illustrative. Grounded in real KMO/KYNA/QUIN biochemistry with citations; no invented numbers. Do NOT wire into engine.py Simulation.rhs or the human prediction chain in this task - ship it standalone with its own scenario output object first.",
+      "acceptance": [
+        "src/neurocascade/kynurenine.py defines the KMO branch point with KYNA vs 3-HK/QUIN arms, flux and concentration as distinct types",
+        "A flux-gap gate refuses concentration->effect and metabolite->receptor handoff without a cited human causal link; raises a typed error analogous to species_gate.UnsourcedParameterError",
+        "Output is a structured scenario object (conditional ranges with explicit measured/inferred/illustrative labels per link), not a Prediction/occupancy number",
+        "Every parameter carries .species and routes through a species_gate check; non-human constants are refused or carry a TranslationTag",
+        "tests/test_kynurenine.py covers: flux!=concentration typing, the gate refusing an uncited handoff, and a scenario run that stops at the metabolite level",
+        "docs/kp-1-kmo-metabolic-layer.md records the design, the grounded parameter table with citations, and the explicit flux-gap boundary",
+        "All existing tests still pass unchanged"
+      ],
+      "validation": {
+        "kind": "test-and-doc",
+        "evidence": ""
+      },
+      "deps": [],
+      "status": "pending",
+      "attempts": 0
     }
   ]
 }
