@@ -1,0 +1,7084 @@
+{
+ "description": "P36 train liability labels per scored liability, each with the hierarchy source (sider|trial_ae|faers|null) that set it. Train candidates = drugs with a measured anchor Ki (PDSP or v2 binding.json).",
+ "provenance": {
+  "task": "P36.2",
+  "prereg": "docs/prereg-p36-go.md (sealed at git ref f3bc913)",
+  "datalake": "/root/datalake/lake.duckdb",
+  "join_key": "inn = lower(trim(core.compound.name))",
+  "scored_liabilities": [
+   "eps",
+   "sedation",
+   "anticholinergic",
+   "orthostatic_hypotension"
+  ],
+  "gene_to_liability": {
+   "DRD2": "eps",
+   "HRH1": "sedation",
+   "CHRM1": "anticholinergic",
+   "CHRM2": "anticholinergic",
+   "CHRM3": "anticholinergic",
+   "CHRM4": "anticholinergic",
+   "CHRM5": "anticholinergic",
+   "ADRA1A": "orthostatic_hypotension",
+   "ADRA1B": "orthostatic_hypotension",
+   "ADRA1D": "orthostatic_hypotension"
+  },
+  "label_hierarchy": "SIDER > trial_ae_placebo_contrast > faers_signal (first source with a record for (drug,liability) sets the label)",
+  "thresholds": {
+   "sider_positive": "placebo-adjusted frequency_upper >= 0.01",
+   "trial_positive": "rate_diff >= 0.05 and act_rate >= 2*pl_rate (rates are fractions)",
+   "faers_positive": "prr >= 2 and a >= 3",
+   "cmax": "existing human_cmax.json status=='value' ONLY (nothing fetched/estimated)"
+  },
+  "sources": {
+   "sider": "SIDER 4.1 via clinical.sider_frequencies/sider_side_effects; STITCH flat id -> PubChem CID -> core.compound.pubchem_cid -> inn (flat only: stereoisomers filed under one flat id may be conflated).",
+   "trial_ae": "core.trial_ae_placebo_contrast; compound_id 'CHEMBL:<id>'->chembl_id else InChIKey->core.compound.inchikey.",
+   "faers": "core.faers_signal; same compound_id resolution.",
+   "binding": "anchor Ki from PDSP (neuro.pdsp_ki_database via v2_binding.pdsp_measurements, aux.pdsp_smiles_inchikey SMILES->InChIKey) UNION frozen v2 binding.json anchors for the 331 v2 drugs."
+  },
+  "binding_source_limitation": "ChEMBL and GtoPdb binding tiers were NOT re-run over the expanded (non-v2) ligand set; those need live network over thousands of ligands. Non-v2 candidates rest on PDSP measured Ki only.",
+  "split": "TRAIN only; held-out iff sider_labels.p35_heldout(inn). No held-out INN appears in any artifact (asserted by the self-audit).",
+  "sider_ambiguous_flats": 0
+ },
+ "n_train_candidates": 391,
+ "drugs": {
+  "(+)butaclamol": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "(+/-)-apd3-allyl-1-phenyl-2,3,4,5-tetrahydro-1h-benzo[d]azepine-7,8-diol": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "(4ar,10br)-4-propyl-3,4,4a,5,6,10b-hexahydro-2h-naphtho[1,2-b][1,4]oxazin-9-ol": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "(5ar,9ar)-6-propyl-5,5a,6,7,8,9,9a,10-octahydro-pyrido[2,3-g]quinazolin-2-ylamine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "(s)-hexbutinol": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "1,1-diethyl-3-(7-methyl-4,6,6a,7,8,9,10,10a-octahydro-indolo[4,3-fg]quinolin-9-yl)-urea": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "1-(2,4-difluorophenyl)-3-(4-(4-(2-isopropoxyphenyl)piperazin-1-yl)cyclohexyl)urea": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "1-(2,4-dimethoxyphenyl)-3-(4-(4-(2-isopropoxyphenyl)piperazin-1-yl)cyclohexyl)urea": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "1-(2,5-difluorophenyl)-3-(4-(4-(2-isopropoxyphenyl)piperazin-1-yl)cyclohexyl)urea": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "1-(2,6-dichlorophenyl)-3-(4-(4-(2-isopropoxyphenyl)piperazin-1-yl)cyclohexyl)urea": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "1-(2,6-difluorophenyl)-3-(4-(4-(2-isopropoxyphenyl)piperazin-1-yl)cyclohexyl)urea": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "1-(2-chlorophenyl)-3-(4-(4-(2-isopropoxyphenyl)piperazin-1-yl)cyclohexyl)urea": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "1-(3-chlorophenyl)-3-(4-(4-(2-isopropoxyphenyl)piperazin-1-yl)cyclohexyl)urea": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "1-(3-fluorobenzyl)-3-(4-(4-(2-isopropoxyphenyl)piperazin-1-yl)cyclohexyl)urea": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "1-(4-(4-(2-isopropoxyphenyl)piperazin-1-yl)cyclohexyl)-3-(2,4,6-trichlorophenyl)urea": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "1-(4-(4-(2-isopropoxyphenyl)piperazin-1-yl)cyclohexyl)-3-(2-methoxyphenyl)urea": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "1-(4-fluoro-phenyl)-4-(4-pyrimidin-2-yl-piperazin-1-yl)-butan-1-one": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "1-(4-fluorophenyl)-4-(3-phenyl-8-aza-bicyclo[3.2.1]octan-8-yl)butan-1-one": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "1-(5-chloro-2-methoxyphenyl)-3-(4-(4-(2-isopropoxyphenyl)piperazin-1-yl)cyclohexyl)urea": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "11-methoxy-7-methyl-6,7,7a,8-tetrahydro-5h-benzo[g][1,3]dioxolo[4',5':4,5]benzo[1,2,3-de]quinolin-12-ol (bulbocapnine)": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "2-(3,4-dihydroxyphenyl)-5,7-dihydroxy-4-oxo-4h-chromen-3-yl 6-o-(6-deoxy-alpha-l-mannopyranosyl)-beta-d-glucopyranoside": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "2-{4-[3-(4-fluoro-phenyl)-6-trifluoromethyl-indan-1-yl]-piperazin-1-yl}-ethanol": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "3,5-dichloro-n-((s)-1-ethyl-pyrrolidin-2-ylmethyl)-2-hydroxy-6-methoxy-benzamide": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "3-(4-methoxy-phenoxymethyl)-1-methyl-4-phenyl-piperidine(femoxetine)": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "4-(3,4-dichloro-phenyl)-1,2,3,4-tetrahydro-naphthalen-1-ylamine, hcl": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "4-[4-(4-chloro-phenyl)-piperazin-1-yl]-1-(4-fluoro-phenyl)-butan-1-one; hydrochloride": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "4-damp": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "6-((4-methoxyphenylsulfonyl)methyl)-n,n-dipropyl-1,2,3,4-tetrahydronaphthalen-2-amine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "7-oh-dpat": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "8-oh-dpat": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "<i>n</i>-desmethylclozapine": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "acetylcholine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "adtn 5,6": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "adtn, (+)": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "alfuzosin": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "amiodarone": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "faers"
+   }
+  },
+  "amisulpride": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "amitriptyline": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "amoxapine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "apomorphine": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "aq-ra 741": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "arecoline": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "aripiprazole": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "arpromidine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "asenapine": {
+   "eps": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "astemizole": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "atomoxetine": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "atropine": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "azacyclonol": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "azelastine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "benperidol": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "benzatropine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "bethanechol": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "brexpiprazole": {
+   "eps": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "trial_ae"
+   }
+  },
+  "bromocriptine": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "bromocriptine+ (gtp-)": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "bromperidol": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "bupropion": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "buspirone": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "cabergoline": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "cannabidiol": {
+   "eps": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "carbachol": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "carbamoylcholine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "carbetapentane": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "carbinoxamine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "cariprazine": {
+   "eps": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "carpipramine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "carvedilol": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "cetirizine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "cevimeline": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "chembl1077908": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl1078240": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl1078745": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl1078896": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl1079180": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl1087452": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl1087453": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl1087454": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl1087585": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl1087743": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl1087745": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl1087872": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl1204119": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl150161": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl201270": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl210578": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl233198": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl233199": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl233200": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl234252": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl234254": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl234257": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl234258": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl234438": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl236587": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl236610": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl236788": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl251834": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl252030": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl252429": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl252430": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl252818": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl253022": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl253024": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl253233": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl253439": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl253878": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl277642": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl392186": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl393718": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl394137": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl394254": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl394255": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl398711": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl400235": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl400236": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl404000": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl4065982": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl40796": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl424667": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl435353": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl447809": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl447907": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl456647": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl457957": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl457974": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl458354": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl458554": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl459350": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl459373": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl460223": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl460644": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl460854": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl465014": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl476108": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl476933": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl476934": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl483593": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl484202": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl484203": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl484357": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl485227": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl491466": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl492282": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl492480": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl492691": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl492871": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl492872": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl493305": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl493709": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl493909": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl494119": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl494312": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl494316": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl494458": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl494661": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl494709": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl495120": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl495129": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl495321": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl514562": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl514590": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl514591": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl514747": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl514908": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl517407": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl521687": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl522194": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl522343": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl523381": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl537183": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl549638": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl550392": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl550920": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl552268": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl553327": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl556288": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl556361": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl558838": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl559399": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl559868": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl561123": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl563614": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl564688": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl570033": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl570695": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl571073": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl571174": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl571389": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl571390": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl571391": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl572034": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl592618": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl596800": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl596801": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl597413": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl85606": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chembl88365": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chlorcyclizine": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "chlordiazepoxide": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "chlorophenylpiperazine": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "chlorpheniramine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "chlorproethazine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "chlorpromazine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "chlorprothixene": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "cid_5770": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "cisapride": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "clemastine": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "clomipramine": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "clonidine": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "cocaine": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "cyamemazine": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "cyproheptadine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "dapiprazole": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "darifenacin": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "darifenacin hydrobromide": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "decamethonium": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "desipramine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "desloratadine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "dexmedetomidine": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "trial_ae"
+   }
+  },
+  "dicyclomine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "dihydroer-gotamin": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "dihydroergotamine": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "dimenhydrinate": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "diphenylpyraline": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "dobutamine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "domperidone": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "dopamine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "dothiepin": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "doxepin": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "droperidol": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "econazole": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "epinephrine": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "ergotamin": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "ergotamine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "etoperidone": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "fenoldopam": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "fiduxosin": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "fluoxetine": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "fluparoxan": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "flupentixol": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "faers"
+   }
+  },
+  "fluperlapine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "fluphenazine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "fluphenazine enanthate": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "gallamine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "glemanserin": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "glycopyrronium": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "guanabenz": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "guanfacine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "haloperidol": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "haloperidol decanoate": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "faers"
+   }
+  },
+  "hexahydrodifenidol": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "hexahydrosiladifenidol": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "histamine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "homatropine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "hydroxyzine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "ibogaine": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "iloperidone": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "imipramine": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "indacaterol": {
+   "eps": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "iodosulpride": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "ipratropium": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "iprindole": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "irinotecan": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "isopto carpine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "ketanserin": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "ketotifen": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "labetalol": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "lasmiditan": {
+   "eps": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "trial_ae"
+   }
+  },
+  "lofepramine": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "loperamide": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "loxapine": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "lp-211": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "lumateperone": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "lurasidone": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "maprotiline": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "mazindol": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "mcn-a-343": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "med.21724, compound thiothixene": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "melperone": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "mequitazine": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "methacholine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "methacholine chloride": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "methoctramine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "methyl 17alpha-hydroxyyohimban-16alpha-carboxylate": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "methylergonovine": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "methysergide": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "metoclopramide": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "mianserin": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "midomafetamine": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "mirtazapine": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "mitoxantrone": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "molindone": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "moperone": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "n-(1-ethyl-pyrrolidin-2-ylmethyl)-5-iodo-2,3-dimethoxy-benzamide (epidepride)": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "n-(5-chloro-7-methyl-4,6,6a,7,8,9,10,10a-octahydro-indolo[4,3-fg]quinolin-9-yl)-2,2-dimethyl-propionamide": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "n-0434": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "n-propylnorapomorphine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "nad-299": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "nefazodone": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "nemonapride": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "nomifensine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "norfenfluramine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "norfluoxetine": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "nortriptyline": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "ocaperidone": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "olanzapine": {
+   "eps": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "trial_ae"
+   }
+  },
+  "oliceridine": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "orphenadrine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "oxiconazole": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "oxybutynin": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "oxymetazoline": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "p-f-hhsid": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "paliperidone": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "paroxetine": {
+   "eps": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "pentamidine": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "pergolide": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "perospirone": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "faers"
+   }
+  },
+  "phenethylamine": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "phentolamine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "phentolamine mesylate": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "pilocarpine": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "pipamperone": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "faers"
+   }
+  },
+  "pipotiazine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "pirenzepine": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "piribedil": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "plerixafor": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "pramipexole": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "prazosin": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "pridopidine": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "trial_ae"
+   }
+  },
+  "procainamide": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "prochlorperazine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "procyclidine": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "faers"
+   }
+  },
+  "promazine": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "promethazine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "propranolol": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "raloxifene": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "remoxipride": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "rilapine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "risperidone": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "ritanserin": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "ropinirole": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "rotigotine": {
+   "eps": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "trial_ae"
+   }
+  },
+  "salmeterol": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "sch-23390": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "scopolamine": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "sertindole": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "sertraline": {
+   "eps": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "silahexocyclium": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "silodosin": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "skf-38393": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "skf-82958": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "solifenacin": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "spiperone": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "stepholidine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "sulconazole": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "sulforidazine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "sultopride": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "tacrine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "tamoxifen": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "tegaserod": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "temelastine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "tenilapine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "terazosin": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 1,
+    "source": "sider"
+   }
+  },
+  "terfenadine": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "thioproperazine mesylate": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "thioridazine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "tiapride": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "tiospirone": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "tiotropium": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "tolterodine": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "trazodone": {
+   "eps": {
+    "label": 1,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "trifluoperazine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "trifluperidol": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "triflupromazine": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "trihexyphenidyl": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "trimipramine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "tripitramine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "triprolidine": {
+   "eps": {
+    "label": 0,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  },
+  "tropicamide": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "trospium": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "uh232": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "umeclidinium": {
+   "eps": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 0,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "us10259786, clozapine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "us20240279226, example 12": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "us20250042884, compound r-duloxetine": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "us9359372, quinpirole": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "vortioxetine": {
+   "eps": {
+    "label": 0,
+    "source": "sider"
+   },
+   "sedation": {
+    "label": 0,
+    "source": "sider"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "sider"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "sider"
+   }
+  },
+  "xanomeline": {
+   "eps": {
+    "label": "excluded",
+    "source": null
+   },
+   "sedation": {
+    "label": "excluded",
+    "source": null
+   },
+   "anticholinergic": {
+    "label": "excluded",
+    "source": null
+   },
+   "orthostatic_hypotension": {
+    "label": "excluded",
+    "source": null
+   }
+  },
+  "ziprasidone": {
+   "eps": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "trial_ae"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "trial_ae"
+   }
+  },
+  "zotepine": {
+   "eps": {
+    "label": 1,
+    "source": "faers"
+   },
+   "sedation": {
+    "label": 1,
+    "source": "faers"
+   },
+   "anticholinergic": {
+    "label": 1,
+    "source": "faers"
+   },
+   "orthostatic_hypotension": {
+    "label": 0,
+    "source": "faers"
+   }
+  }
+ }
+}
