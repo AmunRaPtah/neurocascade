@@ -1,0 +1,215 @@
+{
+  "schema": "neurocascade.compound_package/1",
+  "name": "astemizole",
+  "binding": {
+    "ADRA1D": {
+      "ki_nM": 378.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "ADRA2A": {
+      "ki_nM": 1817.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "ADRA2B": {
+      "ki_nM": 1753.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "ADRA2C": {
+      "ki_nM": 285.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "ADRB1": {
+      "ki_nM": 10037.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "CHRM1": {
+      "ki_nM": 257.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "CHRM2": {
+      "ki_nM": 501.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "CHRM3": {
+      "ki_nM": 178.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "CHRM4": {
+      "ki_nM": 259.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "CHRM5": {
+      "ki_nM": 505.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "DRD1": {
+      "ki_nM": 2005.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "DRD2": {
+      "ki_nM": 1507.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "DRD3": {
+      "ki_nM": 148.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "DRD4": {
+      "ki_nM": 2134.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "HRH1": {
+      "ki_nM": 2.089,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "HRH2": {
+      "ki_nM": 1654.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "HRH4": {
+      "ki_nM": 7943.28,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "HTR2A": {
+      "ki_nM": 5.575,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "HTR2B": {
+      "ki_nM": 7.487,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "HTR2C": {
+      "ki_nM": 94.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "HTR6": {
+      "ki_nM": 1516.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "KCNH2": {
+      "ki_nM": 11.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "SLC6A2": {
+      "ki_nM": 1364.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "SLC6A3": {
+      "ki_nM": 793.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    },
+    "SLC6A4": {
+      "ki_nM": 700.0,
+      "efficacy": null,
+      "refs": [
+        "ChEMBL37 aggregated Ki (median), molecule CHEMBL296419"
+      ]
+    }
+  },
+  "adme": {
+    "fields": {
+      "clint": {
+        "measurements": [
+          {
+            "species": "human",
+            "relation": "=",
+            "value": 66.0,
+            "units": "mL.min-1.g-1",
+            "matrix": "microsomes",
+            "description": "AstraZeneca human liver microsomal intrinsic clearance",
+            "ref": "TDC ADMET clearance_microsome_az (AstraZeneca human liver microsomes), CHEMBL296419"
+          }
+        ]
+      },
+      "plasma_fu": {
+        "summary": [
+          {
+            "species": "human",
+            "value": 0.0262
+          }
+        ],
+        "measurements": [
+          {
+            "species": "human",
+            "relation": "=",
+            "value": 0.0262,
+            "ppb_percent": 97.38,
+            "ref": "TDC ADMET PPBR_AZ (AstraZeneca human plasma protein binding), CHEMBL296419"
+          }
+        ]
+      }
+    }
+  }
+}
