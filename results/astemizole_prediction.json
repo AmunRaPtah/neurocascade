@@ -1,0 +1,285 @@
+{
+  "compound": "astemizole",
+  "schema": "neurocascade.compound_package/1",
+  "provenance": {
+    "label": "not validated: P34 returned no verdict"
+  },
+  "human_pk": {
+    "clearance": {
+      "status": "predicted",
+      "point": 1.3814143817814548,
+      "unit": "mL/min/kg",
+      "bands": {
+        "0.80": {
+          "lower": 0.18303248210475634,
+          "upper": 10.426049367021337,
+          "bounded": true
+        },
+        "0.95": {
+          "lower": 0.0,
+          "upper": Infinity,
+          "bounded": false
+        }
+      },
+      "provenance": {
+        "source_task": "P29.2",
+        "method": "well-stirred IVIVE (rat allometry fallback), no per-drug fit, raw (no bias factor)",
+        "calibration": "P30.3 split-conformal, train LODO",
+        "n_calibration": 15,
+        "underpowered": false,
+        "label": "not validated: P34 returned no verdict",
+        "predictor": "P29.2 well-stirred IVIVE (human liver CLint, human fu); Rowland, Benet & Graham 1973, PMID 4764426; Obach 1999, PMID 10534321; Barter 2007, PMID 17266522; Davies & Morris 1993, PMID 8378254",
+        "band": "human_cl_ivive",
+        "input_references": [
+          "TDC ADMET PPBR_AZ (AstraZeneca human plasma protein binding), CHEMBL296419",
+          "TDC ADMET clearance_microsome_az (AstraZeneca human liver microsomes), CHEMBL296419"
+        ],
+        "compound_specific": true,
+        "fallback_reason": null
+      }
+    },
+    "vss": {
+      "status": "predicted",
+      "point": 6.230700934579439,
+      "unit": "L/kg",
+      "bands": {
+        "0.80": {
+          "lower": 0.833199335002821,
+          "upper": 46.593453097316335,
+          "bounded": true
+        },
+        "0.95": {
+          "lower": 0.505620433855015,
+          "upper": 76.78019228807726,
+          "bounded": true
+        }
+      },
+      "provenance": {
+        "source_task": "P33.3",
+        "method": "v2 train arithmetic mean (fallback when no ADME package)",
+        "calibration": "P30.3 split-conformal, train LODO",
+        "n_calibration": 107,
+        "underpowered": false,
+        "label": "not validated: P34 returned no verdict",
+        "predictor": "P33.3 v2 train arithmetic mean",
+        "band": "human_vss_v2_train_mean",
+        "input_references": [],
+        "compound_specific": false,
+        "fallback_reason": "no compound-specific Vss: P29.2's Oie-Tozer Vss arm has n=0 scoreable train drugs: no benchmark drug pairs a clean rat plasma Vss with human Vss truth"
+      }
+    },
+    "half_life": {
+      "quantity": "half_life",
+      "status": "pending",
+      "reason": "derived from CL and Vss; the two fold bands were calibrated separately and no joint band exists",
+      "provenance": {
+        "label": "not validated: P34 returned no verdict"
+      }
+    },
+    "oral_exposure": {
+      "quantity": "oral_exposure",
+      "status": "pending",
+      "reason": "P29.2 oral exposure is searched-and-empty: no same-entity oral F, CL/F or AUC truth to score against",
+      "provenance": {
+        "label": "not validated: P34 returned no verdict"
+      }
+    }
+  },
+  "target_engagement_dose": {
+    "quantity": "target_engagement_dose",
+    "status": "pending",
+    "reason": "P29.3 is searched-and-empty (n=0); it waits on P29.5, which is blocked on data",
+    "provenance": {
+      "label": "not validated: P34 returned no verdict"
+    }
+  },
+  "panel_occupancy_time": {
+    "quantity": "occupancy",
+    "status": "pending",
+    "reason": "P29.4 is searched-and-empty (n=0): no held-out drug has the oral exposure, Kp,uu and P29.2-compatible clearance the occupancy-time chain needs",
+    "provenance": {
+      "label": "not validated: P34 returned no verdict"
+    }
+  },
+  "liabilities": {
+    "sedation": {
+      "liability": "sedation",
+      "status": "predicted",
+      "point": 0.42105263157894735,
+      "point_kind": "train prevalence",
+      "is_probability": true,
+      "bands": {
+        "0.80": {
+          "labels": [
+            0,
+            1
+          ],
+          "bounded": true
+        },
+        "0.95": {
+          "labels": [
+            0,
+            1
+          ],
+          "bounded": true
+        }
+      },
+      "provenance": {
+        "label": "not validated: P34 returned no verdict",
+        "method": "train prevalence (leave-one-out on the calibration drugs)",
+        "calibration": "P30.4 split-conformal, train LODO (train-mean comparator)",
+        "n_calibration": 19,
+        "compound_specific": false,
+        "fallback_reason": "no human unbound Cmax in the package (the candidate's exposure view)"
+      }
+    },
+    "anticholinergic": {
+      "liability": "anticholinergic",
+      "status": "predicted",
+      "point": 0.36,
+      "point_kind": "train prevalence",
+      "is_probability": true,
+      "bands": {
+        "0.80": {
+          "labels": [
+            0,
+            1
+          ],
+          "bounded": true
+        },
+        "0.95": {
+          "labels": [
+            0,
+            1
+          ],
+          "bounded": true
+        }
+      },
+      "provenance": {
+        "label": "not validated: P34 returned no verdict",
+        "method": "train prevalence (leave-one-out on the calibration drugs)",
+        "calibration": "P30.4 split-conformal, train LODO (train-mean comparator)",
+        "n_calibration": 25,
+        "compound_specific": false,
+        "fallback_reason": "no human unbound Cmax in the package (the candidate's exposure view)"
+      }
+    },
+    "eps": {
+      "liability": "eps",
+      "status": "underpowered",
+      "reason": "2 positive(s) among 24 train drugs with both candidate views; a label set would repeat the majority class",
+      "provenance": {
+        "label": "not validated: P34 returned no verdict"
+      }
+    },
+    "orthostatic_hypotension": {
+      "liability": "orthostatic_hypotension",
+      "status": "underpowered",
+      "reason": "1 positive(s) among 28 train drugs with both candidate views; a label set would repeat the majority class",
+      "provenance": {
+        "label": "not validated: P34 returned no verdict"
+      }
+    }
+  },
+  "nearest_benchmark_drugs": {
+    "status": "listed",
+    "drugs": [
+      {
+        "inn": "clemastine",
+        "shared_measured_targets": [
+          "ADRA1D",
+          "ADRA2A",
+          "ADRA2B",
+          "ADRA2C",
+          "CHRM1",
+          "CHRM2",
+          "CHRM3",
+          "CHRM4",
+          "CHRM5",
+          "DRD1",
+          "DRD2",
+          "DRD3",
+          "HRH1",
+          "HRH2",
+          "HTR2A",
+          "HTR2B",
+          "HTR2C",
+          "HTR6",
+          "KCNH2",
+          "SLC6A2",
+          "SLC6A3"
+        ]
+      },
+      {
+        "inn": "maprotiline",
+        "shared_measured_targets": [
+          "ADRA1D",
+          "ADRA2A",
+          "ADRA2B",
+          "ADRA2C",
+          "CHRM1",
+          "CHRM2",
+          "CHRM3",
+          "CHRM4",
+          "CHRM5",
+          "DRD1",
+          "DRD2",
+          "DRD3",
+          "HRH1",
+          "HRH2",
+          "HTR2A",
+          "HTR2B",
+          "HTR2C",
+          "HTR6",
+          "SLC6A2",
+          "SLC6A3",
+          "SLC6A4"
+        ]
+      },
+      {
+        "inn": "prochlorperazine",
+        "shared_measured_targets": [
+          "ADRA1D",
+          "ADRA2A",
+          "ADRA2B",
+          "ADRA2C",
+          "CHRM1",
+          "CHRM2",
+          "CHRM3",
+          "CHRM4",
+          "CHRM5",
+          "DRD1",
+          "DRD2",
+          "DRD3",
+          "DRD4",
+          "HRH1",
+          "HTR2A",
+          "HTR2B",
+          "HTR2C",
+          "HTR6",
+          "KCNH2",
+          "SLC6A2",
+          "SLC6A3",
+          "SLC6A4"
+        ]
+      }
+    ],
+    "provenance": {
+      "label": "not validated: P34 returned no verdict",
+      "method": "1-NN-style Euclidean distance on the full v2 panel of -log10 Ki (unmeasured = 100 uM floor), as in the P33.3 1-NN baseline; v2 train drugs only"
+    }
+  },
+  "optional_inputs_missing": [
+    "human_exposure (projected human unbound Cmax)",
+    "adme.invivo_vss_preclinical",
+    "adme.kp_uu or adme.brain_fu",
+    "binding efficacy",
+    "rodent_occupancy",
+    "rodent_behaviour"
+  ],
+  "inputs_not_used": {
+    "binding efficacy": "no scored predictor consumes efficacy; the P34.3 candidate is occupancy and affinity only",
+    "adme.kp_uu / adme.brain_fu": "consumed only by the occupancy chain, which is pending",
+    "rodent_occupancy / rodent_behaviour": "no scored rodent-to-human effect translation"
+  }
+}
