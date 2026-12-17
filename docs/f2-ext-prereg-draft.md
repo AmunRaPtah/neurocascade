@@ -1,0 +1,71 @@
+# F2 coverage extension - pre-registration (DRAFT, unsealed)
+
+Status: DRAFT. Do not seal until the nortriptyline point CLint value + source
+below is filled in and verified. Sealing must happen with `sciguard seal` on the
+FINAL content, BEFORE any score is computed. This document states the method and
+inputs only - it contains NO predicted values.
+
+## Purpose
+Extend held-out coverage of the P28.1 frozen drug-level split by scoring two
+drugs whose human liver microsomal (HLM) intrinsic clearance (CLint) input was
+previously missing or censored, now that a usable point CLint has been sourced.
+This is a COVERAGE EXTENSION on the existing frozen split - the split is NOT
+redrawn, and no train/held-out assignment changes. Both drugs are already
+assigned `split: heldout`.
+
+## Drugs and inputs
+
+### Amitriptyline (held-out; stratum N06A)
+- Prior state: no `clint` field present (`field_coverage.clint: false`).
+- Added CLint input: 11 µL/min/mg microsomal protein (== 11 mL·min⁻¹·g⁻¹),
+  human liver microsomes, substrate-depletion Clint,app.
+  Source: Palacharla/Nirogi et al. 2025, DOI 10.1007/s13318-024-00931-2,
+  Table 1 + SI. Reported as 11 ± 4 µL/min/mg; fu,mic 0.2 ± 0.039.
+  Cross-check: Obach 1999 (fu,mic 0.2 vs 0.15 agree; scaled human CL spread ~3×).
+- Human IV CL truth: 6.1 mL·min⁻¹·kg⁻¹ (n=1 doc, route iv; concordant
+  unspecified-route docs). Vss truth 8.3–8.7 L·kg⁻¹; t½ 17 h.
+- Human plasma fu: 0.06 (human, n=3 docs).
+
+### Nortriptyline (held-out; stratum N06A)
+- Prior state: `clint` present but the human HLM record is CENSORED
+  (relation "<", value 3.0 µL/min/mg; AstraZeneca assay, experimental range
+  "<3 to >150"; summary value null) - unusable as a point value for the
+  frozen arm.
+- Added CLint input: <<FILL: value µL/min/mg + exact source citation + table/SI
+  location + assay conditions + whether total depletion CLint or pathway-specific;
+  from the sourcing subagent, verified, NOT fabricated>>.
+- Human IV CL truth: 10.0 mL·min⁻¹·kg⁻¹ (n=1 doc, route iv; concordant
+  unspecified-route docs). Vss truth 19.1–22.0 L·kg⁻¹; t½ 30 h.
+- Human plasma fu: 0.12 (human, n=3 docs).
+
+## Prediction method (UNCHANGED from V17 - the frozen arm)
+Human IV CL predicted by the P29.2 well-stirred liver IVIVE model, identical to
+the frozen arm scored in ledger row V17:
+
+    CL_H = Q_H · fu_b · CLint_u / (Q_H + fu_b · CLint_u)
+
+- Q_H = 20.7 mL·min⁻¹·kg⁻¹ (Davies & Morris 1993, PMID 8378254).
+- In-vitro CLint scaled with MPPGL ≈ 40 mg/g liver, liver ≈ 21.4 g/kg
+  (Barter 2007, PMID 17266522).
+- fu_b = fu_p / Rb, Rb = 1 (base/neutral default).
+- fu_mic OMITTED in the frozen arm (fu_mic = 1) - consistent with V17.
+- No fitted regressions. No per-drug tuning.
+
+Optional secondary (report separately, do NOT substitute for the frozen arm):
+the `binding_corrected` arm (P29.6) using a sourced ALogP through the
+Hallifax–Houston 2006 quadratic (PMID 16552024), if physchem inputs are present.
+
+## Metric (pre-committed)
+Geometric mean fold error (GMFE) of predicted vs observed human IV CL, plus the
+fraction within 2-fold and within 3-fold. Reported for the two newly-covered
+held-out drugs, and as an updated held-out set alongside the existing n=5.
+Truth values are frozen (ChEMBL_37 compilations already in the truth files).
+
+## Ledger discipline
+Results recorded as a NEW ledger row. V17 and V17h are NOT overwritten. The new
+row logs: the two drugs added, their CLint sources, inter-lab spread, the
+censored-vs-point distinction for nortriptyline, fu_mic omission, and n.
+
+## Held-out access
+Scoring these held-out drugs is logged with `sciguard peek` on the held-out set,
+with a reason naming this pre-registration. One peek event covers both drugs.
