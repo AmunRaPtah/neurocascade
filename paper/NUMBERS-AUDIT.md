@@ -2,8 +2,9 @@
 
 Every quantitative claim in the manuscript, mapped to its validation-ledger row
 (or other repository source). Source of truth: `docs/validation-ledger.md`.
-Values that are produced only on a host-side frozen-truth checkout and are not
-regenerated in a clean session checkout are flagged **[HOST-PENDING]**.
+Held-out scores are regenerated under pre-registered, sealed protocols against a
+frozen truth snapshot; each is flagged with the date it was regenerated and
+verified (`sciguard prereg-check` VERDICT OK, seal precedes results).
 
 ## Section 4.1 (rows V1 to V4)
 
@@ -64,7 +65,7 @@ regenerated in a clean session checkout are flagged **[HOST-PENDING]**.
 | Standardised refit train LOO AUROC | EPS 0.565, sedation 0.500, weight gain 0.497, sexual dysfunction 0.542 | V18 | no |
 | Held-out point estimates described as noise-sized | qualitative (no external baseline yet) | V18 | no |
 
-## Section 4.6 (row V17)
+## Section 4.6 (rows V17, V17h)
 
 | Claim | Value | Row | Host-pending? |
 |---|---|---|---|
@@ -77,9 +78,9 @@ regenerated in a clean session checkout are flagged **[HOST-PENDING]**.
 | Per-drug before to after: chlorpromazine | 7.55 to 1.85 | V17 | no |
 | Blood:plasma ratios | haloperidol 0.79, clozapine 0.88, risperidone 0.67 | V17 | no |
 | Uncorrected held-out CL GMFE; train-bias-corrected; baseline | 3.420; 2.733; train-mean 4.983 | V17 | no |
-| **Binding-corrected held-out CL** | not regenerated in session checkout (searched-and-empty locally) | V17 | **[HOST-PENDING]** |
+| Binding-corrected held-out CL GMFE, n=5 | 3.033 (frozen arm 3.420; same-drugs LOO mean baseline 7.688) | V17h / F1 | no (regenerated 2026-12-16, sealed prereg) |
 
-## Section 4.7 (row V20)
+## Section 4.7 (rows V20, V20h)
 
 | Claim | Value | Row | Host-pending? |
 |---|---|---|---|
@@ -88,9 +89,9 @@ regenerated in a clean session checkout are flagged **[HOST-PENDING]**.
 | Calibration drugs needed for bounded 95% | >= 19 | V20 | no |
 | Train-mean CL band 80% / 95% | x/div 5.89 / 23.85 | V20 | no |
 | Train-mean Vss band 80% / 95% | x/div 7.48 / 12.32 | V20 | no |
-| **Held-out coverage of frozen bands** | not regenerated in session checkout | V20 | **[HOST-PENDING]** |
+| Held-out coverage of frozen bands, 80% / 95% | CL-IVIVE 4/5, 5/5 (95% trivial, unbounded); train-mean CL 18/24, 22/24; train-mean Vss 16/26, 22/26 (weakest, 0.615 at 80%); effects at/above nominal | V20h | no (regenerated 2026-12-17, sealed prereg) |
 
-## Section 4.8 (rows V22, V22d)
+## Section 4.8 (rows V22, V22d, V22h)
 
 | Claim | Value | Row | Host-pending? |
 |---|---|---|---|
@@ -98,7 +99,7 @@ regenerated in a clean session checkout are flagged **[HOST-PENDING]**.
 | Train IVIVE product GMFE | 3.09 | V22 | no |
 | Train refusals | 101 of 130 | V22 | no |
 | 95% band unbounded for held-out CL | qualitative | V22d | no |
-| **Full held-out product scoring (label dose, PET occupancy, P28.4 CL)** | not regenerated in session checkout | V22, V22c, V22d | **[HOST-PENDING]** |
+| Held-out product-path CL GMFE, n=5 out-of-sample | 3.420 (equals frozen uncorrected arm, V17h); 80% band 4/5, 95% 5/5; dose and occupancy return no number by construction | V22h | no (regenerated 2026-12-17, sealed prereg) |
 
 ## Section 2 and 5 (scope, qualitative)
 
@@ -117,11 +118,25 @@ Davies & Morris 1993 (8378254), Boxenbaum 1982 (7120049), Oie & Tozer 1979 (5015
 Hallifax & Houston 2006 (16552024), Austin 2002 (12433825), Słoczyńska 2019 (31259741),
 Cheng 1987 (3108922), Flanagan 2003 (12848787), Mannens 1994 (7531854). All verified.
 
-## Summary of HOST-PENDING values (regenerate before submission)
+## Held-out values: regeneration status
 
-1. Binding-corrected **held-out** clearance score (row V17, Section 4.6).
-2. Held-out **conformal coverage** of the frozen bands (row V20, Section 4.7).
-3. Full **held-out product scoring**: FDA label dose, PET occupancy, and reference
-   clearance for held-out drugs via the end-to-end product (rows V22 / V22c / V22d, Section 4.8).
-4. (Related, retrospective) Held-out coverage of the P30.4 candidate/train-mean bands
-   (row V21h) is also host-pending in the repo; not cited for any claim in the manuscript.
+All held-out scores cited in the manuscript have been regenerated under
+pre-registered, sealed protocols against the frozen truth snapshot:
+
+1. Binding-corrected **held-out** clearance (row V17h / F1, Section 4.6): GMFE
+   3.033, n=5. Regenerated 2026-12-16 (`results/F1-binding-corrected-heldout-results.md`).
+2. Held-out **conformal coverage** of the frozen bands (row V20h, Section 4.7).
+   Regenerated 2026-12-17 (`results/V20-heldout-conformal-coverage-results.md`).
+3. Held-out **product-path clearance** via the end-to-end product (row V22h,
+   Section 4.8): GMFE 3.420, n=5 out-of-sample; dose and occupancy return no
+   number by construction. Regenerated 2026-12-17
+   (`results/V22-heldout-product-path-cl-results.md`).
+
+Each regeneration's pre-registration was sealed before scoring and verified to
+precede its results file by `sciguard prereg-check`. The held-out truth is
+published in the repository as a frozen snapshot, so these are reproducible but
+no longer blind; this is disclosed in the manuscript's limitations.
+
+Not cited for any claim: held-out coverage of the P30.4 candidate/train-mean
+bands (row V21h) remains host-pending in the repository and supports no
+manuscript claim.
