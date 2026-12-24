@@ -12,7 +12,7 @@ verified (`sciguard prereg-check` VERDICT OK, seal precedes results).
 |---|---|---|---|
 | Haloperidol plasma to D2 occupancy EC50 | 1.8849 nM | V1 | no |
 | Held-out MAE, split B patient-disjoint LOSO | 0.0351 occupancy units | V1 | no |
-| Measured source | Nyberg and Regenthal depot PET series | V1 | no |
+| Measured source | Nyberg (PET) and Regenthal (SPECT) depot series | V1 | no |
 | Free-basis unbound fraction | 0.09 | V2 | no |
 | Free-basis MAE / bias, Videbaek n=4 split C | MAE 0.0620, bias +0.0601 | V2 | no |
 | External EC50 Kapur 1997 / Fitzgerald 2000 | 1.3569 nM / 1.0642 nM | V3 | no |
