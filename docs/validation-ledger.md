@@ -25,7 +25,7 @@ in this repository chose.
 
 | # | Claim | Held-out test | Error | Measured source | Status |
 |---|---|---|---|---|---|
-| V1 | Plasma haloperidol concentration → striatal D2 occupancy (hyperbola, EC50 1.8849 nM) | Split B, patient-disjoint leave-one-study-out | MAE 0.0351 occupancy units | Nyberg and Regenthal depot PET series | **validated, narrow** |
+| V1 | Plasma haloperidol concentration → striatal D2 occupancy (hyperbola, EC50 1.8849 nM) | Split B, patient-disjoint leave-one-study-out | MAE 0.0351 occupancy units | Nyberg (PET) and Regenthal (SPECT) depot series | **validated, narrow** |
 | V2 | Same, total-to-free basis conversion (fraction 0.09) | Split C, Videbaek IV free-plasma subjects (n=4) | MAE 0.0620, bias +0.0601 one-signed | Videbaek | **fails, systematically over-predicts** |
 | V3 | Same, using externally published EC50 values | Split D, Kapur 1997 (1.3569 nM) and Fitzgerald 2000 (1.0642 nM) | MAE 0.0939, bias +0.0939, all 8 errors positive | published constants | **disagreement with literature, unresolved** |
 | V4 | Oral dose → steady-state striatal D2 occupancy, whole chain | Kapur 1996, 2 mg/day, reported range 0.53–0.74 | single-dose peak 0.5253 misses low by 0.0047; regimen-matched steady-state mean 0.5635 contained | Kapur 1996 | **weak, not blind**: the 2 mg peak was published before the test ran |
