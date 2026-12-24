@@ -30,7 +30,7 @@ off-targets are forced to be computed (in-vitro Ki on total plasma), and returns
 the gap. That gap -- up to ~0.37 occupancy units at clinical haloperidol
 concentrations -- is the *measured floor* on how wrong every off-target occupancy
 in this module could be. It is not an estimate chosen here; it is two independent
-measurements (Nyberg/Regenthal PET behind the EC50, Bartuzi 2022 behind the Ki)
+measurements (Nyberg PET and Regenthal SPECT behind the EC50, Bartuzi 2022 behind the Ki)
 disagreeing.
 
 Scope: haloperidol only, today, and not by choice
