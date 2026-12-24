@@ -15477,7 +15477,7 @@ computed (the registered in-vitro Ki, Bartuzi 2022, 8.85 nM) on the same plasma
 curve, and returns the gap. Over a clinical 5 mg curve the two disagree by up to
 **0.368 occupancy units**, larger than any held-out error anywhere in the
 ledger. That gap is not a tolerance chosen here; it is two independent
-measurements (the Nyberg/Regenthal PET behind the EC50, Bartuzi 2022 behind the
+measurements (the Nyberg PET and Regenthal SPECT behind the EC50, Bartuzi 2022 behind the
 Ki) disagreeing, and it is the floor on how wrong every off-target occupancy in
 this module could be. The sign is instructive: the in-vivo EC50 is *below* the
 in-vitro Ki, so using the Ki *under*-states occupancy here: the opposite of the

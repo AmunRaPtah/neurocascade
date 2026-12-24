@@ -102,7 +102,7 @@ _CITATIONS = {
         "Am J Psychiatry 1995;152(2):173-8. PMID 7840348. doi:10.1176/ajp.152.2.173"
     ),
     "regenthal1997": (
-        "Regenthal R, Kunstler U, Junhold U, Hesse S, Sabri O, Preiss R. Haloperidol "
+        "Regenthal R, Kunstler U, Junhold U, Preiss R. Haloperidol "
         "serum concentrations and D2 dopamine receptor occupancy during low-dose "
         "treatment with haloperidol decanoate. Int Clin Psychopharmacol "
         "1997;12(5):255-61. PMID 9466159. doi:10.1097/00004850-199709000-00002"
