@@ -635,6 +635,83 @@ def same_drugs_mean_baseline(predictions: Iterable[Prediction]) -> float:
     return geometric_mean(folds)
 
 
+def score_external_baselines() -> dict:
+    """Published off-the-shelf baselines for the binding-corrected train CL arm.
+
+    The manuscript's one baseline-beating claim (P29.6 binding-corrected IVIVE)
+    was previously stated only against the internal train-mean floor. A reviewer
+    wants it measured against a published *method*, not just mean-prediction.
+    This compares the binding-corrected arm (no empirical bias factor) to two
+    standard competitors, all no-fit / leave-one-drug-out on TRAIN, touching no
+    held-out truth:
+
+      * **Standard well-stirred IVIVE** with the P29.6 fu_mic/Rb corrections
+        switched off (fu_mic = Rb = 1) -- the conventional textbook well-stirred
+        liver method (Rowland-Wilkinson; Obach 1999, PMID 10534321). This is the
+        frozen P29.2 uncorrected arm and is scorable on all 15 train IVIVE drugs,
+        so it is the all-15 comparator.
+      * **Single-species rat allometry** (fixed exponent 0.75, Boxenbaum 1982,
+        PMID 7120049) -- an in-vivo-to-in-vivo scaling method independent of the
+        CLint path. It is scorable only on the subset of the 15 that carries rat
+        in-vivo CL, so it is reported on that overlap with its own n.
+
+    Returns the gMFE of each method on each shared drug set, so the comparison is
+    strictly apples-to-apples (same drugs, same human IV truth).
+    """
+    model = fit_translation_models()
+    k = model.constants
+    bc = [p for p in (_cl_prediction(d, model, False, True)
+                      for d in load_split()["train"]) if p is not None]
+    drugs15 = [p.drug for p in bc]
+
+    def _fold(pred: float, obs: float) -> float:
+        return max(pred / obs, obs / pred)
+
+    # all-15 comparators
+    uncorrected, train_mean_obs = [], [p.observed for p in bc]
+    for p in bc:
+        feat = _ivive_cl(load_adme_record(p.drug), p.drug, k, binding_corrected=False)
+        uncorrected.append(_fold(feat.value, p.observed))
+
+    def _loo_mean(obs: list[float]) -> float:
+        folds = []
+        for i, o in enumerate(obs):
+            rest = obs[:i] + obs[i + 1:]
+            g = geometric_mean(rest)
+            folds.append(_fold(g, o))
+        return geometric_mean(folds)
+
+    # allometry subset
+    allo_drugs, allo, bc_sub, obs_sub = [], [], [], []
+    bc_by_drug = {p.drug: p for p in bc}
+    for d in drugs15:
+        feat = _allometric_cl(load_adme_record(d), k)
+        if feat is None:
+            continue
+        o = bc_by_drug[d].observed
+        allo_drugs.append(d)
+        allo.append(_fold(feat.value, o))
+        bc_sub.append(bc_by_drug[d].fold_error)
+        obs_sub.append(o)
+
+    return {
+        "all15": {
+            "n": len(bc),
+            "drugs": drugs15,
+            "binding_corrected": geometric_mean([p.fold_error for p in bc]),
+            "uncorrected_ivive": geometric_mean(uncorrected),
+            "train_mean": _loo_mean(train_mean_obs),
+        },
+        "allometry_subset": {
+            "n": len(allo_drugs),
+            "drugs": allo_drugs,
+            "allometry": geometric_mean(allo) if allo else None,
+            "binding_corrected": geometric_mean(bc_sub) if bc_sub else None,
+            "train_mean": _loo_mean(obs_sub) if obs_sub else None,
+        },
+    }
+
+
 __all__ = [
     "PKConstants",
     "CONSTANTS",
@@ -653,4 +730,5 @@ __all__ = [
     "score_heldout_binding_corrected",
     "heldout_binding_corrected_status",
     "same_drugs_mean_baseline",
+    "score_external_baselines",
 ]

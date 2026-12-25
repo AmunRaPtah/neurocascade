@@ -73,6 +73,8 @@ verified (`sciguard prereg-check` VERDICT OK, seal precedes results).
 | Uncorrected train-mean baseline (15 drugs) | 2.751 | V17 | no |
 | Binding-corrected train LOO GMFE; within-fold | 1.911; 11/15 within 2-fold, 12/15 within 3-fold | V17 (P29.6) | no |
 | Binding-corrected train-mean baseline (15 drugs) | 2.817 | V17 (P29.6) | no |
+| External baseline, all 15: standard well-stirred IVIVE (no fu_mic/Rb) | 2.855 (corrected arm 1.911 beats it) | V17 (P29.6) / `results/external-baselines-train-cl.md` | no |
+| External baseline, 5 of 15 with rat IV CL: single-species allometry (exp 0.75) | 3.577 (corrected arm 1.974 on same 5; train-mean 3.316) | V17 (P29.6) / `results/external-baselines-train-cl.md` | no |
 | Per-drug before to after: haloperidol | 18.36 to 5.32 | V17 | no |
 | Per-drug before to after: desipramine | 8.71 to 5.95 | V17 | no |
 | Per-drug before to after: chlorpromazine | 7.55 to 1.85 | V17 | no |

@@ -143,3 +143,32 @@ def test_heldout_binding_corrected_handles_absent_truth():
         assert "cl" not in report
         assert status["searched_and_empty_truth_absent"] == \
             status["heldout_drugs_with_physchem_inputs"]
+
+
+# --- external published baselines for the binding-corrected train CL claim ---
+def test_binding_corrected_beats_published_external_baselines():
+    """The P29.6 arm beats a published method, not only the train-mean floor.
+
+    Pins the external-baseline comparison the manuscript cites in place of the
+    earlier 'beats the internal mean only' hedge. All train LOO / no-fit.
+    """
+    r = T.score_external_baselines()
+    a = r["all15"]
+    assert a["n"] == 15
+    # standard well-stirred IVIVE without the fu_mic/Rb corrections (textbook)
+    assert a["uncorrected_ivive"] == pytest.approx(2.8548, abs=5e-3)
+    assert a["train_mean"] == pytest.approx(2.8168, abs=5e-3)
+    assert a["binding_corrected"] == pytest.approx(1.9113, abs=5e-3)
+    # the corrected arm beats BOTH published comparators on the same 15 drugs
+    assert a["binding_corrected"] < a["uncorrected_ivive"]
+    assert a["binding_corrected"] < a["train_mean"]
+
+    s = r["allometry_subset"]
+    # single-species rat allometry is scorable on the 5 of 15 with rat IV CL
+    assert s["n"] == 5
+    assert set(s["drugs"]) == {
+        "chlorpromazine", "citalopram", "haloperidol", "lorazepam", "oxazepam"}
+    assert s["allometry"] == pytest.approx(3.5771, abs=5e-3)
+    assert s["binding_corrected"] == pytest.approx(1.9744, abs=5e-3)
+    # the corrected arm beats the external allometric method on the overlap
+    assert s["binding_corrected"] < s["allometry"]
