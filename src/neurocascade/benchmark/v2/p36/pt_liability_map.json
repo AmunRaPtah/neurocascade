@@ -1,0 +1,19 @@
+{
+  "description": "Frozen MedDRA PT -> liability map for Phase 36, required by docs/prereg-p36-go.md ('The PT -> liability MedDRA map is the P35 map, frozen verbatim and committed in P36.2 before any label is built'). This is the verbatim P35 map as it exists in src/neurocascade/benchmark/v2/sider_labels.py (LIABILITY_PTS), extracted to a standalone committed artifact so the label hierarchy (SIDER > trial-AE placebo-contrast > FAERS) resolves every source against one sealed term list. Matching is case-insensitive (PT.casefold()).",
+  "provenance": {
+    "source": "src/neurocascade/benchmark/v2/sider_labels.py LIABILITY_PTS",
+    "sealed_in": "docs/prereg-p35-go.md (MedDRA PT -> liability map, fixed) and docs/prereg-p36-go.md (frozen verbatim)",
+    "extracted": "2026-12-12",
+    "match_rule": "a source record's PT matches a liability iff PT.casefold() equals one of the liability's terms, casefolded"
+  },
+  "scored_in_p36": ["eps", "sedation", "anticholinergic", "orthostatic_hypotension"],
+  "unscored_in_p36": ["seizure"],
+  "unscored_reason": "seizure has no clean receptor anchor in the P36 universe inclusion rule (liability's receptors: eps=DRD2, sedation=HRH1, anticholinergic=CHRM1-5, orthostatic_hypotension=ADRA1A/1B/1D). It is kept in the map verbatim but is not a scored liability in P36 (consistent with the P35.4 scored set).",
+  "map": {
+    "sedation": ["Somnolence", "Sedation", "Hypersomnia"],
+    "anticholinergic": ["Dry mouth", "Constipation", "Urinary retention", "Blurred vision", "Mydriasis"],
+    "eps": ["Extrapyramidal disorder", "Akathisia", "Dystonia", "Parkinsonism", "Tardive dyskinesia", "Tremor", "Muscle rigidity"],
+    "orthostatic_hypotension": ["Orthostatic hypotension", "Postural dizziness"],
+    "seizure": ["Seizure", "Convulsion", "Epilepsy", "Grand mal convulsion"]
+  }
+}
