@@ -566,6 +566,20 @@ def run_tests(log_path: Path, full: bool = False) -> tuple[bool, str]:
     return r.returncode == 0, out[-4000:]
 
 
+def missing_fetched_data() -> list[str]:
+    """Fetched data directories the full suite needs that this tree lacks.
+
+    data/ is gitignored, so a git worktree starts without it and every test that
+    loads the CCF ontology or the ISH structure unionizes fails at fixture setup
+    with MissingCachedFile. On 2026-12-27 that read as 1 failure plus 25 errors
+    and was one absent directory, so the gate checks first and names it.
+    """
+    return [
+        name for name in ("connectome", "expression")
+        if not (REPO / "data" / name).exists()
+    ]
+
+
 def verify_full() -> int:
     """
     Daily sweep over everything the per-task gate deselects.
@@ -576,6 +590,13 @@ def verify_full() -> int:
     """
     if git("status", "--porcelain"):
         log_event("full_suite_skipped", reason="working tree dirty")
+        return 1
+    absent = missing_fetched_data()
+    if absent:
+        # Not a test failure: run scripts/fetch_connectome.py, or in a worktree
+        # link data/<name> at the main checkout's copy.
+        log_event("full_suite_skipped",
+                  reason="fetched data absent: " + ", ".join(absent))
         return 1
     LOGS.mkdir(exist_ok=True)
     ok, tail = run_tests(LOGS / "verify-full.log", full=True)
