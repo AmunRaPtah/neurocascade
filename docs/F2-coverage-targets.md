@@ -526,3 +526,113 @@ but neither should be counted as F2 coverage.
 3. **Sohlenius-Sternbeck et al. 2010 (Xenobiotica 40:637)**, an AstraZeneca
    52-drug set: AstraZeneca made remoxipride, so this group is the most
    plausible holder of a remoxipride in vitro CLint.
+
+---
+
+## 2026-12-27, fourth batch: DruMAP as a cross-check, and an audit of our own CLint aggregation
+
+### What was done
+
+DruMAP v3.0's entire human in-vitro CLint set (5,395 rows, all `tissue: liver
+microsome`, all µL/min/mg; 4,900 ChEMBL-derived, 495 NIBIOHN in-house) was
+matched against all 185 drugs of the frozen P28.1 split, not only the F2 sourcing
+targets. The fetch mechanics are now recorded so this is reproducible: POST
+`https://drumap.nibiohn.go.jp/activity/search.json`, form-urlencoded (a JSON body
+500s as soon as `query` is present), CSRF token and cookie from a GET of
+`/activity`, rules `parameter=CLint`, `organism=human`, `assay_type=in vitro`
+(the last is what excludes DruMAP's ~2.5 M *predicted* rows), DataTables paging on
+`start`/`length` with `length=2000` (6000 fails) until `start >= recordsFiltered`,
+expired TLS certificate so verification must be disabled explicitly, values
+HTML-escaped with leading `&nbsp;`. The data is CC BY-SA 3.0 and the citation is
+*J Med Chem* 2023;66(14):9697-9709; a separate terms-of-use or API policy page was
+**not** checked, so that is unchecked rather than cleared. `/about` also offers a
+PostgreSQL dump, which is the sanctioned bulk route and the one to use if this is
+ever wired in properly.
+
+### Coverage, honestly counted
+
+DruMAP names 751 of its 5,395 rows (the other 4,644 are unnamed ChEMBL research
+compounds). Of our 185 split drugs it covers **16**: 12 train (aripiprazole,
+basimglurant, benperidol, buspirone, chlorpromazine, citalopram, haloperidol,
+levomilnacipran, maprotiline, paliperidone, pimozide, risperidone) and 4 held-out
+(diazepam, imipramine, nomifensine, venlafaxine). Only **four** of those have no
+CLint in the repo today: aripiprazole 6.75, paliperidone 2.07, levomilnacipran
+5.29, and basimglurant, whose row is censored (`<10.0`) and therefore not a point
+value. So DruMAP's real contribution to the F2 count is small, and the two that
+matter (aripiprazole, paliperidone) are both NIBIOHN in-house rows, i.e. a new
+provenance class the loader does not yet have.
+
+### The cross-check, which is the more valuable half
+
+Where both exist, DruMAP is an independent read on an input we already use:
+
+| drug | repo (matrix) | DruMAP | source | agreement |
+|---|---|---|---|---|
+| benperidol | 42.0 (microsomes) | 42.0 | ChEMBL | exact |
+| citalopram | 36.0 (microsomes) | 36.0 | ChEMBL | exact |
+| maprotiline | 31.0 (microsomes) | 31.0 | ChEMBL | exact |
+| pimozide | 57.0 (microsomes) | 57.0 | ChEMBL | exact |
+| nomifensine | 37.0 (microsomes) | 37.0 | ChEMBL | exact |
+| venlafaxine | 59.0 (microsomes) | 59.0 | ChEMBL | exact |
+| buspirone | 116.0 (microsomes) | 157 | ChEMBL | 1.35-fold |
+| chlorpromazine | 77.1 (microsomes) | 117 | ChEMBL | 1.52-fold |
+| haloperidol | 8.0 (microsomes) | 15.0 | NIBIOHN | 1.88-fold |
+| diazepam | 4.6 (microsomes) | 8.10 | NIBIOHN | 1.76-fold |
+| imipramine | 13.5 (microsomes) | 45.4 | ChEMBL | 3.4-fold |
+| risperidone | 8.79 (**hepatocytes**) | 27.1 (microsomes) | NIBIOHN | not comparable |
+
+Six exact agreements are a real check on the harvest: these are the same
+underlying ChEMBL rows and our unit handling reproduces them. The disagreements
+are not errors on either side — DruMAP publishes one value per drug, the repo
+pools several references and takes a median — but the imipramine gap is worth
+stating plainly, because imipramine is one of the drugs V17 under-predicts, and a
+CLint three-fold higher would move its prediction in exactly the direction of the
+residual. DruMAP's own NIBIOHN row for imipramine is 15.9, close to ours, so
+DruMAP contains both ends of that spread. **Nothing was changed on the strength of
+this.** Imipramine is held-out and its CLint is a sealed input.
+
+### An audit of the aggregation itself, with a correction to my own hypothesis
+
+The three-fold imipramine gap prompted the hypothesis that `_liver_clint` pools
+rows it should not — specifically single-pathway rows such as ChEMBL's
+"CYP2C19-mediated intrinsic clearance" and "Intrinsic clearance in recombinant
+human UGT1A4", which carry matrix `microsomes` and per-protein units and so look
+like whole-microsome depletion CLint while being a fraction of it. A new
+`scripts/f2_clint_audit.py` tests that hypothesis over all 185 drugs.
+
+**The hypothesis was largely wrong, and the audit is the evidence.** Tracing
+imipramine end to end: the organ screen already drops the three "CYP*-mediated"
+rows (they say neither "liver" nor "hepat"), the reject list drops the
+reactive-metabolite rows and the well-stirred back-calculation, the unit screen
+drops the per-kg rows, and the reference-outlier rule drops the remaining
+0.045 µL/min/mg reference as unit-suspect. What is left is three genuine
+references — 13.49 (AstraZeneca), 79.5, 7.8 — and the loader returns their median,
+13.49. That is a defensible number from a wide and honestly-pooled set, not a bug.
+DruMAP's 45.4 is simply a reference we do not hold.
+
+The audit did find **one** real case out of 33 drugs with pooled CLint:
+**bupropion**. Its microsomal group has two references: AstraZeneca at
+12.02 µL/min/mg, and CHEMBL3526074, every row of which is CYP2B6-genotype-specific
+("human liver microsomes harboring CYP2B6*6/*6 genotype"), geometric mean
+0.0063 µL/min/mg. Those rows *do* say "liver microsomes", so the organ screen
+passes them, and with only two references the outlier rule does not fire (it needs
+three). The aggregate is therefore the median of the two, 6.01, instead of 12.02 —
+a two-fold error from pooling a single-enzyme measurement with a whole-microsome
+one.
+
+Bupropion is **not** in the scored set today (it has truth but no physchem
+record), so this error is latent, not active, and no published number depends on
+it. That makes it safe to fix: the fix is to drop a reference whose every row
+names one enzyme, and the pinned train GMFE and bias must come out bit-identical
+afterwards, which is the test that it changed nothing else.
+
+### What this says about wiring DruMAP in
+
+The case for it is weaker than it looked, and should be made on the cross-check
+rather than on coverage: four new CLint rows, two of them usable, against a loader
+change for a new provenance class, an expired certificate to handle deliberately,
+and a CC BY-SA attribution obligation. The cross-check, by contrast, is cheap and
+has already earned its keep. The recommendation is therefore to keep DruMAP as an
+external QC source, run over the whole split whenever the harvest changes, and to
+treat aripiprazole and paliperidone as two ordinary sourcing candidates needing
+their own primary reference, not as a reason to take a dependency.
