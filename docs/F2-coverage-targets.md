@@ -375,3 +375,75 @@ Schöllnhammer et al. 1985, Pharmacopsychiatry 18:54-55 (no PMID, Thieme bot
 wall). This closes the Tier-1 benperidol question raised on 2026-12-16: it is
 not a sourcing-effort gap, the value does not appear to exist in the public
 record.
+
+## CLint sourcing, Tier-2 phenothiazines and tricyclic-adjacent bases (2026-12-27)
+
+Sourcing pass on the three Tier-2 train drugs whose only missing inputs were
+CLint and physchem (physchem now filled, see above): doxepin, perphenazine,
+levomepromazine.
+
+- **doxepin: searched-and-empty.** No total-depletion HLM CLint and no
+  hepatocyte CLint. What exists is pathway-specific only: Haertter et al. 2002,
+  Pharm Res 19:1034-1037 (PMID 12180536) gives N-demethylation Vmax in
+  pmol/min/mg for the cis and trans isomers with no Km in the abstract and a
+  closed full text; Haritos et al. 2000, Pharmacogenetics 10:591-603 (PMID
+  11037801) contains real 1 µM HLM consumption experiments, which is where a
+  derivable depletion value most likely sits, but is closed access. The
+  published doxepin PK-Sim model (PMC12999657) optimises its kcat and total
+  hepatic clearance rather than using a measured CLint, so it is not an input
+  source.
+- **levomepromazine: searched-and-empty.** Wojcikowski et al. 2014, Biochem
+  Pharmacol 90:188-195 (PMID 24841887) reports fractional CYP contributions
+  only; the 2014 interaction study (PMID 25443744) reports Ki values only. The
+  one published "intrinsic clearance" for this drug is in rainbow-trout liver
+  S9 (PMID 39146846) and is not transferable.
+- **perphenazine: a CLint can be derived from primary raw data, and is
+  refused.** Olesen & Linnet 2000, Br J Clin Pharmacol 50:563-571 (PMID
+  11136295, PMC2015011) reports substrate consumption in pooled HLM: 4 µM
+  initial perphenazine, 200 µg protein in 300 µL, 10 min, mean decrease 1.010 ±
+  0.322 µM (n=12). That gives CLint,app ~43.7 µL/min/mg (28.3-60.7 at ±1 SD).
+  It is not committed, for four reasons: the source prints no clearance unit at
+  all, so the number is a derivation and not a published CLint; it rests on a
+  single 10-minute timepoint rather than a depletion curve; 4 µM is at or above
+  the Km of the high-affinity routes in the same paper (CYP1A2 0.87 µM, CYP2D6
+  1.9 µM), so the assay is partly saturated and the value under-reads the
+  linear-range CLint; and no fu,mic is reported at 0.667 mg/mL. Recorded here so
+  the derivation is not re-done. Note also that perphenazine's observed human CL
+  of 27 mL/min/kg exceeds hepatic blood flow, which makes it a poor IVIVE
+  validation compound whatever CLint is used.
+
+### A new open CLint source: DruMAP v3.0
+
+The pass turned up **DruMAP v3.0** (NIBIOHN, drumap.nibiohn.go.jp), whose
+activity API returns the whole human in-vitro CLint set: **5,395 records in
+µL/min/mg**, 4,900 ChEMBL-curated plus 495 NIBIOHN in-house measurements, each
+with the microsomal protein concentration in its assay description. This is the
+first open, unit-stated CLint source this project has found that is not the
+ChEMBL harvest already in the ADME records, and the CLint column is exactly
+where F2 loses n.
+
+Checked against the 24 F2 target drugs, it holds two:
+- **aripiprazole, 6.75 µL/min/mg**, NIBIOHN in-house, HLM at 1 mg protein/mL
+  (DIJ0000417600-00). This is a measured point value for a drug whose current
+  record carries only a per-kg CLint row. Aripiprazole stays unscorable because
+  its fu is still blocked (see above), so nothing is unlocked today, but the
+  CLint half of its gate is now closable.
+- **benperidol, 42.0 µL/min/mg**, ChEMBL-sourced, consistent with the row the
+  repo already has.
+
+Wiring DruMAP in needs a loader change, because `_liver_clint` reads the ChEMBL
+harvest schema and a DruMAP value is a different provenance class; that is the
+next F2 increment, and it should sweep all 185 split drugs rather than the 24
+targets. Its TLS certificate is expired, so a fetch script must handle that
+explicitly rather than by disabling verification silently.
+
+### The designated CLint source has a published Correction
+
+Palacharla/Nirogi et al. 2025 (DOI 10.1007/s13318-024-00931-2, PMID 39724218),
+the 86-CNS-drug HLM set this project treats as its primary CLint source, carries
+a published **Correction: PMID 39894900, DOI 10.1007/s13318-025-00935-6**. The
+amitriptyline CLint,app of 11 µL/min/mg and fu,mic of 0.2 recorded in the
+retrieval section above were read from the ORIGINAL table on 2026-12-17. Before
+the staged held-out batch is sealed and scored, both numbers must be re-read
+from the corrected table, and the prereg must cite the Correction, not only the
+original article.
