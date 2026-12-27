@@ -84,6 +84,7 @@ from dataclasses import dataclass, field
 import json
 import math
 from pathlib import Path
+import re
 from statistics import geometric_mean, median
 from typing import Iterable
 
@@ -260,6 +261,20 @@ def _plasma_fu(record: dict, species: str) -> _Feature | None:
     return _Feature(float(rows[0]["value"]), tuple(refs))
 
 
+# A row that names one enzyme measures a fraction of hepatic metabolism, not
+# the preparation's clearance: ChEMBL publishes "CYP2B6*6/*6 genotype ...
+# intrinsic clearance" and "Intrinsic clearance in recombinant human UGT1A4"
+# with matrix "microsomes" and per-protein units, so such rows pass both the
+# organ screen (they do say "liver microsomes") and the unit screen. Pooled into
+# a reference they drag its geometric mean down by orders of magnitude; pooled as
+# a whole reference they can halve the median, which is what they did to
+# bupropion until scripts/f2_clint_audit.py found it.
+_SINGLE_ENZYME = re.compile(
+    r"\b(cyp\s?\d[a-z]\d*|ugt\s?\d[a-z]\d*|fmo\d|recombinant|supersome)",
+    re.I,
+)
+
+
 def _liver_clint(record: dict) -> _Feature | None:
     """Human LIVER CLint, grouped by (matrix, bound/unbound, units).
 
@@ -282,6 +297,8 @@ def _liver_clint(record: dict) -> _Feature | None:
         desc = (m.get("description") or "").lower()
         if any(tok in desc for tok in _CLINT_REJECT):
             continue
+        if _SINGLE_ENZYME.search(desc):
+            continue  # one enzyme or one genotype, not the whole preparation
         units, matrix = m.get("units"), m.get("matrix")
         if units == MICROSOME_CLINT_UNITS and matrix == "microsomes":
             if "liver" not in desc and "hepat" not in desc:
