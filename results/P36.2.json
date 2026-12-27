@@ -1,0 +1,39 @@
+{
+ "task": "P36.2",
+ "prereg": "docs/prereg-p36-go.md",
+ "n_train_candidates": 391,
+ "n_train_candidates_pdsp_only": 267,
+ "n_train_candidates_v2": 124,
+ "per_liability": {
+  "eps": {
+   "universe_existing_cmax": 41,
+   "ki_and_label": 84,
+   "curation_would_add": 43
+  },
+  "sedation": {
+   "universe_existing_cmax": 33,
+   "ki_and_label": 77,
+   "curation_would_add": 44
+  },
+  "anticholinergic": {
+   "universe_existing_cmax": 40,
+   "ki_and_label": 88,
+   "curation_would_add": 48
+  },
+  "orthostatic_hypotension": {
+   "universe_existing_cmax": 38,
+   "ki_and_label": 72,
+   "curation_would_add": 34
+  }
+ },
+ "label_sources_used": {
+  "sider": 74,
+  "trial_ae": 36,
+  "faers": 51
+ },
+ "n_excluded_all_liabilities": 230,
+ "total_distinct_drugs_needing_curation": 90,
+ "heldout_safety_audit": "PASS",
+ "sider_ambiguous_flats": 0,
+ "binding_source_limitation": "ChEMBL and GtoPdb binding tiers were NOT re-run over the expanded (non-v2) ligand set; those need live network over thousands of ligands. Non-v2 candidates rest on PDSP measured Ki only."
+}

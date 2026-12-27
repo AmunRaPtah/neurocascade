@@ -1,0 +1,49 @@
+{
+  "phase": "P36.2-feasibility",
+  "question": "Can the widened (PDSP CNS-Ki) universe x 3-source label hierarchy plausibly supply >= 8 positive AND >= 8 negative HELD-OUT drugs for any scored liability? (label-supply ceiling, prerequisite to P36.4)",
+  "date": "2026-12-12",
+  "method": "Aggregate distinct-drug label-supply counts computed read-only over /root/datalake/lake.duckdb. Hierarchy SIDER > trial-AE placebo-contrast > FAERS; first source with a record for a (drug, liability) pair sets the label. PT matching: exact casefold against the frozen pt_liability_map.json term lists on meddra_type='PT' rows. Held-out split = sha256(name_lowercased_stripped).hexdigest() int % 10 in {0,1}. NO per-drug held-out labels were emitted and nothing was scored; this is a power/supply analysis only, not a candidate evaluation.",
+  "identity_resolution": {
+    "trial_inchikey_to_name": "2265/2265 (100%)",
+    "faers_inchikey_to_name": "4452/4452 (100%)",
+    "sider_stitch_cid_to_name": "400/968 (41%) via PubChem CID + compound_xref; unresolved SIDER drugs fall to trial/FAERS tiers or drop out (dominant under-count risk, conservative for a ceiling)"
+  },
+  "per_source_distinct_drug_counts": {
+    "note": "positive / negative distinct drugs per source, before hierarchy resolution",
+    "eps": {"sider": "90/310", "trial": "158/2105", "faers": "988/3457"},
+    "sedation": {"sider": "115/285", "trial": "289/1974", "faers": "1166/3279"},
+    "anticholinergic": {"sider": "194/206", "trial": "658/1605", "faers": "1581/2864"},
+    "orthostatic_hypotension": {"sider": "46/354", "trial": "55/2208", "faers": "469/3976"}
+  },
+  "combined_hierarchy": {
+    "eps": {"positive": 757, "negative": 4723},
+    "sedation": {"positive": 1020, "negative": 4460},
+    "anticholinergic": {"positive": 1654, "negative": 3826},
+    "orthostatic_hypotension": {"positive": 323, "negative": 5157}
+  },
+  "train_vs_heldout": {
+    "eps": {"train_pos": 596, "train_neg": 3767, "heldout_pos": 161, "heldout_neg": 956},
+    "sedation": {"train_pos": 819, "train_neg": 3544, "heldout_pos": 201, "heldout_neg": 916},
+    "anticholinergic": {"train_pos": 1308, "train_neg": 3055, "heldout_pos": 346, "heldout_neg": 771},
+    "orthostatic_hypotension": {"train_pos": 260, "train_neg": 4103, "heldout_pos": 63, "heldout_neg": 1054}
+  },
+  "verdict_8pos_8neg_heldout": {
+    "eps": "YES (161/956)",
+    "sedation": "YES (201/916)",
+    "anticholinergic": "YES (346/771)",
+    "orthostatic_hypotension": "YES (63/1054), tightest on positives"
+  },
+  "decision": "GO to full P36.2 build. All four scored liabilities clear the 8/8 held-out supply floor with wide margin (vs P35.4, which failed it). Supply is driven overwhelmingly by FAERS (bottom of the hierarchy, widest coverage).",
+  "caveats": [
+    "CEILING ONLY. These are label-SUPPLY counts. P36 further gates each drug on (a) a measured Ki at the liability receptor and (b) a curated therapeutic Cmax; both only shrink counts. YES here is NECESSARY, not SUFFICIENT. The real test is how many survive the Ki+Cmax gates per receptor at P36.4.",
+    "orthostatic_hypotension (63 held-out positives pre-gating) is the liability most at risk of falling below 8 after Ki+Cmax attrition.",
+    "SIDER resolved only 41% to name; trial and FAERS resolved 100%. Name matching collapses salt forms to one INN and relies on core.compound.name ~= INN for the hash split; cross-source name identity is imperfect.",
+    "SIDER positivity used frequency_upper (most permissive, consistent with a ceiling) with placebo subtraction only where a placebo row exists for that (drug, PT)."
+  ],
+  "sanity_checks": "haloperidol, risperidone, quetiapine all flag EPS-positive via FAERS (PRR 2.5-61, a up to 1097).",
+  "gates_before_P36_4": [
+    "Blocker 1: pipeline/go_verdict.py MIN_CLASS=5 vs prereg '8 pos AND 8 neg' must be resolved by owner as a disclosed pre-reg amendment BEFORE any held-out score exists. go_verdict.py is human-owned; not edited by this session.",
+    "Blocker 2: Cmax for new universe drugs needs cited curation (label/PK literature), not model recall."
+  ],
+  "provenance": "Computed by held-out-safe label-supply sizing subagent (aeac689037aefd214), medium effort, read-only duckdb, 2026-12-12. Recorded verbatim; not independently recomputed in this session."
+}

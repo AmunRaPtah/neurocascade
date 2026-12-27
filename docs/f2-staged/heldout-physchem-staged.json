@@ -1,0 +1,37 @@
+{
+  "amitriptyline": {
+    "chembl_id": "CHEMBL629",
+    "logp": 4.17,
+    "logp_source": "ChEMBL_37 ALogP (CHEMBL629)",
+    "pka": 9.4,
+    "pka_source": "PubChem CID 2160 (DrugBank pKa 9.4; ChEMBL basic pKa 9.49)",
+    "ionization_class": "base",
+    "rb": 0.86,
+    "rb_basis": "measured",
+    "rb_source": "Obach et al. 1999, Drug Metab Dispos 27:1350-1359 (PMID 10534321), the 29-drug microsomal IVIVE set, compound table column 'Blood-to-Plasma Ratio': amitriptyline 0.86, attributed there to Schulz et al. 1983 (read from the USEPA httk redistribution of that table, Obach1999.xlsx); the Uchimura 2010 and Mol Divers 2021 Rb compilations both restate 0.86. An independent in-vitro measurement disagrees: Fisar et al. 2006, Neuro Endocrinol Lett 27:307-313 (PMID 16816836), Table 1, gives plasma/whole-blood 1.45 +/- 0.14 (n=106) for amitriptyline spiked into human blood at 37 C, i.e. Rb ~0.69. 0.86 is kept because it is the in-vivo-derived value the compilations agree on; the ~1.25-fold spread is logged rather than averaged",
+    "rb_pmid": "10534321"
+  },
+  "nortriptyline": {
+    "chembl_id": "CHEMBL445",
+    "logp": 3.83,
+    "logp_source": "ChEMBL_37 ALogP (CHEMBL445)",
+    "pka": 9.7,
+    "pka_source": "PubChem CID 4543 (DrugBank pKa 9.7; ChEMBL basic pKa 10.13)",
+    "ionization_class": "base",
+    "rb": 1.16,
+    "rb_basis": "measured",
+    "rb_source": "Reciprocal of a primary measured plasma:whole-blood ratio, no haematocrit assumption needed: Fisar et al. 2006, Neuro Endocrinol Lett 27:307-313 (PMID 16816836), Table 1, plasma/whole-blood 0.86 +/- 0.06 (n=25) for [3H]nortriptyline equilibrated 2 h at 37 C in human whole blood, so Rb = 1/0.86 = 1.16 (propagated SD ~0.08). The ratio is reported concentration-independent over 0.03-3 umol/L but temperature-dependent, and the spiked 1 umol/L is above the therapeutic range. An in-vivo primary exists but its number is unreachable (Rollins et al. 1980, Clin Pharmacol Ther 28:121-129, PMID 7389249: 'the blood-plasma ratio of NT was nearly double that of AT', n=6, consistent in direction with Fisar). The Mol Divers 2021 compilation lists 1.5, a ~1.3-fold disagreement that is logged, not averaged",
+    "rb_pmid": "16816836"
+  },
+  "paroxetine": {
+    "chembl_id": "CHEMBL490",
+    "logp": 3.33,
+    "logp_source": "ChEMBL_37 ALogP (CHEMBL490)",
+    "pka": 9.9,
+    "pka_source": "PubChem CID 43815 (DrugBank pKa 9.90; ChEMBL basic pKa 9.51; HSDB pKa1 9.6 for the secondary amine)",
+    "ionization_class": "base",
+    "rb": 1.0,
+    "rb_basis": "default",
+    "rb_source": "searched-and-empty: no primary human blood:plasma or erythrocyte:plasma ratio located, in vivo or in vitro. The FDA paediatric clinical-pharmacology review for Paxil (NDA 020031 S-037) records 'Blood/plasma ratio: NA', and the Brisdelle (NDA 204516) clinical-pharmacology review contains no blood:plasma, whole-blood or erythrocyte term at all. Absent from the Obach 1999 B/P table; the published PBPK models carry a B/P marked 'Predicted', which is not an acceptable provenance class here. Base default (see rb_defaults)"
+  }
+}

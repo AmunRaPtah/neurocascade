@@ -1,0 +1,1180 @@
+{
+ "description": "KEY OUTPUT. Per scored liability, TRAIN drugs that have a measured Ki at the liability's receptor(s) AND a hierarchy label but are MISSING an existing human_cmax.json value. Curating a therapeutic Cmax for these would add them to the universe. TRAIN-only; no held-out drug, no fabricated value.",
+ "provenance": {
+  "task": "P36.2",
+  "prereg": "docs/prereg-p36-go.md (sealed at git ref f3bc913)",
+  "datalake": "/root/datalake/lake.duckdb",
+  "join_key": "inn = lower(trim(core.compound.name))",
+  "scored_liabilities": [
+   "eps",
+   "sedation",
+   "anticholinergic",
+   "orthostatic_hypotension"
+  ],
+  "gene_to_liability": {
+   "DRD2": "eps",
+   "HRH1": "sedation",
+   "CHRM1": "anticholinergic",
+   "CHRM2": "anticholinergic",
+   "CHRM3": "anticholinergic",
+   "CHRM4": "anticholinergic",
+   "CHRM5": "anticholinergic",
+   "ADRA1A": "orthostatic_hypotension",
+   "ADRA1B": "orthostatic_hypotension",
+   "ADRA1D": "orthostatic_hypotension"
+  },
+  "label_hierarchy": "SIDER > trial_ae_placebo_contrast > faers_signal (first source with a record for (drug,liability) sets the label)",
+  "thresholds": {
+   "sider_positive": "placebo-adjusted frequency_upper >= 0.01",
+   "trial_positive": "rate_diff >= 0.05 and act_rate >= 2*pl_rate (rates are fractions)",
+   "faers_positive": "prr >= 2 and a >= 3",
+   "cmax": "existing human_cmax.json status=='value' ONLY (nothing fetched/estimated)"
+  },
+  "sources": {
+   "sider": "SIDER 4.1 via clinical.sider_frequencies/sider_side_effects; STITCH flat id -> PubChem CID -> core.compound.pubchem_cid -> inn (flat only: stereoisomers filed under one flat id may be conflated).",
+   "trial_ae": "core.trial_ae_placebo_contrast; compound_id 'CHEMBL:<id>'->chembl_id else InChIKey->core.compound.inchikey.",
+   "faers": "core.faers_signal; same compound_id resolution.",
+   "binding": "anchor Ki from PDSP (neuro.pdsp_ki_database via v2_binding.pdsp_measurements, aux.pdsp_smiles_inchikey SMILES->InChIKey) UNION frozen v2 binding.json anchors for the 331 v2 drugs."
+  },
+  "binding_source_limitation": "ChEMBL and GtoPdb binding tiers were NOT re-run over the expanded (non-v2) ligand set; those need live network over thousands of ligands. Non-v2 candidates rest on PDSP measured Ki only.",
+  "split": "TRAIN only; held-out iff sider_labels.p35_heldout(inn). No held-out INN appears in any artifact (asserted by the self-audit).",
+  "sider_ambiguous_flats": 0
+ },
+ "per_liability": {
+  "eps": {
+   "universe_on_existing_cmax": 41,
+   "ki_and_label": 84,
+   "curation_needed_count": 43,
+   "drugs": [
+    {
+     "inn": "<i>n</i>-desmethylclozapine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "apomorphine",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "azelastine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "benperidol",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "brexpiprazole",
+     "label": 1,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "bromperidol",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "cannabidiol",
+     "label": 1,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "cariprazine",
+     "label": 1,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "chlorpromazine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "chlorprothixene",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "clemastine",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "cyamemazine",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "cyproheptadine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "domperidone",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "droperidol",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "econazole",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "fenoldopam",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "flupentixol",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "haloperidol decanoate",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "imipramine",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "lofepramine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "maprotiline",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "melperone",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "methysergide",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "mianserin",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "molindone",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "nortriptyline",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "oliceridine",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "paliperidone",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "pergolide",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "perospirone",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "pipamperone",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "piribedil",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "pridopidine",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "prochlorperazine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "promazine",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "raloxifene",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "ropinirole",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "sertindole",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "thioridazine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "tiapride",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "triflupromazine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "zotepine",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    }
+   ]
+  },
+  "sedation": {
+   "universe_on_existing_cmax": 33,
+   "ki_and_label": 77,
+   "curation_needed_count": 44,
+   "drugs": [
+    {
+     "inn": "<i>n</i>-desmethylclozapine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "astemizole",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "atropine",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "azelastine",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "brexpiprazole",
+     "label": 1,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "carbinoxamine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "cariprazine",
+     "label": 1,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "chlorcyclizine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "chlordiazepoxide",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "chlorophenylpiperazine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "chlorpromazine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "chlorprothixene",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "clemastine",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "cyproheptadine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "dimenhydrinate",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "droperidol",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "flupentixol",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "histamine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "imipramine",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "ketanserin",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "lofepramine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "loperamide",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "maprotiline",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "mazindol",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "melperone",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "mequitazine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "methysergide",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "mianserin",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "midomafetamine",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "molindone",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "nortriptyline",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "orphenadrine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "paliperidone",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "phenethylamine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "phentolamine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "phentolamine mesylate",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "pipamperone",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "prochlorperazine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "promazine",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "propranolol",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "sertindole",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "terfenadine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "thioridazine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "zotepine",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    }
+   ]
+  },
+  "anticholinergic": {
+   "universe_on_existing_cmax": 40,
+   "ki_and_label": 88,
+   "curation_needed_count": 48,
+   "drugs": [
+    {
+     "inn": "<i>n</i>-desmethylclozapine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "acetylcholine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "atropine",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "azelastine",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "bethanechol",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "bromperidol",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "carbachol",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "carbamoylcholine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "carbetapentane",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "cariprazine",
+     "label": 1,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "cevimeline",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "chlorpromazine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "chlorprothixene",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "clemastine",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "cyamemazine",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "cyproheptadine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "darifenacin hydrobromide",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "dicyclomine",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "dimenhydrinate",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "dothiepin",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "droperidol",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "econazole",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "ibogaine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "imipramine",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "lasmiditan",
+     "label": 1,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "lofepramine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "maprotiline",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "melperone",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "mequitazine",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "methacholine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "methacholine chloride",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "methysergide",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "midomafetamine",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "mitoxantrone",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "molindone",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "norfluoxetine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "nortriptyline",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "orphenadrine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "oxiconazole",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "oxymetazoline",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "pirenzepine",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "plerixafor",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "procainamide",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "prochlorperazine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "sertindole",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "thioridazine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "tropicamide",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "zotepine",
+     "label": 1,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    }
+   ]
+  },
+  "orthostatic_hypotension": {
+   "universe_on_existing_cmax": 38,
+   "ki_and_label": 72,
+   "curation_needed_count": 34,
+   "drugs": [
+    {
+     "inn": "<i>n</i>-desmethylclozapine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "apomorphine",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "atropine",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "azelastine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "brexpiprazole",
+     "label": 1,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "cariprazine",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "chlorophenylpiperazine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "chlorpromazine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "clemastine",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "cyproheptadine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "dapiprazole",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "dexmedetomidine",
+     "label": 1,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "dimenhydrinate",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "dobutamine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "droperidol",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "econazole",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "imipramine",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "indacaterol",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "labetalol",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "lumateperone",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "maprotiline",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "molindone",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "nortriptyline",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "oxymetazoline",
+     "label": 0,
+     "label_source": "trial_ae",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "paliperidone",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "pergolide",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "phentolamine",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "piribedil",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "prochlorperazine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "raloxifene",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "sertindole",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    },
+    {
+     "inn": "terazosin",
+     "label": 1,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "thioridazine",
+     "label": 0,
+     "label_source": "sider",
+     "cmax_status": "searched_and_empty"
+    },
+    {
+     "inn": "zotepine",
+     "label": 0,
+     "label_source": "faers",
+     "cmax_status": "absent"
+    }
+   ]
+  }
+ },
+ "total_distinct_drugs_needing_curation": 90,
+ "distinct_drugs": [
+  "<i>n</i>-desmethylclozapine",
+  "acetylcholine",
+  "apomorphine",
+  "astemizole",
+  "atropine",
+  "azelastine",
+  "benperidol",
+  "bethanechol",
+  "brexpiprazole",
+  "bromperidol",
+  "cannabidiol",
+  "carbachol",
+  "carbamoylcholine",
+  "carbetapentane",
+  "carbinoxamine",
+  "cariprazine",
+  "cevimeline",
+  "chlorcyclizine",
+  "chlordiazepoxide",
+  "chlorophenylpiperazine",
+  "chlorpromazine",
+  "chlorprothixene",
+  "clemastine",
+  "cyamemazine",
+  "cyproheptadine",
+  "dapiprazole",
+  "darifenacin hydrobromide",
+  "dexmedetomidine",
+  "dicyclomine",
+  "dimenhydrinate",
+  "dobutamine",
+  "domperidone",
+  "dothiepin",
+  "droperidol",
+  "econazole",
+  "fenoldopam",
+  "flupentixol",
+  "haloperidol decanoate",
+  "histamine",
+  "ibogaine",
+  "imipramine",
+  "indacaterol",
+  "ketanserin",
+  "labetalol",
+  "lasmiditan",
+  "lofepramine",
+  "loperamide",
+  "lumateperone",
+  "maprotiline",
+  "mazindol",
+  "melperone",
+  "mequitazine",
+  "methacholine",
+  "methacholine chloride",
+  "methysergide",
+  "mianserin",
+  "midomafetamine",
+  "mitoxantrone",
+  "molindone",
+  "norfluoxetine",
+  "nortriptyline",
+  "oliceridine",
+  "orphenadrine",
+  "oxiconazole",
+  "oxymetazoline",
+  "paliperidone",
+  "pergolide",
+  "perospirone",
+  "phenethylamine",
+  "phentolamine",
+  "phentolamine mesylate",
+  "pipamperone",
+  "pirenzepine",
+  "piribedil",
+  "plerixafor",
+  "pridopidine",
+  "procainamide",
+  "prochlorperazine",
+  "promazine",
+  "propranolol",
+  "raloxifene",
+  "ropinirole",
+  "sertindole",
+  "terazosin",
+  "terfenadine",
+  "thioridazine",
+  "tiapride",
+  "triflupromazine",
+  "tropicamide",
+  "zotepine"
+ ]
+}

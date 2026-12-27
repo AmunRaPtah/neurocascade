@@ -1,0 +1,66 @@
+{
+ "description": "Map terms matched over train candidate drugs, per source. SIDER: #drugs with a mapped frequency row for the PT. trial_ae/faers: #drugs with any record for the term, and #drugs with a QUALIFYING record.",
+ "sider": {
+  "eps": {
+   "Extrapyramidal disorder": 18,
+   "Akathisia": 13,
+   "Dystonia": 4,
+   "Parkinsonism": 8,
+   "Tardive dyskinesia": 7,
+   "Tremor": 24,
+   "Muscle rigidity": 6
+  },
+  "sedation": {
+   "Somnolence": 32,
+   "Sedation": 0,
+   "Hypersomnia": 3
+  },
+  "anticholinergic": {
+   "Dry mouth": 31,
+   "Constipation": 28,
+   "Urinary retention": 18,
+   "Blurred vision": 0,
+   "Mydriasis": 8
+  },
+  "orthostatic_hypotension": {
+   "Orthostatic hypotension": 20,
+   "Postural dizziness": 0
+  }
+ },
+ "trial_ae": {
+  "eps": {
+   "drugs_with_term": 35,
+   "drugs_with_qualifying_term": 19
+  },
+  "sedation": {
+   "drugs_with_term": 44,
+   "drugs_with_qualifying_term": 28
+  },
+  "anticholinergic": {
+   "drugs_with_term": 55,
+   "drugs_with_qualifying_term": 42
+  },
+  "orthostatic_hypotension": {
+   "drugs_with_term": 26,
+   "drugs_with_qualifying_term": 7
+  }
+ },
+ "faers": {
+  "eps": {
+   "drugs_with_term": 109,
+   "drugs_with_qualifying_term": 99
+  },
+  "sedation": {
+   "drugs_with_term": 110,
+   "drugs_with_qualifying_term": 93
+  },
+  "anticholinergic": {
+   "drugs_with_term": 110,
+   "drugs_with_qualifying_term": 101
+  },
+  "orthostatic_hypotension": {
+   "drugs_with_term": 60,
+   "drugs_with_qualifying_term": 52
+  }
+ }
+}
