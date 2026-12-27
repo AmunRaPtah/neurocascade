@@ -52,7 +52,12 @@ AGENT_TIMEOUT_S = int(os.environ.get("NC_AGENT_TIMEOUT_S", 150 * 60))
 # CI `full` job allows, and the gate keeps a ceiling tight enough to still mean
 # something.
 TEST_TIMEOUT_S = int(os.environ.get("NC_TEST_TIMEOUT_S", 40 * 60))
-FULL_TEST_TIMEOUT_S = int(os.environ.get("NC_FULL_TEST_TIMEOUT_S", 90 * 60))
+# The nightly full suite outgrew 90 min: the 2026-12-16 run timed out at 75%
+# and so did 2026-12-27, which is a silent gate failure of the same family as
+# the skip-on-dirty-tree one. It is a nightly job with the whole night, so the
+# default is 4 h; the per-task gate keeps its 40 min because a tick must not sit
+# on the lock that long.
+FULL_TEST_TIMEOUT_S = int(os.environ.get("NC_FULL_TEST_TIMEOUT_S", 240 * 60))
 MAX_ATTEMPTS = int(os.environ.get("NC_MAX_ATTEMPTS", 3))
 # Consecutive "the agent never started" faults on one task before the build
 # pauses itself. Distinct from MAX_ATTEMPTS, which counts attempts at the work.
@@ -547,7 +552,15 @@ def run_tests(log_path: Path, full: bool = False) -> tuple[bool, str]:
             )
             logf.write(partial)
             logf.write(f"\npytest timed out after {timeout_s}s\n")
-            return False, f"pytest timed out after {timeout_s}s"
+            # Say how far it got. "timed out" alone does not distinguish a hung
+            # test from a suite that simply needs more wall clock, which is what
+            # the 2026-12-16 and 2026-12-27 timeouts turned out to be.
+            reached = ""
+            for line in reversed(partial.splitlines()):
+                if "%]" in line:
+                    reached = " at " + line.strip().split("[")[-1].rstrip("]").strip()
+                    break
+            return False, f"pytest timed out after {timeout_s}s{reached}"
         out = r.stdout + r.stderr
         logf.write(out)
     return r.returncode == 0, out[-4000:]
