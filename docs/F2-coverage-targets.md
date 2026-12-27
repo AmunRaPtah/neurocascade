@@ -266,3 +266,112 @@ well-stirred arm.
 Cloudflare and has ASPET access (e.g. the owner's phone or PC), then read
 nortriptyline's HLM substrate-depletion CLint (uL/min/mg) from the per-compound
 table. With that value the seal + both-drug peek + new ledger row proceed as drafted.
+
+## Physchem column filled for the train side (2026-12-27)
+
+The map's third gate, `physchem`, is now filled for eight train-split drugs:
+aripiprazole, doxepin, levomepromazine, nefazodone, perphenazine,
+prochlorperazine, remoxipride and sulpiride (`physchem.json`, 21 records to
+29). ALogP comes from ChEMBL_37 per drug and pKa from PubChem's experimental
+dissociation constants, the same two provenance classes the existing records
+use; `scripts/f2_physchem_fetch.py` collects both and reproduces the
+haloperidol record exactly, which is the check that the method matches.
+
+Rb was searched per drug. Three are measured and cited, five carry the base
+default with the search recorded in the record itself:
+
+| drug | Rb | basis |
+|---|---|---|
+| remoxipride | 0.64 ± 0.06 | measured in 15 healthy subjects, Movin-Osswald & Hammarlund-Udenaes 1991 (PMID 1685665) |
+| sulpiride | 1.00 | derived haematocrit-independently from a primary erythrocyte:plasma partition coefficient of 1.00 ± 0.043, Brès & Bressolle 1991 (PMID 1815069) |
+| aripiprazole | 0.56 | Fisher 2013 (PMID 23666566), n ≤ 5, abstract figure; Remmerie 2016 active moiety 0.40–0.67 and FDA's 0.61 agree |
+| doxepin | 1.0 | default; compilation value 1.25 has an untraced primary, and the in-vivo RBC:plasma ratio inverts over the profile |
+| levomepromazine | 1.0 | default; only a plasma/erythrocyte ratio of 1.76 exists (Dahl 1982), needing a haematocrit assumption |
+| nefazodone | 1.0 | default; the only human IV study reports plasma radioactivity only |
+| perphenazine | 1.0 | default; the primary IV study measured whole blood in ten patients, judged it uninterpretable, and deferred the ratio (Hansen 1976) |
+| prochlorperazine | 1.0 | default; absent from every Rb compilation checked, and every retrievable human PK study is plasma-only |
+
+### Two findings that change how F2 is run
+
+**1. A physchem record for a HELD-OUT drug is itself a held-out-touching
+action.** `heldout_binding_corrected_status()` lists every held-out drug that
+has a physchem record, and `score_heldout_binding_corrected()` scores whatever
+of those has human CL truth, whether its prediction comes from the IVIVE arm or
+the allometric fallback. So merging a physchem record for amitriptyline,
+nortriptyline and paroxetine would have moved the V17h held-out arm from n=5 to
+n=8 with no pre-registration, which is exactly what the one-look rule forbids.
+The pinned-set assertion in `tests/test_p29_6_fu_mic_rb.py:133` caught it. Those
+three records are curated and staged but deliberately NOT merged; they go in
+with the sealed F2 extension pre-registration, with the ledger row the prereg
+names. Treat the physchem column like the truth column for held-out drugs.
+
+**2. The CLint column, not physchem or fu, is where F2's n is lost, and the
+coverage map now says so per drug.** `scripts/f2_coverage_map.py` (committed,
+and extended with a provenance-caveat pass) reports that of the 26 truth-drugs
+not yet scorable, **19 have no human CLint row at all**. The remaining blocks
+are of a different kind and need different work: aripiprazole has a censored
+human fu row plus a CLint row in per-kg units (not an in-vitro CLint),
+nortriptyline a censored microsomal CLint, prochlorperazine only an
+unspecified-species fu, and benperidol, melperone, meprobamate, toloxatone,
+viloxazine, potassium clorazepate, imipramine oxide and aprepitant no human fu
+row at all.
+
+### Correction to an earlier citation in this document
+
+The Obach 1999 microsomal-IVIVE paper whose compound table carries the
+blood-to-plasma column is **PMID 10534321** (Drug Metab Dispos 27:1350-1359,
+"Prediction of human clearance of twenty-nine drugs from hepatic microsomal
+intrinsic clearance data"). The PMID quoted in the nortriptyline sourcing
+section above, 10570013, resolves to an unrelated 1999 rat-prolactin paper.
+Only the citation was wrong; the finding it supported (Obach 1999 does not list
+a nortriptyline CLint) still holds, and the amitriptyline Rb of 0.86 read from
+that table is cited to 10534321 in `physchem.json`.
+
+### Two compilations that F2 should stop treating as Rb sources
+
+Obach 2008 (DMD 36:1385-1405) and Lombardo 2018 (DMD 46:1466-1477) tabulate CL,
+Vss, MRT, t½ and plasma protein binding, **not** blood:plasma ratio; the
+Lombardo 2018 supplementary table, read in full, has no Rb column at all. The
+Rb compilations that do exist and were checked per drug are Obach 1999 (29
+drugs, has a B/P column), Uchimura 2010 (96 human Rb) and Mamada 2021 (270
+human Rb, open supplement with per-row reference tags). "Read the drug's row in
+Obach 2008 / Lombardo 2018" is not a route to an Rb and should not be planned
+again.
+
+### Human plasma fu, re-checked for the two fu-blocked drugs (2026-12-27)
+
+**aripiprazole: a primary value exists and is still not usable.** Hirata et al.
+2021, Toxins 13(11):811 (PMID 34822595, open access), Table 1 and §2.2, report
+an aripiprazole non-binding rate of 0.64% (IQR 0.58–0.67) in healthy-subject
+plasma by equilibrium dialysis, i.e. fu = 0.0064. Its own methods (§5.4)
+disqualify it as the IVIVE input: the measurement is made in **20-fold diluted**
+plasma with **no dilution correction** (dilution raises apparent fu, so the
+undiluted value is lower), spiked at 20 µM (20–60× therapeutic), at **25 °C**
+rather than 37 °C, on a pool from four subjects that the methods call serum and
+the results call plasma. Everything else found is censored (FDA NDA 21-436:
+"plasma protein binding in excess of 99%"), rounded (Obach 2008 fu = 0.01, which
+is the label's >99% rounded; EMA EPAR "99%"), non-human (AstraZeneca 99.91% in
+rat plasma), or not plasma (Di 2011, 0.002 in human occipital cortex
+homogenate). One EMA sentence gives a point figure, 99.75% ex vivo binding, but
+names no species and sits inside the non-clinical section of two EPARs, so it
+cannot be read as human.
+
+So aripiprazole remains blocked on fu, now for a method reason rather than an
+absence. The unread lead is Mallikaarjun et al. 2008, Clin Pharmacokinet
+47:533-542 (PMID 18611062), which measured fu per subject including
+normal-function controls (hepatic n=6, renal n=7); the numbers are in paywalled
+tables, and the FDA review of the same two studies is a scanned PDF with no text
+layer (no OCR tooling on the box).
+
+**benperidol: searched-and-empty confirmed, now exhaustively.** No plasma
+protein binding value of any provenance class: 48 Europe PMC records under the
+title, including both human PK studies (PMID 3366499 and PMID 7701049), carry
+none; all 137 ChEMBL activity records for CHEMBL297302 contain no
+protein-binding row of any species; the Lombardo IV-PK compilation holds
+benperidol with VDss, CL and t½ but an empty fu; the current German SmPC
+(Glianimon, April 2023) §5.2 has no binding statement; and the AGNP TDM
+consensus table has no protein-binding column. The one unchecked source is
+Schöllnhammer et al. 1985, Pharmacopsychiatry 18:54-55 (no PMID, Thieme bot
+wall). This closes the Tier-1 benperidol question raised on 2026-12-16: it is
+not a sourcing-effort gap, the value does not appear to exist in the public
+record.
