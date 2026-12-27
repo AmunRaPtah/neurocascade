@@ -447,3 +447,82 @@ retrieval section above were read from the ORIGINAL table on 2026-12-17. Before
 the staged held-out batch is sealed and scored, both numbers must be re-read
 from the corrected table, and the prereg must cite the Correction, not only the
 original article.
+
+## CLint sourcing, the renally-cleared benzamides and paroxetine (2026-12-27)
+
+Second CLint batch: paroxetine (held-out), amisulpride (held-out), remoxipride
+and sulpiride (train). **No total-depletion HLM CLint and no hepatocyte CLint
+point value exists in retrievable literature for any of the four.** The negatives
+are sourced rather than assumed, and two of them are structural rather than a
+sourcing gap.
+
+- **paroxetine: one primary value, and it is censored.** Toth et al. 2018,
+  Microchem J 136:193-199 (DOI 10.1016/j.microc.2016.10.028, green OA; no PMID,
+  the journal is not indexed in PubMed) measured parent depletion in suspended
+  primary human hepatocytes pooled from three donors, 1 µM, 2x10^6 cells/mL,
+  sampled to 300 min, and reports paroxetine among the compounds with
+  "in vitro t1/2 longer than the 5-hour incubation period". That is a censored
+  lower bound (CLint < ~1.16 µL/min/10^6 cells by ln2/t1/2, a conversion this
+  project did, not the paper), not a point input, and the paper's own
+  classification of paroxetine as a low-extraction drug contradicts its known
+  high first-pass in vivo. Paroxetine is a textbook IVIVE under-prediction case,
+  so a censored "metabolically stable" reading must never be promoted to a point
+  CLint for it. The HLM work that exists is pathway-specific or recombinant
+  (Bloomer et al. 1992, PMID 1388041, the CYP2D6 demethylenation pathway;
+  Jornil et al. 2010, PMID 20007670, cDNA-expressed P450s bridged to HLM by
+  relative activity factors).
+- **amisulpride: structurally outside the hepatic-IVIVE arm.** FDA's Barhemsys
+  review (NDA 209510, Multi-Disciplinary Review, section 6.2.1) states that "the
+  metabolism of amisulpride is not mediated by major cytochrome P-450 enzymes",
+  that no metabolite is detectable in plasma, and that about 74% of the dose
+  appears in urine (58% unchanged) with renal clearance of 342 mL/min indicating
+  active secretion. The review reports no HLM metabolic-stability study in the
+  package at all. ChEMBL holds only *transporter* CLint for this drug (MATE1
+  22.4, MATE2-K 17.8 µL/min), which is a unit-and-meaning trap of exactly the
+  kind that produced the imipramine error: those are not hepatic CLint.
+- **sulpiride: likewise.** Its SmPC section 5.2 states that 95% of the compound
+  is excreted unchanged in urine and faeces and says nothing about metabolism;
+  the BDDCS compilation (AAPS J 2022, PMC8865883, Table S3) puts fraction
+  excreted unchanged in urine at 70%, class 3. The only HLM paper on sulpiride
+  (Niwa et al. 2005, PMID 15635191) is a CYP *inhibition* study, which measures
+  the wrong quantity. ChEMBL again holds only transporter CLint.
+- **remoxipride: a genuine gap, but not for the reason assumed.** It is
+  extensively metabolised, not renally cleared: about 70% of the dose is
+  recovered as urinary metabolites and 25% unchanged (PMID 1978486), BDDCS class
+  1. There is simply no published human in vitro depletion CLint for a drug
+  withdrawn in 1993, before depletion-CLint IVIVE was routine. Astra's own
+  disposition paper (Widman et al. 1993, PMID 8489555) is the most likely holder
+  of any in vitro data and is not retrievable.
+
+### What this does to F2's ceiling
+
+The coverage map counts 46 split drugs with human IV CL truth and treats that as
+the ceiling for the scored set. Two of the 26 blocked drugs are now shown to be
+**outside the well-stirred hepatic arm by their own ADME**, not merely missing
+an input: amisulpride (non-CYP metabolism, active renal secretion, 58%
+unchanged) and sulpiride (70-95% unchanged). They belong in the same category as
+ziprasidone, which the map already excludes as aldehyde-oxidase dominant: a
+hepatic-microsomal CLint cannot represent their clearance, so filling their
+inputs would not make them a fair test of the IVIVE arm. The honest ceiling is
+therefore below 46, and the map should carry an explicit exclusion list with the
+reason per drug rather than leaving them as apparent sourcing targets. Their
+physchem records are kept, since physchem is also used outside the IVIVE arm,
+but neither should be counted as F2 coverage.
+
+### Residual leads, in priority order
+
+1. **Palacharla 2025 (PMID 39724218) plus its Correction (PMID 39894900).** The
+   86-CNS-drug HLM set, the right assay and units, and its stated lower limit
+   ("< 5.8 µl/min/mg") is the censored class amisulpride and sulpiride would
+   fall in. Springer Nature returned HTTP 503 site-wide across both agents'
+   attempts today, so this is an outage rather than a paywall block: retry.
+2. **Wood, Houston & Hallifax 2017 (DMD 45:1178, PMID 28887366, plus Correction
+   PMID 29093009).** Its supplementary tables compile per-drug HLM and
+   hepatocyte CLint with primary references; a green-OA copy exists in the
+   Manchester repository. This is the same artifact the 2026-12-17 nortriptyline
+   pass needed. An attempt on that repository URL was refused by this session's
+   permission classifier, so it needs the owner to allow that host (or to fetch
+   it by hand) before it can be tried again.
+3. **Sohlenius-Sternbeck et al. 2010 (Xenobiotica 40:637)**, an AstraZeneca
+   52-drug set: AstraZeneca made remoxipride, so this group is the most
+   plausible holder of a remoxipride in vitro CLint.
