@@ -160,6 +160,17 @@ VSS_CITATION = "Oie & Tozer 1979, PMID 501558"
 NON_MICROSOMAL_CLEARANCE = {
     "ziprasidone": "predominantly aldehyde-oxidase cleared; AO is cytosolic and "
     "absent from the liver-microsome assay (Obach 1999, PMID 10534321 context)",
+    "amisulpride": "metabolism is not mediated by major cytochrome P450 enzymes, "
+    "no metabolite is detectable in plasma, ~74% of dose appears in urine (58% "
+    "unchanged) and renal clearance of 342 mL/min indicates active secretion "
+    "(FDA Barhemsys NDA 209510 Multi-Disciplinary Review, section 6.2.1), so a "
+    "hepatic-microsomal CLint cannot represent its clearance. The only CLint in "
+    "ChEMBL for this drug is transporter CLint (MATE1, MATE2-K), not hepatic",
+    "sulpiride": "95% of the compound is excreted unchanged in urine and faeces "
+    "(SmPC section 5.2, which states no metabolic pathway at all); fraction "
+    "excreted unchanged in urine 70%, BDDCS class 3 (AAPS J 2022, PMID 35199251, "
+    "Table S3). The only human-liver-microsome study (PMID 15635191) is a CYP "
+    "inhibition study, and ChEMBL holds only transporter CLint for this drug",
 }
 
 # measurement-description tokens that mark an incompatible in-vitro CLint row

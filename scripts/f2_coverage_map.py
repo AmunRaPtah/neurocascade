@@ -63,9 +63,21 @@ def main() -> None:
           "(train %d, heldout %d)" % (c(lambda r: scor(r) and r[1] == "train"),
                                       c(lambda r: scor(r) and r[1] == "heldout")))
 
+    excluded = H.NON_MICROSOMAL_CLEARANCE
+    print("\n=== truth-drugs excluded from the hepatic IVIVE arm by their own ADME ===")
+    print("    (not sourcing targets: a liver-microsomal CLint cannot represent")
+    print("     their clearance, so filling their inputs would not test the arm)")
+    for r in rows:
+        if r[5] and r[0] in excluded:
+            print(f"  {r[1]:8} {r[0]:20} {excluded[r[0]][:70]}...")
+    print("  ceiling: %d truth-drugs, %d excluded, so %d reachable by this arm"
+          % (c(lambda r: r[5]),
+             c(lambda r: r[5] and r[0] in excluded),
+             c(lambda r: r[5] and r[0] not in excluded)))
+
     print("\n=== truth-drugs not yet scorable, by missing input ===")
     for r in rows:
-        if r[5] and not scor(r):
+        if r[5] and not scor(r) and r[0] not in excluded:
             miss = [n for n, ok in (("clint", r[2]), ("fu", r[3]), ("physchem", r[6])) if not ok]
             print(f"  {r[1]:8} {r[0]:20} missing: {','.join(miss)}")
 
@@ -116,6 +128,9 @@ def provenance_caveats(rows, records):
         drug, group, has_clint, has_fu, _rat, has_truth, _phys = r
         if not has_truth or (has_clint and has_fu):
             continue
+        if drug in __import__("neurocascade.benchmark.human_pk_translation",
+                              fromlist=["x"]).NON_MICROSOMAL_CLEARANCE:
+            continue  # excluded from the arm; see the exclusion section
         adme = records.get(drug)
         notes = []
         if not has_fu:
