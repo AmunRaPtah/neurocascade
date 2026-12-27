@@ -69,3 +69,66 @@ censored-vs-point distinction for nortriptyline, fu_mic omission, and n.
 ## Held-out access
 Scoring these held-out drugs is logged with `sciguard peek` on the held-out set,
 with a reason naming this pre-registration. One peek event covers both drugs.
+
+---
+
+## Status update 2026-12-27 (still DRAFT, still unsealed)
+
+Three things changed since this draft was written, and all three change what it
+can cover.
+
+**1. The nortriptyline CLint line cannot be filled from the sources tried.** The
+2026-12-17 pass recorded it as exhausted; a second independent pass on
+2026-12-27 reached the same end by different routes (Europe PMC and PMC full
+text, ChEMBL's full activity dump for CHEMBL445, DruMAP v3.0's 5,395-record
+human CLint set, open PBPK parameter tables, FDA and SmPC labels). Nortriptyline
+is absent from the Obach 1999 29-drug table (confirmed by reading the table, not
+by assuming it), from DruMAP, and from the Palacharla 86-drug CNS panel. The
+remaining candidate is the Wood 2017 supplementary (DMD 45:1178, PMID 28887366,
+plus Correction PMID 29093009), whose green-OA copy sits on a host this
+session's permission classifier refused.
+
+**2. The amitriptyline CLint input in this draft must be re-read before
+sealing.** Palacharla 2025 has a published **Correction (PMID 39894900, DOI
+10.1007/s13318-025-00935-6)**. The 11 ± 4 µL/min/mg and fu,mic 0.2 ± 0.039 in
+the section above were read from the ORIGINAL table on 2026-12-17. The seal must
+cite the Correction and carry the corrected numbers, whatever they turn out to
+be.
+
+**3. The batch now also needs physchem records, and they are staged, not
+merged.** Scoring either drug through the binding-corrected arm needs a physchem
+record, and adding one for a held-out drug is itself a held-out-touching action:
+`heldout_binding_corrected_status()` lists every held-out drug that has a
+physchem record and `score_heldout_binding_corrected()` scores whichever has
+truth. The curated records for amitriptyline, nortriptyline and paroxetine sit
+unmerged at `docs/f2-staged/heldout-physchem-staged.json`; merging them is part
+of the sealed batch, not a preliminary. Their Rb provenance, for the prereg to
+quote:
+
+- amitriptyline Rb 0.86, Obach 1999 (PMID 10534321) compound table, attributed
+  there to Schulz 1983; an independent in-vitro value disagrees (Fisar 2006,
+  PMID 16816836, plasma/whole-blood 1.45, i.e. Rb ~0.69), a ~1.25-fold spread
+  that the ledger row must carry.
+- nortriptyline Rb 1.16, the reciprocal of a primary plasma:whole-blood ratio of
+  0.86 ± 0.06 (n=25) measured at 37 °C (Fisar 2006, PMID 16816836), needing no
+  haematocrit assumption; the Mamada 2021 compilation says 1.5, also to be
+  carried.
+- paroxetine Rb 1.0, base default, with the search recorded: FDA's own paediatric
+  Paxil review states "Blood/plasma ratio: NA".
+
+**What this means for the choice the 2026-12-17 entry put to the owner.** Option
+(b), "source nortriptyline elsewhere, then score both in one peek", is now
+blocked twice over rather than once. Option (a), scoring amitriptyline solo, is
+still available and is now better specified: its CLint cross-check is met, but
+it needs the corrected Palacharla numbers, and the ledger row must log the
+~3-fold inter-lab CLint spread, the local-truth CL confound (local 6.1 vs
+Obach in-vivo 10-12 mL/min/kg) and the ~1.25-fold Rb spread. A third option has
+appeared: **paroxetine is now the other candidate for the same peek** — its
+physchem record is curated and its only measured CLint is censored (Toth 2018,
+stable past the 5-hour hepatocyte incubation), so it could ride along as a
+declared censored-input case rather than as a point prediction. That is a
+scientific choice about what the batch is for, not a sourcing question, and it
+is left to the owner.
+
+Nothing is sealed, nothing is scored, no held-out peek has been taken, and no
+value in this document is estimated.
