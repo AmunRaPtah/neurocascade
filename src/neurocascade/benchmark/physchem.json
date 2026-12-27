@@ -157,6 +157,58 @@
       "pka": 9.5, "pka_source": "PubChem CID 5656 (from ChEMBL)", "ionization_class": "base",
       "rb": 1.0, "rb_basis": "default",
       "rb_source": "searched-and-empty: no public human whole-blood:plasma ratio found; base default (see rb_defaults)"
+    },
+    "levomepromazine": {
+      "chembl_id": "CHEMBL1764", "logp": 4.5, "logp_source": "ChEMBL_37 ALogP (CHEMBL1764)",
+      "pka": 9.19, "pka_source": "PubChem CID 72287 (DrugBank pKa 9.19; ChEMBL basic pKa 9.19)", "ionization_class": "base",
+      "rb": 1.0, "rb_basis": "default",
+      "rb_source": "searched-and-empty: no human whole-blood:plasma ratio published. The one primary human measurement (Dahl, Bratlid & Lingjaerde 1982, Ther Drug Monit 4:81-87, PMID 7071908) reports a plasma/erythrocyte concentration ratio of 1.76 for the parent drug (i.e. erythrocyte/plasma ~0.57) in five patients plus an in-vitro incubation in human blood; converting it to Rb needs a haematocrit assumption, and the paper's own calculated whole-blood concentrations are behind a paywall, so no Rb is committed. Not in the Obach 1999, Uchimura 2010 or Mol Divers 2021 Rb compilations. Base default (see rb_defaults)"
+    },
+    "nefazodone": {
+      "chembl_id": "CHEMBL623", "logp": 3.55, "logp_source": "ChEMBL_37 ALogP (CHEMBL623)",
+      "pka": 6.5, "pka_source": "PubChem CID 4449 (ChEMBL basic pKa 6.5)", "ionization_class": "base",
+      "rb": 1.0, "rb_basis": "default",
+      "rb_source": "searched-and-empty: no human whole-blood:plasma ratio found. The only human intravenous study (Barbhaiya, Dandekar & Greene 1996, Drug Metab Dispos 24:91-95, PMID 8825195, [14C]nefazodone in 9 men) reports plasma, urine and faecal radioactivity only in its abstract and its full text is paywalled; absent from the Obach 1999, Uchimura 2010 and Mol Divers 2021 Rb compilations. Base default (see rb_defaults)",
+      "note": "Basic pKa 6.5 is below pH 7.4, so nefazodone is predominantly un-ionised in plasma and logD7.4 differs from ALogP by under 0.1 log unit; the base rule (use logP) is therefore not sensitive to the class call here."
+    },
+    "perphenazine": {
+      "chembl_id": "CHEMBL567", "logp": 3.94, "logp_source": "ChEMBL_37 ALogP (CHEMBL567)",
+      "pka": 7.94, "pka_source": "PubChem CID 4748 (DrugBank pKa 7.94, same value in HSDB)", "ionization_class": "base",
+      "rb": 1.0, "rb_basis": "default",
+      "rb_source": "searched-and-empty, and the primary source says so itself: Hansen et al. 1976, Br J Clin Pharmacol 3:915-923 (PMID 973987, PMC1428936), the intravenous human PK study, measured perphenazine in whole blood in ten patients, judged those data uninterpretable because in-vitro sulphoxidation occurs unpredictably in whole blood but not in plasma, and states in its Discussion (p.921) that examining the whole-blood/plasma ratio 'must wait until the methodological problems mentioned previously have been settled'. Their systemic clearance near hepatic plasma flow hints at Rb > 1, but they declined to quantify it and no later measurement was found. Base default (see rb_defaults)"
+    },
+    "prochlorperazine": {
+      "chembl_id": "CHEMBL728", "logp": 4.58, "logp_source": "ChEMBL_37 ALogP (CHEMBL728)",
+      "pka": 8.1, "pka_source": "PubChem CID 4917 (DrugBank pKa 8.1, same value in HSDB)", "ionization_class": "base",
+      "rb": 1.0, "rb_basis": "default",
+      "rb_source": "searched-and-empty: no human whole-blood:plasma ratio and no human erythrocyte:plasma partition ratio located. Absent from the Obach 1999 (29-drug B/P table), Uchimura 2010 (96 human Rb) and Mol Divers 2021 (270 human Rb) compilations; Obach 2008 and Lombardo 2018 carry no blood:plasma column at all. Every retrievable human PK study measures plasma only, and the one erythrocyte-related paper (Hiramatsu et al. 1998, Talanta, PMID 18967273) measures a membrane/water partition coefficient in erythrocyte ghosts, which is not convertible to Rb. Base default (see rb_defaults)"
+    },
+    "remoxipride": {
+      "chembl_id": "CHEMBL22242", "logp": 2.68, "logp_source": "ChEMBL_37 ALogP (CHEMBL22242)",
+      "pka": 8.9, "pka_source": "PubChem CID 54477 (ChEMBL basic pKa 8.9)", "ionization_class": "base",
+      "rb": 0.64, "rb_basis": "measured",
+      "rb_source": "Movin-Osswald & Hammarlund-Udenaes 1991, Br J Clin Pharmacol 32:355-360 (PMID 1685665), Results p.357 and abstract: mean blood/plasma ratio 0.64 +/- 0.06 in 15 healthy subjects dosed intravenously, intramuscularly and orally (ex vivo, whole blood homogenised and assayed by the same HPLC method as plasma); haematocrit not reported. Cross-checked against the Uchimura 2010 and Mol Divers 2021 compilations, both listing 0.7",
+      "rb_pmid": "1685665"
+    },
+    "sulpiride": {
+      "chembl_id": "CHEMBL26", "logp": 0.56, "logp_source": "ChEMBL_37 ALogP (CHEMBL26)",
+      "pka": 9.12, "pka_source": "PubChem CID 5355 (DrugBank pKa 9.12)", "ionization_class": "base",
+      "rb": 1.0, "rb_basis": "measured",
+      "rb_source": "Derived without a haematocrit assumption from a primary human measurement: Bres & Bressolle 1991, J Pharm Sci 80:1119-1124 (PMID 1815069) report an erythrocyte:plasma partition coefficient of 1.00 +/- 0.043 (100 mg intravenous in 15 subjects and intramuscular in 12, plasma and RBC assayed by HPLC). Rb = 1 + Hct*(K_rbc/p - 1), so K = 1.00 gives Rb = 1.00 at any haematocrit. Not a directly measured blood:plasma ratio; cross-checked against the Uchimura 2010 compilation (1.0)",
+      "rb_pmid": "1815069"
+    },
+    "aripiprazole": {
+      "chembl_id": "CHEMBL1112", "logp": 4.86, "logp_source": "ChEMBL_37 ALogP (CHEMBL1112)",
+      "pka": 7.6, "pka_source": "PubChem CID 60795 (DrugBank pKa 7.6)", "ionization_class": "base",
+      "rb": 0.56, "rb_basis": "measured",
+      "rb_source": "Fisher et al. 2013, Ther Drug Monit 35:345-351 (PMID 23666566): plasma:hemolysed-whole-blood 1.8 for aripiprazole in patient clinical samples, i.e. Rb ~0.56; the paper states 'there were <= 5 samples for aripiprazole, amisulpride, and sulpiride' and is paywalled, so this is the abstract's figure, not a table cell. Two independent lines agree: Remmerie et al. 2016, Clin Pharmacol Drug Dev 5:528-537 (PMID 27365164, open access) report mean venous whole-blood/plasma 40-67% across time points for the aripiprazole active moiety (parent + dehydroaripiprazole) in healthy volunteers, and FDA's Aristada NDA 207533 clinical-pharmacology review lists B/P 0.61 as a PBPK input attributed to FDA's own NDA 21-436 review, whose underlying measurement could not be verified (that review is a scanned PDF without a text layer). Total-radioactivity statements (EMA Abilify Maintena EPAR: blood:plasma activity ratio 'approximately one') are parent-plus-metabolite and are not used",
+      "rb_pmid": "23666566"
+    },
+    "doxepin": {
+      "chembl_id": "CHEMBL1628227", "logp": 3.96, "logp_source": "ChEMBL_37 ALogP (CHEMBL1628227)",
+      "pka": 8.96, "pka_source": "PubChem CID 3158 (DrugBank pKa 8.96)", "ionization_class": "base",
+      "rb": 1.0, "rb_basis": "default",
+      "rb_source": "searched-and-empty: no primary human whole-blood:plasma ratio, in vivo or in vitro. What exists is a compilation value with an untraced primary (Mamada et al. 2021, Mol Divers 25:1261-1270, PMID 33569705, supplementary Table S1 row 79: Rb_Human 1.25, referenced only to the Obach 2008 and Rodgers & Rowland 2007 compilations, both unreachable) and in-vivo erythrocyte:plasma data that cannot yield an Rb because the ratio inverts over the concentration-time profile (Virtanen et al. 1980, Acta Pharmacol Toxicol 47:371-376, PMID 7293791: plasma 3-4x above RBC early, below it later; Linnoila et al. 1978, Am J Psychiatry 135:557-561, PMID 347952: up to 6-fold interindividual RBC variation at a given plasma level). FDA's Silenor review (NDA 022036) records no blood/plasma-ratio study submitted at all. Doxepin is absent from the Fisar et al. 2006 in-vitro antidepressant panel. Base default (see rb_defaults)"
     }
   }
 }
