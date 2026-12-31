@@ -132,3 +132,29 @@ is left to the owner.
 
 Nothing is sealed, nothing is scored, no held-out peek has been taken, and no
 value in this document is estimated.
+
+---
+
+## Status update 2026-12-31 (still DRAFT, still unsealed, zero held-out scored)
+
+1. **Item 2 above is RESOLVED:** Palacharla et al. 2025 Correction
+   (PMID 39894900, DOI `10.1007/s13318-025-00935-6`, Eur J Drug Metab
+   Pharmacokinet 2025;50(2):137) was read directly on `link.springer.com` on
+   2026-12-31. Its verbatim text is: *"In this article the affiliation '3' for
+   author Veera Raghava Chowdary Palacharla was missing which is now updated."*
+   No table numbers changed; amitriptyline's `11 ± 4 µL/min/mg` and `fu,mic =
+   0.2 ± 0.039` stand as recorded.
+2. **Additional held-out Palacharla inputs identified (NOT merged, NOT scored):**
+   Reconciling `src/neurocascade/benchmark/literature/hlm_clint_cns.json` shows
+   that `paroxetine` (`CLint,app = 45.0 µL/min/mg`, `fu,mic = 0.05`, `fu,p =
+   0.06`, `Rb = 1.26`) and `moclobemide` (`CLint,app = 5.0 µL/min/mg`,
+   `fu,mic = 0.97`) also have measured Palacharla HLM inputs alongside
+   `amitriptyline`. If the owner chooses to widen this sealed batch beyond
+   amitriptyline before running `sciguard seal`, `paroxetine` (physchem already
+   staged in `docs/f2-staged/heldout-physchem-staged.json`) and `moclobemide`
+   can join the same single peek event (with Palacharla circularity disclosed).
+3. **Train-side conformal calibration ready:** `f2_ivive_expansion.py` (`Tier A`,
+   pure ChEMBL, `n=22` (doubly-disjoint), strictly excluding both P28.1 and v2 held-out splits)
+   now supplies a **bounded 95% split-conformal IVIVE band** (`×÷12.24`; 80%
+   band `×÷3.85`). No held-out drug has been scored; this draft remains
+   unsealed awaiting owner review and `sciguard seal`.

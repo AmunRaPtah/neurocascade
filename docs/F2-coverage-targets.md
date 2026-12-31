@@ -636,3 +636,45 @@ has already earned its keep. The recommendation is therefore to keep DruMAP as a
 external QC source, run over the whole split whenever the harvest changes, and to
 treat aripiprazole and paliperidone as two ordinary sourcing candidates needing
 their own primary reference, not as a reason to take a dependency.
+
+## Status update 2026-12-31 — Correction verified, P29.7 reconciled, and train-only F2 expansion reaches n=22/26 (bounded 95% conformal bands)
+
+1. **Palacharla 2025 Correction (PMID 39894900, DOI 10.1007/s13318-025-00935-6) verified directly on Springer:**
+   The Correction notice (p. 137) is **solely an author affiliation update**
+   (*"In this article the affiliation '3' for author Veera Raghava Chowdary
+   Palacharla was missing which is now updated"*). Zero table numbers, CLint
+   values, or `fu,mic` values changed. This clears the hold on amitriptyline's
+   Palacharla inputs (`11 ± 4 µL/min/mg`, `fu,mic = 0.2 ± 0.039`).
+2. **Reconciling `p29-7-literature-clint-arm` (`hlm_clint_cns.json`) corrects four Dec 27 coverage notes:**
+   The 40-drug Palacharla 2025 CNS HLM extraction from branch
+   `p29-7-literature-clint-arm` is now merged onto this branch (with Correction
+   PMID 39894900 recorded). It already contains measured HLM `CLint,app` and
+   `fu,mic` for:
+   - **Train:** `doxepin` (`16.0 µL/min/mg`, `fu,mic 0.25`, `fu,p 0.2`, `Rb 1.25`)
+     and `aripiprazole` (`9.0 µL/min/mg`, `fu,mic 0.02`, `fu,p 0.006`, `Rb 0.62`;
+     cross-checked by DruMAP NIBIOHN `6.75 µL/min/mg`).
+   - **Held-out (inputs only, NOT scored):** `amitriptyline` (`11.0`, `fu,mic 0.2`),
+     `paroxetine` (`45.0`, `fu,mic 0.05`, `fu,p 0.06`, `Rb 1.26`), `moclobemide`
+     (`5.0`, `fu,mic 0.97`), and `aprepitant` (`23.0`, `fu,mic 0.03`).
+   Earlier Dec 27 notes stating that `doxepin` and `paroxetine` lacked a
+   published HLM depletion CLint predated reconciling `hlm_clint_cns.json`.
+   (Disclosed circularity applies whenever Palacharla inputs are used.)
+3. **Train-only F2 expansion crosses `n >= 19` and produces NeuroCascade's first bounded 95% split-conformal IVIVE CL bands:**
+   `src/neurocascade/benchmark/f2_ivive_expansion.py` +
+   `results/F2-train-expansion-results.md` (strictly train-only, excluding BOTH
+   `P28.1 held-out` and `v2 held-out` splits):
+   - **Tier A (Pure ChEMBL, `n=23`, zero Palacharla circularity):** combines the
+     15 frozen P29.6 train drugs with 8 QC-verified `v2_train` drugs (`caffeine`,
+     `carvedilol`, `ketamine`, `midazolam`, `propafenone`, `tacrine`,
+     `tolterodine`, `verapamil`). Binding-corrected GMFE is **1.911** (77%
+     within 2-fold) vs **2.641** uncorrected and **2.477** train-mean; bases
+     (`n=18`) drop from **3.029 -> 2.033** (33% -> 72% within 2-fold) while
+     non-bases (`n=4`) stay at **1.446** (vs 1.424 uncorrected, 100% within 2-fold).
+     Finite-sample split-conformal bands narrow to **×÷3.85 (80%)** and **×÷12.24 (95%,
+     bounded, 21/22 LODO coverage, 0 unbounded folds)**.
+   - **Tier B (All-sources opt-in, `n=26`, doubly-disjoint):** adds `aripiprazole`, `doxepin`
+     (Palacharla) and two UGT-cleared anionic acids (`entacapone`, `tolcapone`,
+     DruMAP NIBIOHN NADPH-only HLM at 1.0 mg/mL). Both UGT-dominant acids
+     under-predict by 42–93× in NADPH-only HLM (lacking UDPGA cofactor) and are
+     retained transparently as a mechanistic scope boundary alongside aldehyde
+     oxidase (`ziprasidone`) and renal clearance (`amisulpride`, `sulpiride`).

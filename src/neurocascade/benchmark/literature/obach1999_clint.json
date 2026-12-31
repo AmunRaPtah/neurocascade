@@ -1,0 +1,37 @@
+{
+  "description": "Literature-sourced human hepatic intrinsic clearance (CLint) with matched microsomal binding (fu_mic), plasma free fraction (fu_plasma), and blood:plasma ratio (Rb), from Obach 1999 - the canonical human-liver-microsome IVIVE validation set. This is a DATA ASSET only: it is NOT wired into any scoring arm. The frozen P28.3 ChEMBL ADME arm, P29.2 IVIVE arm, and P29.6 binding-corrected arm are untouched by this file. Values were transcribed from the authentic full-text PDF and each per-drug row was independently verified against the extracted text (see provenance). Only the 7 drugs that overlap the v2 benchmark split are included; the paper reports 29 drugs total.",
+  "source_paper": {
+    "ref": "PMID 10534321",
+    "pmid": "10534321",
+    "doi": "10.1016/s0090-9556(24)14938-0",
+    "citation": "Obach RS. Prediction of human clearance of twenty-nine drugs from hepatic microsomal intrinsic clearance data: an examination of in vitro half-life approach and nonspecific binding to microsomes. Drug Metab Dispos. 1999;27(11):1350-1359.",
+    "journal": "Drug Metabolism and Disposition",
+    "year": 1999
+  },
+  "provenance": {
+    "retrieved": "2026-11-20",
+    "retrieval_route": "paywalled original (Unpaywall is_oa:false); genuine full-text PDF obtained from a USPTO patent-trial document server, masthead/footers confirm ASPET/DMD origin",
+    "extraction": "PDF extracted with `doc`; per-drug values transcribed from Table 2 (plasma binding + observed clearance) and Table 3 (in vitro CLint + microsomal binding)",
+    "verification": "each of the 7 rows below was grep-verified against the extracted text; OCR note in the source extract: glyph for plus/minus renders as digit 6 (SD values decoded accordingly)",
+    "not_used_from_paper": "Table 1 (HPLC-MS conditions) and Table 5 (aggregate fold-error stats) carry no additional per-drug PK quantities; Table 4 model predictions are the paper's own output, not inputs"
+  },
+  "units": {
+    "clint_scaled": "mL/min/kg  (Obach's scaled CL'int: in vitro CLint already scaled to whole body via standard liver scaling)",
+    "fu_mic": "dimensionless (unbound fraction in the microsomal incubation)",
+    "fu_plasma": "dimensionless (unbound fraction in plasma)",
+    "blood_plasma_ratio": "dimensionless (Rb)",
+    "obs_cl_blood": "mL/min/kg (observed nonrenal clearance, blood)",
+    "obs_cl_plasma": "mL/min/kg (observed nonrenal clearance, plasma)",
+    "sd": "standard deviation of triplicate determinations where reported"
+  },
+  "benchmark_note": "Of these 7, only amitriptyline (held-out) is a net-new coverage gain: the other 6 already yield a usable value from the strict _liver_clint ChEMBL filter. Obach's distinctive contribution is a single-lab, consistent CLint paired with a MEASURED fu_mic (the P29.6 arm otherwise estimates fu_mic from logP via Hallifax-Houston). The remaining benchmark CLint gaps (train: aripiprazole, doxepin, meprobamate, nefazodone, perphenazine, viloxazine; held-out: amisulpride, milnacipran, nortriptyline, paroxetine) are NOT in Obach 1999 and need other sources.",
+  "drugs": {
+    "chlorpromazine": {"split": "train", "clint_scaled": 25, "clint_scaled_sd": 6, "fu_mic": 0.11, "fu_mic_sd": 0.02, "fu_plasma": 0.05, "blood_plasma_ratio": 0.78, "obs_cl_plasma": 8.6, "obs_cl_blood": 11, "verified": true},
+    "desipramine": {"split": "train", "clint_scaled": 17, "clint_scaled_sd": 7, "fu_mic": 0.21, "fu_mic_sd": 0.01, "fu_plasma": 0.18, "blood_plasma_ratio": 0.96, "obs_cl_plasma": 12, "obs_cl_blood": 12, "verified": true},
+    "clozapine": {"split": "train", "clint_scaled": 4.6, "clint_scaled_sd": 0.9, "fu_mic": 0.13, "fu_mic_sd": 0.01, "fu_plasma": 0.05, "blood_plasma_ratio": 0.87, "obs_cl_plasma": 2.5, "obs_cl_blood": 2.9, "verified": true},
+    "amitriptyline": {"split": "heldout", "net_new_coverage": true, "clint_scaled": 14, "clint_scaled_sd": 2, "fu_mic": 0.15, "fu_mic_sd": 0.04, "fu_plasma": 0.05, "blood_plasma_ratio": 0.86, "obs_cl_plasma": 10, "obs_cl_blood": 12, "verified": true},
+    "imipramine": {"split": "heldout", "clint_scaled": 19, "clint_scaled_sd": 2, "fu_mic": 0.18, "fu_mic_sd": 0.04, "fu_plasma": 0.10, "blood_plasma_ratio": 1.1, "obs_cl_plasma": 13, "obs_cl_blood": 12, "verified": true},
+    "diazepam": {"split": "heldout", "clint_scaled": 2.3, "clint_scaled_sd": 0.7, "fu_mic": 0.28, "fu_mic_sd": 0.05, "fu_plasma": 0.013, "blood_plasma_ratio": 0.71, "obs_cl_plasma": 0.4, "obs_cl_blood": 0.6, "verified": true},
+    "alprazolam": {"split": "heldout", "clint_scaled": 1.6, "clint_scaled_sd": 1.0, "fu_mic": 0.66, "fu_mic_sd": 0.04, "fu_plasma": 0.32, "blood_plasma_ratio": 0.78, "obs_cl_plasma": 0.59, "obs_cl_blood": 0.76, "verified": true}
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "description": "F2 train-only expansion of human IVIVE CL calibration drugs from v2_train (strictly excluding BOTH P28.1 held-out and v2 held-out splits). Built reproducibly by scripts/build_f2_train_expansion.py applying the P29.2 + 8bd4b8e unit, organ, single-enzyme, and 30-fold reference-outlier QC screens.",
+  "drugs": {
+    "caffeine": {
+      "chembl_id": "CHEMBL113",
+      "cl_truth_ml_min_kg": 1.4,
+      "cl_truth_refs": [
+        "PMID:15920768",
+        "PMID:18426954",
+        "PMID:20070106"
+      ],
+      "clint": {
+        "clint_ul_min_mg": 3.0,
+        "n_refs_dropped_outlier": 0,
+        "n_refs_kept": 2,
+        "protein_basis": "declared default 0.5 mg/mL (Sloczynska 2019, PMID 31259741)",
+        "protein_mg_mL": 0.5,
+        "provenance_class": "chembl_hlm",
+        "refs": [
+          "PMID:30645113",
+          "PMID:33360801"
+        ],
+        "units": "uL/min/mg"
+      },
+      "fu": {
+        "fu_plasma": 0.64,
+        "n_refs": 5,
+        "refs": [
+          "ChEMBL:no-pmid",
+          "PMID:14971904",
+          "PMID:18426954",
+          "PMID:20070106",
+          "PMID:21998403"
+        ]
+      },
+      "inn": "caffeine",
+      "physchem": {
+        "chembl_id": "CHEMBL113",
+        "ionization_class": "neutral",
+        "logp": -1.03,
+        "logp_source": "ChEMBL_37 ALogP (CHEMBL113)",
+        "pka": 0.7,
+        "pka_source": "PubChem CID 2519 (HSDB: pKa = 0.7 caffeine cation; neutral at pH 7.4)",
+        "rb": 1.0,
+        "rb_basis": "default",
+        "rb_source": "neutral default (Obach 1999, PMID 10534321)"
+      },
+      "split": "v2_train",
+      "tier": "chembl"
+    },
+    "carvedilol": {
+      "chembl_id": "CHEMBL723",
+      "cl_truth_ml_min_kg": 7.8,
+      "cl_truth_refs": [
+        "PMID:18426954",
+        "PMID:20070106"
+      ],
+      "clint": {
+        "clint_ul_min_mg": 235.0,
+        "n_refs_dropped_outlier": 0,
+        "n_refs_kept": 1,
+        "protein_basis": "declared default 0.5 mg/mL (Sloczynska 2019, PMID 31259741)",
+        "protein_mg_mL": 0.5,
+        "provenance_class": "chembl_hlm",
+        "refs": [
+          "PMID:19108654"
+        ],
+        "units": "uL/min/mg"
+      },
+      "fu": {
+        "fu_plasma": 0.02,
+        "n_refs": 2,
+        "refs": [
+          "PMID:18426954",
+          "PMID:20070106"
+        ]
+      },
+      "inn": "carvedilol",
+      "physchem": {
+        "chembl_id": "CHEMBL723",
+        "ionization_class": "base",
+        "logp": 3.74,
+        "logp_source": "ChEMBL_37 ALogP (CHEMBL723)",
+        "pka": 7.97,
+        "pka_source": "PubChem CID 2585 (from ChEMBL: Basic pKa 7.97)",
+        "rb": 1.0,
+        "rb_basis": "default",
+        "rb_source": "base default (Obach 1999, PMID 10534321)"
+      },
+      "split": "v2_train",
+      "tier": "chembl"
+    },
+    "entacapone": {
+      "chembl_id": "CHEMBL953",
+      "cl_truth_ml_min_kg": 11.85,
+      "cl_truth_refs": [
+        "PMID:18426954",
+        "PMID:20070106"
+      ],
+      "clint": {
+        "clint_ul_min_mg": 3.84,
+        "n_refs_dropped_outlier": 0,
+        "n_refs_kept": 1,
+        "protein_basis": "assay-reported 1.0 mg protein/mL (DruMAP v3.0 NIBIOHN HLM)",
+        "protein_mg_mL": 1.0,
+        "provenance_class": "drumap_nibiohn_hlm",
+        "refs": [
+          "DIJ0000154100-00"
+        ],
+        "units": "uL/min/mg"
+      },
+      "fu": {
+        "fu_plasma": 0.02,
+        "n_refs": 2,
+        "refs": [
+          "PMID:18426954",
+          "PMID:20070106"
+        ]
+      },
+      "inn": "entacapone",
+      "physchem": {
+        "chembl_id": "CHEMBL953",
+        "ionization_class": "acid",
+        "logp": 1.78,
+        "logp_source": "ChEMBL_37 ALogP (CHEMBL953)",
+        "pka": 4.5,
+        "pka_source": "PubChem CID 5281081 (HSDB: acidic pKa ~4.5)",
+        "rb": 0.55,
+        "rb_basis": "default",
+        "rb_source": "acid default Rb=0.55 (Obach 1999, PMID 10534321)"
+      },
+      "split": "v2_train",
+      "tier": "drumap_nibiohn"
+    },
+    "ketamine": {
+      "chembl_id": "CHEMBL742",
+      "cl_truth_ml_min_kg": 19.0,
+      "cl_truth_refs": [
+        "PMID:18426954"
+      ],
+      "clint": {
+        "clint_ul_min_mg": 136.0,
+        "n_refs_dropped_outlier": 0,
+        "n_refs_kept": 1,
+        "protein_basis": "declared default 0.5 mg/mL (Sloczynska 2019, PMID 31259741)",
+        "protein_mg_mL": 0.5,
+        "provenance_class": "chembl_hlm",
+        "refs": [
+          "PMID:19108654"
+        ],
+        "units": "uL/min/mg"
+      },
+      "fu": {
+        "fu_plasma": 0.675,
+        "n_refs": 2,
+        "refs": [
+          "PMID:18426954",
+          "PMID:32915563"
+        ]
+      },
+      "inn": "ketamine",
+      "physchem": {
+        "chembl_id": "CHEMBL742",
+        "ionization_class": "base",
+        "logp": 2.9,
+        "logp_source": "ChEMBL_37 ALogP (CHEMBL742)",
+        "pka": 7.5,
+        "pka_source": "PubChem CID 3821 (DrugBank / HSDB: pKa = 7.5)",
+        "rb": 1.0,
+        "rb_basis": "default",
+        "rb_source": "base default (Obach 1999, PMID 10534321)"
+      },
+      "split": "v2_train",
+      "tier": "chembl"
+    },
+    "midazolam": {
+      "chembl_id": "CHEMBL655",
+      "cl_truth_ml_min_kg": 5.3,
+      "cl_truth_refs": [
+        "PMID:16621936",
+        "PMID:18426954",
+        "PMID:20070106"
+      ],
+      "clint": {
+        "clint_ul_min_mg": 448.0,
+        "n_refs_dropped_outlier": 3,
+        "n_refs_kept": 10,
+        "protein_basis": "declared default 0.5 mg/mL (Sloczynska 2019, PMID 31259741)",
+        "protein_mg_mL": 0.5,
+        "provenance_class": "chembl_hlm",
+        "refs": [
+          "PMID:19108654",
+          "PMID:28249208",
+          "PMID:28686445",
+          "PMID:31679973",
+          "PMID:32447197",
+          "PMID:33372782",
+          "PMID:37216811",
+          "PMID:38364599",
+          "PMID:38640868",
+          "PMID:39895086"
+        ],
+        "units": "uL/min/mg"
+      },
+      "fu": {
+        "fu_plasma": 0.017,
+        "n_refs": 3,
+        "refs": [
+          "PMID:14971904",
+          "PMID:18426954",
+          "PMID:20070106"
+        ]
+      },
+      "inn": "midazolam",
+      "physchem": {
+        "chembl_id": "CHEMBL655",
+        "ionization_class": "neutral",
+        "logp": 4.32,
+        "logp_source": "ChEMBL_37 ALogP (CHEMBL655)",
+        "pka": 5.5,
+        "pka_source": "PubChem CID 4192 (HSDB: basic pKa ~5.5; un-ionized neutral at pH 7.4)",
+        "rb": 1.0,
+        "rb_basis": "default",
+        "rb_source": "neutral default (Obach 1999, PMID 10534321)"
+      },
+      "split": "v2_train",
+      "tier": "chembl"
+    },
+    "propafenone": {
+      "chembl_id": "CHEMBL631",
+      "cl_truth_ml_min_kg": 12.4,
+      "cl_truth_refs": [
+        "PMID:16621936",
+        "PMID:18426954"
+      ],
+      "clint": {
+        "clint_ul_min_mg": 226.4,
+        "n_refs_dropped_outlier": 1,
+        "n_refs_kept": 21,
+        "protein_basis": "declared default 0.5 mg/mL (Sloczynska 2019, PMID 31259741)",
+        "protein_mg_mL": 0.5,
+        "provenance_class": "chembl_hlm",
+        "refs": [
+          "PMID:28595015",
+          "PMID:30151089",
+          "PMID:30266543",
+          "PMID:30365885",
+          "PMID:30653317",
+          "PMID:30857748",
+          "PMID:31855426",
+          "PMID:31935327",
+          "PMID:32066010",
+          "PMID:33382613",
+          "PMID:34592608",
+          "PMID:34653770",
+          "PMID:34735766",
+          "PMID:36520541",
+          "PMID:37116266",
+          "PMID:37974964",
+          "PMID:38054267",
+          "PMID:39111727",
+          "PMID:39236496",
+          "PMID:40043535",
+          "PMID:40045825"
+        ],
+        "units": "uL/min/mg"
+      },
+      "fu": {
+        "fu_plasma": 0.05,
+        "n_refs": 3,
+        "refs": [
+          "PMID:14971904",
+          "PMID:18426954",
+          "PMID:21998403"
+        ]
+      },
+      "inn": "propafenone",
+      "physchem": {
+        "chembl_id": "CHEMBL631",
+        "ionization_class": "base",
+        "logp": 3.24,
+        "logp_source": "ChEMBL_37 ALogP (CHEMBL631)",
+        "pka": 9.0,
+        "pka_source": "PubChem CID 4932 (from ChEMBL: Basic pKa 8.8-9.27, median 9.0)",
+        "rb": 1.0,
+        "rb_basis": "default",
+        "rb_source": "base default (Obach 1999, PMID 10534321)"
+      },
+      "split": "v2_train",
+      "tier": "chembl"
+    },
+    "tacrine": {
+      "chembl_id": "CHEMBL95",
+      "cl_truth_ml_min_kg": 56.0,
+      "cl_truth_refs": [
+        "PMID:18426954"
+      ],
+      "clint": {
+        "clint_ul_min_mg": 12.81,
+        "n_refs_dropped_outlier": 0,
+        "n_refs_kept": 1,
+        "protein_basis": "declared default 0.5 mg/mL (Sloczynska 2019, PMID 31259741)",
+        "protein_mg_mL": 0.5,
+        "provenance_class": "chembl_hlm",
+        "refs": [
+          "PMID:40288120"
+        ],
+        "units": "uL/min/mg"
+      },
+      "fu": {
+        "fu_plasma": 0.45,
+        "n_refs": 3,
+        "refs": [
+          "PMID:14971904",
+          "PMID:18426954",
+          "PMID:21599003"
+        ]
+      },
+      "inn": "tacrine",
+      "physchem": {
+        "chembl_id": "CHEMBL95",
+        "ionization_class": "base",
+        "logp": 2.7,
+        "logp_source": "ChEMBL_37 ALogP (CHEMBL95)",
+        "pka": 9.85,
+        "pka_source": "PubChem CID 1935 (from ChEMBL: Basic pKa 9.8-9.85)",
+        "rb": 1.0,
+        "rb_basis": "default",
+        "rb_source": "base default (Obach 1999, PMID 10534321)"
+      },
+      "split": "v2_train",
+      "tier": "chembl"
+    },
+    "tolcapone": {
+      "chembl_id": "CHEMBL1324",
+      "cl_truth_ml_min_kg": 1.9,
+      "cl_truth_refs": [
+        "PMID:18426954"
+      ],
+      "clint": {
+        "clint_ul_min_mg": 22.5,
+        "n_refs_dropped_outlier": 0,
+        "n_refs_kept": 1,
+        "protein_basis": "assay-reported 1.0 mg protein/mL (DruMAP v3.0 NIBIOHN HLM)",
+        "protein_mg_mL": 1.0,
+        "provenance_class": "drumap_nibiohn_hlm",
+        "refs": [
+          "DIJ0000147700-00"
+        ],
+        "units": "uL/min/mg"
+      },
+      "fu": {
+        "fu_plasma": 0.0012,
+        "n_refs": 1,
+        "refs": [
+          "PMID:18426954"
+        ]
+      },
+      "inn": "tolcapone",
+      "physchem": {
+        "chembl_id": "CHEMBL1324",
+        "ionization_class": "acid",
+        "logp": 2.55,
+        "logp_source": "ChEMBL_37 ALogP (CHEMBL1324)",
+        "pka": 4.5,
+        "pka_source": "Nitrocatechol acidic pKa ~4.5 (anionic at pH 7.4; analog of entacapone)",
+        "rb": 0.55,
+        "rb_basis": "default",
+        "rb_source": "acid default Rb=0.55 (Obach 1999, PMID 10534321)"
+      },
+      "split": "v2_train",
+      "tier": "drumap_nibiohn"
+    },
+    "tolterodine": {
+      "chembl_id": "CHEMBL1382",
+      "cl_truth_ml_min_kg": 8.4,
+      "cl_truth_refs": [
+        "PMID:18426954",
+        "PMID:20070106"
+      ],
+      "clint": {
+        "clint_ul_min_mg": 163.0,
+        "n_refs_dropped_outlier": 0,
+        "n_refs_kept": 1,
+        "protein_basis": "declared default 0.5 mg/mL (Sloczynska 2019, PMID 31259741)",
+        "protein_mg_mL": 0.5,
+        "provenance_class": "chembl_hlm",
+        "refs": [
+          "PMID:21075627"
+        ],
+        "units": "uL/min/mg"
+      },
+      "fu": {
+        "fu_plasma": 0.037,
+        "n_refs": 4,
+        "refs": [
+          "PMID:14971904",
+          "PMID:18426954",
+          "PMID:20070106",
+          "PMID:23454828"
+        ]
+      },
+      "inn": "tolterodine",
+      "physchem": {
+        "chembl_id": "CHEMBL1382",
+        "ionization_class": "base",
+        "logp": 5.34,
+        "logp_source": "ChEMBL_37 ALogP (CHEMBL1382)",
+        "pka": 9.8,
+        "pka_source": "PubChem CID 443879 (from ChEMBL: Basic pKa 9.8)",
+        "rb": 1.0,
+        "rb_basis": "default",
+        "rb_source": "base default (Obach 1999, PMID 10534321)"
+      },
+      "split": "v2_train",
+      "tier": "chembl"
+    },
+    "verapamil": {
+      "chembl_id": "CHEMBL6966",
+      "cl_truth_ml_min_kg": 18.0,
+      "cl_truth_refs": [
+        "PMID:16621936",
+        "PMID:18426954",
+        "PMID:20070106"
+      ],
+      "clint": {
+        "clint_ul_min_mg": 128.8,
+        "n_refs_dropped_outlier": 5,
+        "n_refs_kept": 27,
+        "protein_basis": "declared default 0.5 mg/mL (Sloczynska 2019, PMID 31259741)",
+        "protein_mg_mL": 0.5,
+        "provenance_class": "chembl_hlm",
+        "refs": [
+          "PMID:20977238",
+          "PMID:25341194",
+          "PMID:27187739",
+          "PMID:27918995",
+          "PMID:28249208",
+          "PMID:28436655",
+          "PMID:29202409",
+          "PMID:29459278",
+          "PMID:29776834",
+          "PMID:32707373",
+          "PMID:33957387",
+          "PMID:34406768",
+          "PMID:37077383",
+          "PMID:37086699",
+          "PMID:37421887",
+          "PMID:38128906",
+          "PMID:38218127",
+          "PMID:38354519",
+          "PMID:38784455",
+          "PMID:38917665",
+          "PMID:38917956",
+          "PMID:39073853",
+          "PMID:39208744",
+          "PMID:39292620",
+          "PMID:39612770",
+          "PMID:40231807",
+          "PMID:40288120"
+        ],
+        "units": "uL/min/mg"
+      },
+      "fu": {
+        "fu_plasma": 0.093,
+        "n_refs": 7,
+        "refs": [
+          "PMID:14971904",
+          "PMID:18426954",
+          "PMID:20070106",
+          "PMID:21998403",
+          "PMID:26241873",
+          "PMID:30611980",
+          "PMID:31034224"
+        ]
+      },
+      "inn": "verapamil",
+      "physchem": {
+        "chembl_id": "CHEMBL6966",
+        "ionization_class": "base",
+        "logp": 5.09,
+        "logp_source": "ChEMBL_37 ALogP (CHEMBL6966)",
+        "pka": 8.92,
+        "pka_source": "PubChem CID 2520 (ChEMBL / HSDB: Basic pKa 8.92)",
+        "rb": 1.0,
+        "rb_basis": "default",
+        "rb_source": "base default (Obach 1999, PMID 10534321)"
+      },
+      "split": "v2_train",
+      "tier": "chembl"
+    }
+  },
+  "n_chembl_tier": 8,
+  "n_drumap_tier": 2
+}
